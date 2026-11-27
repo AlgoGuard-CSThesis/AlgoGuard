@@ -1,0 +1,46 @@
+Offline checks of the Python fix, 2026-11-27, on the fix/python-3.14.10 working tree (eb5cf0f
+plus the fix; the fix commit holds the same code). %SCRATCH% is a scratch folder outside the
+repository.
+
+== ruff check .
+All checks passed!
+
+== npm run typecheck (pyright)
+0 errors, 0 warnings, 0 informations
+
+== node --test tests/monitor_poll.test.cjs
+# tests 11; # pass 11; # fail 0
+
+== pytest on Python 3.14.6 (PC A's venv)
+813 passed, 1 skipped, 103 deselected, 96 warnings in 658.17s (0:10:58)
+The 1 skip: a launcher window test whose Tcl/Tk failed to load in this run ("This probably means
+that tk wasn't installed properly"), the intermittent skip noted in test cycle 2. The same window
+tests passed with no skip when tests/test_launcher.py ran with the model tests (114 passed).
+
+== pytest on Python 3.14.10 (%SCRATCH%\venv31410, made from python.org's NuGet copy)
+784 passed, 37 skipped, 63 deselected, 194 warnings in 400.16s (0:06:40)
+SKIPPED [1] tests\integration\test_auth_configuration.py:28: integration lane needs: python -m pip install -r requirements-maintainer.txt
+SKIPPED [2] tests\integration\test_legacy_transfer.py:28: could not import 'psycopg2': No module named 'psycopg2'
+SKIPPED [1] tests\integration\test_cloud_schema.py:27: integration lane needs: python -m pip install -r requirements-maintainer.txt
+SKIPPED [1] tests\integration\test_local_supabase_stack.py:29: integration lane needs: python -m pip install -r requirements-maintainer.txt
+SKIPPED [1] tests\integration\test_migration_runner.py:18: could not import 'psycopg2': No module named 'psycopg2'
+SKIPPED [1] tests\integration\test_model_recovery.py:26: could not import 'psycopg2': No module named 'psycopg2'
+SKIPPED [1] tests\test_launcher.py:262: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:282: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [2] tests\test_launcher.py:293: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:351: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:367: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:377: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:388: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:407: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:417: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:427: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:437: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:583: could not import 'tkinter': No module named 'tkinter'
+SKIPPED [1] tests\test_launcher.py:638: this interpreter is not Python 3.14.6 or a later 3.14 with Tcl/Tk
+SKIPPED [15] tests\test_maintainer_env.py:37: could not import 'psycopg2': No module named 'psycopg2'
+SKIPPED [1] tests\test_maintainer_env.py:43: could not import 'psycopg2': No module named 'psycopg2'
+
+== then, on Python 3.14.10 with requirements-maintainer.txt installed:
+   pytest tests/test_maintainer_env.py tests/test_launcher.py tests/test_model_delivery.py tests/test_model_publication.py
+122 passed, 14 skipped (all 14 need Tcl/Tk, which the NuGet copy does not have)
