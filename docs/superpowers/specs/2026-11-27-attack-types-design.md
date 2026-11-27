@@ -186,8 +186,9 @@ type, and the failure is logged (once per monitoring session).
 - Only scikit-learn objects and plain Python values, so 0.6.1 can load the bundle and ignore the
   part. `workflow_version` stays `stacking-five-v4`, and `requirements-model.lock` does not change.
 - A 0.7 installation checks the part when it loads the model: a known version, the nine names, and
-  lines between 0 and 1. If the part is missing or invalid, the detector runs without types and the
-  Dashboard says types are unavailable.
+  lines between 0 and 1. If the part is missing or invalid, the detector runs without types, and
+  the Live Monitor and Manual Prediction (which load the model) say that attack types are not
+  available with this model.
 - A maintainer tool builds the bundle from run 13's file and the type model, refuses a bundle over
   50 MiB, and adds a `detection_model` row for it to the local training store: run 13's run ID,
   workflow version and metrics (the detector is identical), and the new file's path.
@@ -249,8 +250,9 @@ One migration adds six nullable columns to `prediction`:
   administrator". It never gives level 3.
 - **First line of every guide:** AlgoGuard can be wrong; about 4 in 100 normal browsing flows are
   flagged. If the address is a site you were using, mark the alert Resolved instead of blocking.
-- **The outside address** is the flow endpoint that is not one of this PC's addresses. If AlgoGuard
-  cannot tell, the guide shows both and offers no command.
+- **The outside address** is the flow's only public (global) IPv4 endpoint: behind a router this
+  PC's own address is private, so the other one is outside. If neither or both endpoints are
+  public, the guide shows both and offers no command.
 - **Firewall command:** for levels 1 and 2, a copyable PowerShell command that adds an inbound and an
   outbound Windows Firewall rule named "AlgoGuard block <address>", and the command that removes
   them. The analyst runs it in PowerShell as administrator. It is offered only for an IPv4 address
@@ -283,7 +285,7 @@ decision line.
 | 0.6.1 installation, new bundle | Loads it, ignores the type part, detects as now |
 | 0.7 installation, run 13 alone | No types; pages show "—" |
 | 0.7 installation, cloud without the migration | Types shown locally, left out of uploads |
-| 0.7 installation, invalid type part | Detects without types; the Dashboard says types are unavailable |
+| 0.7 installation, invalid type part | Detects without types; the Live Monitor and Manual Prediction say types are unavailable |
 | Rollback | `publish_model.py --model-id 72` with a new publication ID; the new columns stay, unused |
 
 ## 8. Testing
