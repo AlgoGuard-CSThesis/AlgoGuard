@@ -1,0 +1,19 @@
+check rows: Stacking accuracy 94.795432% (comparison table 94.795432%)
+wrote C:\Users\sanmi\AlgoGuard\datasets\training_set\run13_training_set.csv (22.4 MiB) and README.md
+                                   rows  normal  attack  training  check
+source                                                                  
+UNSW-NB15 repo file               66393   27235   39158     49632  16761
+PC A browsing                      2460    2460       0      1819    641
+UNSW-NB15 official training file  76089   35631   40458     57260  18829
+PC A browsing (repeat)            22140   22140       0     16600   5540
+                 rows  training  check
+attack_cat                            
+Exploits        26833     20134   6699
+Generic         19159     14376   4783
+Fuzzers         14620     10981   3639
+DoS              8406      6306   2100
+Reconnaissance   7153      5295   1858
+Analysis         1341      1009    332
+Backdoor         1077       813    264
+Shellcode         910       709    201
+Worms             117        89     28

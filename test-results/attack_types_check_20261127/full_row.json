@@ -1,0 +1,136 @@
+{
+  "rows": 39158,
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "sets": {
+    "1 our 16": {
+      "columns": 16,
+      "rows_with_a_twin_of_another_type": 0.195,
+      "best_possible_accuracy": 0.8844,
+      "argmax_accuracy": 0.8054,
+      "macro_f1": 0.5883,
+      "coverage": 0.771,
+      "precision": 0.9456,
+      "named_right_by_type": {
+        "Analysis": 0.0,
+        "Backdoor": 0.0,
+        "DoS": 0.0105,
+        "Exploits": 0.5342,
+        "Fuzzers": 0.7442,
+        "Generic": 0.9769,
+        "Reconnaissance": 0.8505,
+        "Shellcode": 0.0,
+        "Worms": 0.0
+      }
+    },
+    "2 + header extras": {
+      "columns": 25,
+      "rows_with_a_twin_of_another_type": 0.195,
+      "best_possible_accuracy": 0.8844,
+      "argmax_accuracy": 0.8073,
+      "macro_f1": 0.5951,
+      "coverage": 0.7731,
+      "precision": 0.9468,
+      "named_right_by_type": {
+        "Analysis": 0.0,
+        "Backdoor": 0.0,
+        "DoS": 0.0206,
+        "Exploits": 0.5412,
+        "Fuzzers": 0.7475,
+        "Generic": 0.9781,
+        "Reconnaissance": 0.846,
+        "Shellcode": 0.0,
+        "Worms": 0.0
+      }
+    },
+    "3 + source counts": {
+      "columns": 29,
+      "rows_with_a_twin_of_another_type": 0.1948,
+      "best_possible_accuracy": 0.8845,
+      "argmax_accuracy": 0.8098,
+      "macro_f1": 0.5987,
+      "coverage": 0.7782,
+      "precision": 0.9473,
+      "named_right_by_type": {
+        "Analysis": 0.0586,
+        "Backdoor": 0.0,
+        "DoS": 0.0148,
+        "Exploits": 0.555,
+        "Fuzzers": 0.7521,
+        "Generic": 0.9782,
+        "Reconnaissance": 0.8498,
+        "Shellcode": 0.1509,
+        "Worms": 0.0
+      }
+    },
+    "4 + payload fields": {
+      "columns": 34,
+      "rows_with_a_twin_of_another_type": 0.1948,
+      "best_possible_accuracy": 0.8845,
+      "argmax_accuracy": 0.8109,
+      "macro_f1": 0.6007,
+      "coverage": 0.7793,
+      "precision": 0.9478,
+      "named_right_by_type": {
+        "Analysis": 0.0586,
+        "Backdoor": 0.0,
+        "DoS": 0.016,
+        "Exploits": 0.5588,
+        "Fuzzers": 0.7545,
+        "Generic": 0.9791,
+        "Reconnaissance": 0.8501,
+        "Shellcode": 0.1358,
+        "Worms": 0.0
+      }
+    },
+    "5 + handshake/seq": {
+      "columns": 39,
+      "rows_with_a_twin_of_another_type": 0.1948,
+      "best_possible_accuracy": 0.8845,
+      "argmax_accuracy": 0.8111,
+      "macro_f1": 0.5927,
+      "coverage": 0.7724,
+      "precision": 0.95,
+      "named_right_by_type": {
+        "Analysis": 0.0604,
+        "Backdoor": 0.0,
+        "DoS": 0.0157,
+        "Exploits": 0.54,
+        "Fuzzers": 0.7532,
+        "Generic": 0.9789,
+        "Reconnaissance": 0.8389,
+        "Shellcode": 0.1509,
+        "Worms": 0.0
+      }
+    },
+    "6 + TTL = full row": {
+      "columns": 42,
+      "rows_with_a_twin_of_another_type": 0.1948,
+      "best_possible_accuracy": 0.8845,
+      "argmax_accuracy": 0.8128,
+      "macro_f1": 0.592,
+      "coverage": 0.7828,
+      "precision": 0.9479,
+      "named_right_by_type": {
+        "Analysis": 0.0659,
+        "Backdoor": 0.0,
+        "DoS": 0.0198,
+        "Exploits": 0.5737,
+        "Fuzzers": 0.755,
+        "Generic": 0.9793,
+        "Reconnaissance": 0.8433,
+        "Shellcode": 0.1509,
+        "Worms": 0.0
+      }
+    }
+  }
+}

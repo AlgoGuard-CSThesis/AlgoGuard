@@ -1,0 +1,252 @@
+{
+  "twins": {
+    "rows_with_a_twin_of_another_type": 0.22,
+    "best_possible_accuracy": 0.877,
+    "by_type": {
+      "Analysis": 0.6779,
+      "Backdoor": 0.7725,
+      "DoS": 0.6901,
+      "Exploits": 0.2716,
+      "Fuzzers": 0.1053,
+      "Generic": 0.0083,
+      "Reconnaissance": 0.1349,
+      "Shellcode": 0.011,
+      "Worms": 0.0855
+    }
+  },
+  "per_type_lines": [
+    {
+      "target": 0.8,
+      "lines": {
+        "Analysis": 0.95,
+        "Backdoor": 0.8,
+        "DoS": 0.78,
+        "Exploits": 0.3,
+        "Fuzzers": 0.3,
+        "Generic": 0.3,
+        "Reconnaissance": 0.51,
+        "Shellcode": 0.97
+      },
+      "never_named": [
+        "Worms"
+      ],
+      "coverage": 0.7222,
+      "precision": 0.9208,
+      "by_true": {
+        "Analysis": {
+          "rows": 1341,
+          "named_right": 0.1752,
+          "named_wrong": 0.0224,
+          "unclear": 0.8024
+        },
+        "Backdoor": {
+          "rows": 1077,
+          "named_right": 0.1142,
+          "named_wrong": 0.0529,
+          "unclear": 0.8329
+        },
+        "DoS": {
+          "rows": 8406,
+          "named_right": 0.0221,
+          "named_wrong": 0.1731,
+          "unclear": 0.8048
+        },
+        "Exploits": {
+          "rows": 26833,
+          "named_right": 0.5847,
+          "named_wrong": 0.0762,
+          "unclear": 0.3391
+        },
+        "Fuzzers": {
+          "rows": 14620,
+          "named_right": 0.8581,
+          "named_wrong": 0.0128,
+          "unclear": 0.1291
+        },
+        "Generic": {
+          "rows": 19159,
+          "named_right": 0.9595,
+          "named_wrong": 0.0254,
+          "unclear": 0.0151
+        },
+        "Reconnaissance": {
+          "rows": 7153,
+          "named_right": 0.7788,
+          "named_wrong": 0.0246,
+          "unclear": 0.1966
+        },
+        "Shellcode": {
+          "rows": 910,
+          "named_right": 0.2308,
+          "named_wrong": 0.0967,
+          "unclear": 0.6725
+        },
+        "Worms": {
+          "rows": 117,
+          "named_right": 0.0,
+          "named_wrong": 0.2393,
+          "unclear": 0.7607
+        }
+      }
+    },
+    {
+      "target": 0.85,
+      "lines": {
+        "Analysis": 0.98,
+        "Backdoor": 0.88,
+        "DoS": 0.82,
+        "Exploits": 0.3,
+        "Fuzzers": 0.3,
+        "Generic": 0.3,
+        "Reconnaissance": 0.67
+      },
+      "never_named": [
+        "Shellcode",
+        "Worms"
+      ],
+      "coverage": 0.7035,
+      "precision": 0.93,
+      "by_true": {
+        "Analysis": {
+          "rows": 1341,
+          "named_right": 0.0731,
+          "named_wrong": 0.0224,
+          "unclear": 0.9045
+        },
+        "Backdoor": {
+          "rows": 1077,
+          "named_right": 0.1086,
+          "named_wrong": 0.0483,
+          "unclear": 0.8431
+        },
+        "DoS": {
+          "rows": 8406,
+          "named_right": 0.0162,
+          "named_wrong": 0.1686,
+          "unclear": 0.8153
+        },
+        "Exploits": {
+          "rows": 26833,
+          "named_right": 0.5847,
+          "named_wrong": 0.0558,
+          "unclear": 0.3595
+        },
+        "Fuzzers": {
+          "rows": 14620,
+          "named_right": 0.8581,
+          "named_wrong": 0.0114,
+          "unclear": 0.1305
+        },
+        "Generic": {
+          "rows": 19159,
+          "named_right": 0.9595,
+          "named_wrong": 0.0251,
+          "unclear": 0.0154
+        },
+        "Reconnaissance": {
+          "rows": 7153,
+          "named_right": 0.7155,
+          "named_wrong": 0.024,
+          "unclear": 0.2605
+        },
+        "Shellcode": {
+          "rows": 910,
+          "named_right": 0.0,
+          "named_wrong": 0.0945,
+          "unclear": 0.9055
+        },
+        "Worms": {
+          "rows": 117,
+          "named_right": 0.0,
+          "named_wrong": 0.1966,
+          "unclear": 0.8034
+        }
+      }
+    }
+  ],
+  "levels": {
+    "argmax_accuracy": 0.8127,
+    "true_vs_named": {
+      "1 block": {
+        "1 block": 47952,
+        "2 block+check": 2375,
+        "3 isolate": 352
+      },
+      "2 block+check": {
+        "1 block": 10892,
+        "2 block+check": 16461,
+        "3 isolate": 390
+      },
+      "3 isolate": {
+        "1 block": 839,
+        "2 block+check": 68,
+        "3 isolate": 287
+      }
+    },
+    "own_lines": [
+      {
+        "target": 0.8,
+        "lines": {
+          "1 block": 0.3,
+          "2 block+check": 0.3,
+          "3 isolate": 0.94
+        },
+        "never_named": [],
+        "coverage": 0.9894,
+        "precision": 0.8196,
+        "by_true": {
+          "1 block": {
+            "rows": 50679,
+            "named_right": 0.9462,
+            "named_wrong": 0.047,
+            "unclear": 0.0068
+          },
+          "2 block+check": {
+            "rows": 27743,
+            "named_right": 0.5933,
+            "named_wrong": 0.3936,
+            "unclear": 0.013
+          },
+          "3 isolate": {
+            "rows": 1194,
+            "named_right": 0.1248,
+            "named_wrong": 0.7596,
+            "unclear": 0.1156
+          }
+        }
+      },
+      {
+        "target": 0.85,
+        "lines": {
+          "1 block": 0.59,
+          "2 block+check": 0.3
+        },
+        "never_named": [
+          "3 isolate"
+        ],
+        "coverage": 0.8908,
+        "precision": 0.8556,
+        "by_true": {
+          "1 block": {
+            "rows": 50679,
+            "named_right": 0.8725,
+            "named_wrong": 0.0469,
+            "unclear": 0.0807
+          },
+          "2 block+check": {
+            "rows": 27743,
+            "named_right": 0.5933,
+            "named_wrong": 0.2676,
+            "unclear": 0.1391
+          },
+          "3 isolate": {
+            "rows": 1194,
+            "named_right": 0.0,
+            "named_wrong": 0.3702,
+            "unclear": 0.6298
+          }
+        }
+      }
+    ]
+  }
+}

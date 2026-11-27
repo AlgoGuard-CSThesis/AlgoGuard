@@ -1,0 +1,41 @@
+twins: {"rows_with_a_twin_of_another_type": 0.22, "best_possible_accuracy": 0.877, "by_type": {"Analysis": 0.6779, "Backdoor": 0.7725, "DoS": 0.6901, "Exploits": 0.2716, "Fuzzers": 0.1053, "Generic": 0.0083, "Reconnaissance": 0.1349, "Shellcode": 0.011, "Worms": 0.0855}}
+fold 1/5 after 21 s
+fold 2/5 after 28 s
+fold 3/5 after 36 s
+fold 4/5 after 44 s
+fold 5/5 after 52 s
+
+per-type lines at 80%: named 72.2%, right 92.1%; lines {'Analysis': 0.95, 'Backdoor': 0.8, 'DoS': 0.78, 'Exploits': 0.3, 'Fuzzers': 0.3, 'Generic': 0.3, 'Reconnaissance': 0.51, 'Shellcode': 0.97}; never named ['Worms']
+  Analysis        named right 17.5%  wrong 2.2%  unclear 80.2%
+  Backdoor        named right 11.4%  wrong 5.3%  unclear 83.3%
+  DoS             named right 2.2%  wrong 17.3%  unclear 80.5%
+  Exploits        named right 58.5%  wrong 7.6%  unclear 33.9%
+  Fuzzers         named right 85.8%  wrong 1.3%  unclear 12.9%
+  Generic         named right 96.0%  wrong 2.5%  unclear 1.5%
+  Reconnaissance  named right 77.9%  wrong 2.5%  unclear 19.7%
+  Shellcode       named right 23.1%  wrong 9.7%  unclear 67.2%
+  Worms           named right 0.0%  wrong 23.9%  unclear 76.1%
+
+per-type lines at 85%: named 70.3%, right 93.0%; lines {'Analysis': 0.98, 'Backdoor': 0.88, 'DoS': 0.82, 'Exploits': 0.3, 'Fuzzers': 0.3, 'Generic': 0.3, 'Reconnaissance': 0.67}; never named ['Shellcode', 'Worms']
+  Analysis        named right 7.3%  wrong 2.2%  unclear 90.5%
+  Backdoor        named right 10.9%  wrong 4.8%  unclear 84.3%
+  DoS             named right 1.6%  wrong 16.9%  unclear 81.5%
+  Exploits        named right 58.5%  wrong 5.6%  unclear 35.9%
+  Fuzzers         named right 85.8%  wrong 1.1%  unclear 13.1%
+  Generic         named right 96.0%  wrong 2.5%  unclear 1.5%
+  Reconnaissance  named right 71.5%  wrong 2.4%  unclear 26.1%
+  Shellcode       named right 0.0%  wrong 9.4%  unclear 90.5%
+  Worms           named right 0.0%  wrong 19.7%  unclear 80.3%
+
+levels: argmax accuracy 81.3%
+true level -> named level: {"1 block": {"1 block": 47952, "2 block+check": 2375, "3 isolate": 352}, "2 block+check": {"1 block": 10892, "2 block+check": 16461, "3 isolate": 390}, "3 isolate": {"1 block": 839, "2 block+check": 68, "3 isolate": 287}}
+level lines at 80%: named 98.9%, right 82.0%; lines {'1 block': 0.3, '2 block+check': 0.3, '3 isolate': 0.94}; never named []
+  1 block         named right 94.6%  wrong 4.7%  unclear 0.7%
+  2 block+check   named right 59.3%  wrong 39.4%  unclear 1.3%
+  3 isolate       named right 12.5%  wrong 76.0%  unclear 11.6%
+level lines at 85%: named 89.1%, right 85.6%; lines {'1 block': 0.59, '2 block+check': 0.3}; never named ['3 isolate']
+  1 block         named right 87.2%  wrong 4.7%  unclear 8.1%
+  2 block+check   named right 59.3%  wrong 26.8%  unclear 13.9%
+  3 isolate       named right 0.0%  wrong 37.0%  unclear 63.0%
+
+done in 0.9 min

@@ -4,6 +4,9 @@
 # Generated research outputs
 research/dataset/processed/*
 !research/dataset/processed/.gitkeep
+# Readable copy of run 13's training set (22 MB, rebuilt by
+# test-results/attack_types_check_20261127/make_training_set_view.py)
+datasets/training_set/
 research/models/*
 !research/models/.gitkeep
 

@@ -1,0 +1,31 @@
+39158 file-1 attack rows outside the hold-out
+attack_cat
+Generic           18619
+Exploits           8332
+Fuzzers            4542
+DoS                3442
+Reconnaissance     2929
+Analysis            546
+Backdoor            453
+Shellcode           265
+Worms                30
+
+1 our 16 (16 columns) after 105 s: twins 19.5%, ceiling 88.4%, accuracy 80.5%, macro F1 0.588, named 77.1% (right 94.6%)
+  named right by type: Analysis 0%, Backdoor 0%, DoS 1%, Exploits 53%, Fuzzers 74%, Generic 98%, Reconnaissance 85%, Shellcode 0%, Worms 0%
+
+2 + header extras (25 columns) after 215 s: twins 19.5%, ceiling 88.4%, accuracy 80.7%, macro F1 0.595, named 77.3% (right 94.7%)
+  named right by type: Analysis 0%, Backdoor 0%, DoS 2%, Exploits 54%, Fuzzers 75%, Generic 98%, Reconnaissance 85%, Shellcode 0%, Worms 0%
+
+3 + source counts (29 columns) after 325 s: twins 19.5%, ceiling 88.5%, accuracy 81.0%, macro F1 0.599, named 77.8% (right 94.7%)
+  named right by type: Analysis 6%, Backdoor 0%, DoS 1%, Exploits 56%, Fuzzers 75%, Generic 98%, Reconnaissance 85%, Shellcode 15%, Worms 0%
+
+4 + payload fields (34 columns) after 433 s: twins 19.5%, ceiling 88.5%, accuracy 81.1%, macro F1 0.601, named 77.9% (right 94.8%)
+  named right by type: Analysis 6%, Backdoor 0%, DoS 2%, Exploits 56%, Fuzzers 75%, Generic 98%, Reconnaissance 85%, Shellcode 14%, Worms 0%
+
+5 + handshake/seq (39 columns) after 558 s: twins 19.5%, ceiling 88.5%, accuracy 81.1%, macro F1 0.593, named 77.2% (right 95.0%)
+  named right by type: Analysis 6%, Backdoor 0%, DoS 2%, Exploits 54%, Fuzzers 75%, Generic 98%, Reconnaissance 84%, Shellcode 15%, Worms 0%
+
+6 + TTL = full row (42 columns) after 616 s: twins 19.5%, ceiling 88.5%, accuracy 81.3%, macro F1 0.592, named 78.3% (right 94.8%)
+  named right by type: Analysis 7%, Backdoor 0%, DoS 2%, Exploits 57%, Fuzzers 76%, Generic 98%, Reconnaissance 84%, Shellcode 15%, Worms 0%
+
+done in 10.3 min

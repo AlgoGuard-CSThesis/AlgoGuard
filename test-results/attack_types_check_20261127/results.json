@@ -1,0 +1,2445 @@
+{
+  "rows": 79616,
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "key_groups": 39541,
+  "folds": 5,
+  "seed": 13,
+  "targets": {
+    "overall_when_named": 0.85,
+    "per_type_when_named": 0.8,
+    "min_share_named": 0.5
+  },
+  "settings": {
+    "balanced": {
+      "argmax_accuracy": 0.7426,
+      "macro_f1": 0.5932,
+      "recall_by_type": {
+        "Analysis": 0.349,
+        "Backdoor": 0.5933,
+        "DoS": 0.5616,
+        "Exploits": 0.5853,
+        "Fuzzers": 0.8584,
+        "Generic": 0.9595,
+        "Reconnaissance": 0.8064,
+        "Shellcode": 0.8857,
+        "Worms": 0.7009
+      },
+      "confusion": {
+        "Analysis": {
+          "Analysis": 468,
+          "Backdoor": 423,
+          "DoS": 416,
+          "Exploits": 18,
+          "Fuzzers": 6,
+          "Generic": 6,
+          "Reconnaissance": 1,
+          "Shellcode": 3
+        },
+        "Backdoor": {
+          "Analysis": 69,
+          "Backdoor": 639,
+          "DoS": 280,
+          "Exploits": 35,
+          "Fuzzers": 8,
+          "Generic": 2,
+          "Reconnaissance": 16,
+          "Shellcode": 26,
+          "Worms": 2
+        },
+        "DoS": {
+          "Analysis": 382,
+          "Backdoor": 1621,
+          "DoS": 4721,
+          "Exploits": 1201,
+          "Fuzzers": 154,
+          "Generic": 18,
+          "Reconnaissance": 99,
+          "Shellcode": 197,
+          "Worms": 13
+        },
+        "Exploits": {
+          "Analysis": 647,
+          "Backdoor": 2426,
+          "DoS": 5399,
+          "Exploits": 15706,
+          "Fuzzers": 582,
+          "Generic": 117,
+          "Reconnaissance": 1401,
+          "Shellcode": 461,
+          "Worms": 94
+        },
+        "Fuzzers": {
+          "Analysis": 149,
+          "Backdoor": 842,
+          "DoS": 591,
+          "Exploits": 128,
+          "Fuzzers": 12550,
+          "Generic": 9,
+          "Reconnaissance": 42,
+          "Shellcode": 305,
+          "Worms": 4
+        },
+        "Generic": {
+          "Analysis": 15,
+          "Backdoor": 59,
+          "DoS": 179,
+          "Exploits": 394,
+          "Fuzzers": 78,
+          "Generic": 18383,
+          "Reconnaissance": 4,
+          "Shellcode": 42,
+          "Worms": 5
+        },
+        "Reconnaissance": {
+          "Analysis": 55,
+          "Backdoor": 270,
+          "DoS": 617,
+          "Exploits": 132,
+          "Fuzzers": 31,
+          "Generic": 3,
+          "Reconnaissance": 5768,
+          "Shellcode": 269,
+          "Worms": 8
+        },
+        "Shellcode": {
+          "Backdoor": 4,
+          "DoS": 6,
+          "Exploits": 12,
+          "Fuzzers": 63,
+          "Generic": 2,
+          "Reconnaissance": 17,
+          "Shellcode": 806
+        },
+        "Worms": {
+          "DoS": 4,
+          "Exploits": 15,
+          "Fuzzers": 5,
+          "Generic": 2,
+          "Reconnaissance": 7,
+          "Shellcode": 2,
+          "Worms": 82
+        }
+      },
+      "sweep": [
+        {
+          "line": 0.3,
+          "coverage": 0.6232,
+          "precision": 0.9396,
+          "plain_coverage": 0.9608,
+          "plain_precision": 0.7626,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.31,
+          "coverage": 0.623,
+          "precision": 0.9398,
+          "plain_coverage": 0.9386,
+          "plain_precision": 0.7742,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.32,
+          "coverage": 0.6227,
+          "precision": 0.9401,
+          "plain_coverage": 0.9173,
+          "plain_precision": 0.7861,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.33,
+          "coverage": 0.6224,
+          "precision": 0.9403,
+          "plain_coverage": 0.8991,
+          "plain_precision": 0.7961,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.34,
+          "coverage": 0.6221,
+          "precision": 0.9405,
+          "plain_coverage": 0.8822,
+          "plain_precision": 0.8058,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.35,
+          "coverage": 0.6218,
+          "precision": 0.9407,
+          "plain_coverage": 0.8716,
+          "plain_precision": 0.8125,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.36,
+          "coverage": 0.6211,
+          "precision": 0.9411,
+          "plain_coverage": 0.8638,
+          "plain_precision": 0.8178,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.37,
+          "coverage": 0.6202,
+          "precision": 0.9417,
+          "plain_coverage": 0.8568,
+          "plain_precision": 0.8228,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.38,
+          "coverage": 0.6194,
+          "precision": 0.9423,
+          "plain_coverage": 0.8508,
+          "plain_precision": 0.8273,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.39,
+          "coverage": 0.6185,
+          "precision": 0.9432,
+          "plain_coverage": 0.8443,
+          "plain_precision": 0.8323,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.4,
+          "coverage": 0.6177,
+          "precision": 0.9437,
+          "plain_coverage": 0.8402,
+          "plain_precision": 0.8349,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.41,
+          "coverage": 0.6169,
+          "precision": 0.9443,
+          "plain_coverage": 0.8335,
+          "plain_precision": 0.84,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.42,
+          "coverage": 0.6161,
+          "precision": 0.9447,
+          "plain_coverage": 0.8293,
+          "plain_precision": 0.843,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.43,
+          "coverage": 0.6149,
+          "precision": 0.9453,
+          "plain_coverage": 0.8222,
+          "plain_precision": 0.8478,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.44,
+          "coverage": 0.6137,
+          "precision": 0.9461,
+          "plain_coverage": 0.8134,
+          "plain_precision": 0.8543,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.45,
+          "coverage": 0.6126,
+          "precision": 0.9467,
+          "plain_coverage": 0.8048,
+          "plain_precision": 0.8607,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.46,
+          "coverage": 0.6111,
+          "precision": 0.9474,
+          "plain_coverage": 0.7937,
+          "plain_precision": 0.8687,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.47,
+          "coverage": 0.6088,
+          "precision": 0.9488,
+          "plain_coverage": 0.7857,
+          "plain_precision": 0.8748,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.48,
+          "coverage": 0.6069,
+          "precision": 0.9499,
+          "plain_coverage": 0.7772,
+          "plain_precision": 0.8803,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.49,
+          "coverage": 0.6044,
+          "precision": 0.9511,
+          "plain_coverage": 0.7705,
+          "plain_precision": 0.8843,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.5,
+          "coverage": 0.6014,
+          "precision": 0.9525,
+          "plain_coverage": 0.7625,
+          "plain_precision": 0.8875,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic"
+          ]
+        },
+        {
+          "line": 0.51,
+          "coverage": 0.6859,
+          "precision": 0.9344,
+          "plain_coverage": 0.7572,
+          "plain_precision": 0.8904,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.52,
+          "coverage": 0.6823,
+          "precision": 0.9359,
+          "plain_coverage": 0.7516,
+          "plain_precision": 0.8932,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.53,
+          "coverage": 0.6791,
+          "precision": 0.9373,
+          "plain_coverage": 0.7461,
+          "plain_precision": 0.8962,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.54,
+          "coverage": 0.6761,
+          "precision": 0.9383,
+          "plain_coverage": 0.7415,
+          "plain_precision": 0.8985,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.55,
+          "coverage": 0.6729,
+          "precision": 0.9394,
+          "plain_coverage": 0.7371,
+          "plain_precision": 0.9003,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.56,
+          "coverage": 0.6701,
+          "precision": 0.9403,
+          "plain_coverage": 0.7318,
+          "plain_precision": 0.9027,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.57,
+          "coverage": 0.6665,
+          "precision": 0.9418,
+          "plain_coverage": 0.7265,
+          "plain_precision": 0.9053,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.58,
+          "coverage": 0.662,
+          "precision": 0.9431,
+          "plain_coverage": 0.7211,
+          "plain_precision": 0.907,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.59,
+          "coverage": 0.6583,
+          "precision": 0.9448,
+          "plain_coverage": 0.7158,
+          "plain_precision": 0.9096,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.6,
+          "coverage": 0.655,
+          "precision": 0.9463,
+          "plain_coverage": 0.7108,
+          "plain_precision": 0.9122,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.61,
+          "coverage": 0.6515,
+          "precision": 0.948,
+          "plain_coverage": 0.7039,
+          "plain_precision": 0.9158,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.62,
+          "coverage": 0.6478,
+          "precision": 0.9497,
+          "plain_coverage": 0.6961,
+          "plain_precision": 0.9211,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.63,
+          "coverage": 0.6436,
+          "precision": 0.9511,
+          "plain_coverage": 0.6889,
+          "plain_precision": 0.9242,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.64,
+          "coverage": 0.6401,
+          "precision": 0.9522,
+          "plain_coverage": 0.6826,
+          "plain_precision": 0.9272,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.65,
+          "coverage": 0.6361,
+          "precision": 0.9537,
+          "plain_coverage": 0.6745,
+          "plain_precision": 0.9314,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.66,
+          "coverage": 0.6321,
+          "precision": 0.9554,
+          "plain_coverage": 0.6695,
+          "plain_precision": 0.9338,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.67,
+          "coverage": 0.6279,
+          "precision": 0.957,
+          "plain_coverage": 0.664,
+          "plain_precision": 0.9364,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.68,
+          "coverage": 0.6235,
+          "precision": 0.9588,
+          "plain_coverage": 0.6588,
+          "plain_precision": 0.9387,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.69,
+          "coverage": 0.6192,
+          "precision": 0.9606,
+          "plain_coverage": 0.6536,
+          "plain_precision": 0.9411,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.7,
+          "coverage": 0.6152,
+          "precision": 0.9622,
+          "plain_coverage": 0.6487,
+          "plain_precision": 0.9432,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.71,
+          "coverage": 0.6111,
+          "precision": 0.9632,
+          "plain_coverage": 0.6438,
+          "plain_precision": 0.9448,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.72,
+          "coverage": 0.6069,
+          "precision": 0.9647,
+          "plain_coverage": 0.6388,
+          "plain_precision": 0.9466,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.73,
+          "coverage": 0.602,
+          "precision": 0.9663,
+          "plain_coverage": 0.6331,
+          "plain_precision": 0.9485,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.74,
+          "coverage": 0.5967,
+          "precision": 0.9681,
+          "plain_coverage": 0.627,
+          "plain_precision": 0.9508,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.75,
+          "coverage": 0.5913,
+          "precision": 0.97,
+          "plain_coverage": 0.621,
+          "plain_precision": 0.953,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.76,
+          "coverage": 0.5858,
+          "precision": 0.9713,
+          "plain_coverage": 0.6148,
+          "plain_precision": 0.9546,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.77,
+          "coverage": 0.5804,
+          "precision": 0.9728,
+          "plain_coverage": 0.6083,
+          "plain_precision": 0.957,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.78,
+          "coverage": 0.5777,
+          "precision": 0.9733,
+          "plain_coverage": 0.6021,
+          "plain_precision": 0.9588,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.79,
+          "coverage": 0.5712,
+          "precision": 0.975,
+          "plain_coverage": 0.5952,
+          "plain_precision": 0.9606,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.8,
+          "coverage": 0.5664,
+          "precision": 0.9759,
+          "plain_coverage": 0.588,
+          "plain_precision": 0.9625,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.81,
+          "coverage": 0.5593,
+          "precision": 0.9775,
+          "plain_coverage": 0.5805,
+          "plain_precision": 0.9643,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.82,
+          "coverage": 0.5514,
+          "precision": 0.9791,
+          "plain_coverage": 0.5722,
+          "plain_precision": 0.966,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.83,
+          "coverage": 0.5436,
+          "precision": 0.9808,
+          "plain_coverage": 0.5639,
+          "plain_precision": 0.9681,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.84,
+          "coverage": 0.5359,
+          "precision": 0.9826,
+          "plain_coverage": 0.5557,
+          "plain_precision": 0.9701,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.85,
+          "coverage": 0.5277,
+          "precision": 0.9841,
+          "plain_coverage": 0.547,
+          "plain_precision": 0.9719,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.86,
+          "coverage": 0.5197,
+          "precision": 0.9857,
+          "plain_coverage": 0.5384,
+          "plain_precision": 0.9737,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.87,
+          "coverage": 0.5116,
+          "precision": 0.9875,
+          "plain_coverage": 0.5298,
+          "plain_precision": 0.9758,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.88,
+          "coverage": 0.5032,
+          "precision": 0.9895,
+          "plain_coverage": 0.5209,
+          "plain_precision": 0.9782,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.89,
+          "coverage": 0.4947,
+          "precision": 0.9907,
+          "plain_coverage": 0.5118,
+          "plain_precision": 0.9799,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.9,
+          "coverage": 0.4864,
+          "precision": 0.9921,
+          "plain_coverage": 0.5026,
+          "plain_precision": 0.9823,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.91,
+          "coverage": 0.4782,
+          "precision": 0.9931,
+          "plain_coverage": 0.4935,
+          "plain_precision": 0.9838,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.92,
+          "coverage": 0.4687,
+          "precision": 0.9938,
+          "plain_coverage": 0.4829,
+          "plain_precision": 0.9854,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.93,
+          "coverage": 0.4568,
+          "precision": 0.9948,
+          "plain_coverage": 0.4699,
+          "plain_precision": 0.9872,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.94,
+          "coverage": 0.4445,
+          "precision": 0.9953,
+          "plain_coverage": 0.4564,
+          "plain_precision": 0.9886,
+          "nameable": [
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.95,
+          "coverage": 0.4359,
+          "precision": 0.9946,
+          "plain_coverage": 0.4426,
+          "plain_precision": 0.9907,
+          "nameable": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.96,
+          "coverage": 0.4219,
+          "precision": 0.9954,
+          "plain_coverage": 0.4275,
+          "plain_precision": 0.9924,
+          "nameable": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.97,
+          "coverage": 0.4024,
+          "precision": 0.9951,
+          "plain_coverage": 0.4033,
+          "plain_precision": 0.9944,
+          "nameable": [
+            "Analysis",
+            "Backdoor",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.98,
+          "coverage": 0.3632,
+          "precision": 0.9972,
+          "plain_coverage": 0.3641,
+          "plain_precision": 0.9965,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.99,
+          "coverage": 0.2867,
+          "precision": 0.9998,
+          "plain_coverage": 0.2874,
+          "plain_precision": 0.999,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        }
+      ],
+      "chosen": {
+        "line": 0.3,
+        "coverage": 0.6232,
+        "precision": 0.9396,
+        "passes_half_named": true,
+        "nameable": [
+          "Exploits",
+          "Fuzzers",
+          "Generic"
+        ],
+        "per_type_named_precision": {
+          "Analysis": {
+            "named": 1509,
+            "precision": 0.3009
+          },
+          "Backdoor": {
+            "named": 5496,
+            "precision": 0.1101
+          },
+          "DoS": {
+            "named": 10235,
+            "precision": 0.392
+          },
+          "Exploits": {
+            "named": 17613,
+            "precision": 0.8908
+          },
+          "Fuzzers": {
+            "named": 13466,
+            "precision": 0.9317
+          },
+          "Generic": {
+            "named": 18539,
+            "precision": 0.9916
+          },
+          "Reconnaissance": {
+            "named": 7326,
+            "precision": 0.7865
+          },
+          "Shellcode": {
+            "named": 2105,
+            "precision": 0.3829
+          },
+          "Worms": {
+            "named": 208,
+            "precision": 0.3942
+          }
+        },
+        "by_true_type": {
+          "Analysis": {
+            "rows": 1341,
+            "named_right": 0.0,
+            "named_wrong": 0.0224,
+            "unclear": 0.9776
+          },
+          "Backdoor": {
+            "rows": 1077,
+            "named_right": 0.0,
+            "named_wrong": 0.039,
+            "unclear": 0.961
+          },
+          "DoS": {
+            "rows": 8406,
+            "named_right": 0.0,
+            "named_wrong": 0.1626,
+            "unclear": 0.8374
+          },
+          "Exploits": {
+            "rows": 26833,
+            "named_right": 0.5847,
+            "named_wrong": 0.0259,
+            "unclear": 0.3894
+          },
+          "Fuzzers": {
+            "rows": 14620,
+            "named_right": 0.8581,
+            "named_wrong": 0.0091,
+            "unclear": 0.1328
+          },
+          "Generic": {
+            "rows": 19159,
+            "named_right": 0.9595,
+            "named_wrong": 0.0246,
+            "unclear": 0.0159
+          },
+          "Reconnaissance": {
+            "rows": 7153,
+            "named_right": 0.0,
+            "named_wrong": 0.0228,
+            "unclear": 0.9772
+          },
+          "Shellcode": {
+            "rows": 910,
+            "named_right": 0.0,
+            "named_wrong": 0.0835,
+            "unclear": 0.9165
+          },
+          "Worms": {
+            "rows": 117,
+            "named_right": 0.0,
+            "named_wrong": 0.188,
+            "unclear": 0.812
+          }
+        },
+        "unclear_true_type_in_two_guesses": 0.6257,
+        "unclear_top_pairs": {
+          "Analysis / DoS": 7101,
+          "Backdoor / DoS": 5346,
+          "Reconnaissance / Shellcode": 3504,
+          "DoS / Exploits": 3426,
+          "Analysis / Backdoor": 3390,
+          "Exploits / Reconnaissance": 2680,
+          "Fuzzers / Reconnaissance": 995,
+          "DoS / Shellcode": 769
+        },
+        "unclear_with_backdoor_or_worms_guess": 0.3149,
+        "severe_named": {
+          "Backdoor": {
+            "named": 0,
+            "right": 0
+          },
+          "Worms": {
+            "named": 0,
+            "right": 0
+          }
+        }
+      },
+      "iterations_per_fold": [
+        33,
+        31,
+        33,
+        32,
+        33
+      ]
+    },
+    "unweighted": {
+      "argmax_accuracy": 0.7896,
+      "macro_f1": 0.5352,
+      "recall_by_type": {
+        "Analysis": 0.2289,
+        "Backdoor": 0.1198,
+        "DoS": 0.049,
+        "Exploits": 0.9382,
+        "Fuzzers": 0.8575,
+        "Generic": 0.9578,
+        "Reconnaissance": 0.7523,
+        "Shellcode": 0.5967,
+        "Worms": 0.2906
+      },
+      "confusion": {
+        "Analysis": {
+          "Analysis": 307,
+          "DoS": 15,
+          "Exploits": 994,
+          "Fuzzers": 22,
+          "Reconnaissance": 1,
+          "Worms": 2
+        },
+        "Backdoor": {
+          "Backdoor": 129,
+          "DoS": 17,
+          "Exploits": 865,
+          "Fuzzers": 35,
+          "Generic": 2,
+          "Reconnaissance": 14,
+          "Shellcode": 9,
+          "Worms": 6
+        },
+        "DoS": {
+          "Analysis": 17,
+          "Backdoor": 3,
+          "DoS": 412,
+          "Exploits": 7598,
+          "Fuzzers": 160,
+          "Generic": 25,
+          "Reconnaissance": 68,
+          "Shellcode": 96,
+          "Worms": 27
+        },
+        "Exploits": {
+          "Analysis": 71,
+          "Backdoor": 26,
+          "DoS": 137,
+          "Exploits": 25174,
+          "Fuzzers": 538,
+          "Generic": 75,
+          "Reconnaissance": 433,
+          "Shellcode": 143,
+          "Worms": 236
+        },
+        "Fuzzers": {
+          "Analysis": 11,
+          "Backdoor": 4,
+          "DoS": 53,
+          "Exploits": 1776,
+          "Fuzzers": 12536,
+          "Generic": 11,
+          "Reconnaissance": 59,
+          "Shellcode": 84,
+          "Worms": 86
+        },
+        "Generic": {
+          "Analysis": 7,
+          "Backdoor": 6,
+          "DoS": 28,
+          "Exploits": 668,
+          "Fuzzers": 70,
+          "Generic": 18350,
+          "Reconnaissance": 4,
+          "Shellcode": 12,
+          "Worms": 14
+        },
+        "Reconnaissance": {
+          "Analysis": 4,
+          "Backdoor": 8,
+          "DoS": 36,
+          "Exploits": 1640,
+          "Fuzzers": 45,
+          "Generic": 3,
+          "Reconnaissance": 5381,
+          "Shellcode": 21,
+          "Worms": 15
+        },
+        "Shellcode": {
+          "Backdoor": 2,
+          "DoS": 39,
+          "Exploits": 135,
+          "Fuzzers": 157,
+          "Generic": 3,
+          "Reconnaissance": 26,
+          "Shellcode": 543,
+          "Worms": 5
+        },
+        "Worms": {
+          "Backdoor": 1,
+          "DoS": 1,
+          "Exploits": 73,
+          "Fuzzers": 4,
+          "Generic": 1,
+          "Reconnaissance": 2,
+          "Shellcode": 1,
+          "Worms": 34
+        }
+      },
+      "sweep": [
+        {
+          "line": 0.3,
+          "coverage": 0.4761,
+          "precision": 0.9559,
+          "plain_coverage": 0.9808,
+          "plain_precision": 0.7996,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.31,
+          "coverage": 0.4759,
+          "precision": 0.9561,
+          "plain_coverage": 0.9729,
+          "plain_precision": 0.8037,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.32,
+          "coverage": 0.4758,
+          "precision": 0.9563,
+          "plain_coverage": 0.9715,
+          "plain_precision": 0.8044,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.33,
+          "coverage": 0.4756,
+          "precision": 0.9566,
+          "plain_coverage": 0.97,
+          "plain_precision": 0.8052,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.34,
+          "coverage": 0.4754,
+          "precision": 0.9568,
+          "plain_coverage": 0.9694,
+          "plain_precision": 0.8055,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.35,
+          "coverage": 0.4752,
+          "precision": 0.9572,
+          "plain_coverage": 0.9671,
+          "plain_precision": 0.8066,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.36,
+          "coverage": 0.4749,
+          "precision": 0.9574,
+          "plain_coverage": 0.9654,
+          "plain_precision": 0.8075,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.37,
+          "coverage": 0.4747,
+          "precision": 0.9576,
+          "plain_coverage": 0.9635,
+          "plain_precision": 0.8082,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.38,
+          "coverage": 0.4744,
+          "precision": 0.9579,
+          "plain_coverage": 0.9602,
+          "plain_precision": 0.8097,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.39,
+          "coverage": 0.474,
+          "precision": 0.9583,
+          "plain_coverage": 0.952,
+          "plain_precision": 0.8133,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.4,
+          "coverage": 0.4735,
+          "precision": 0.9588,
+          "plain_coverage": 0.9165,
+          "plain_precision": 0.8288,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.41,
+          "coverage": 0.4731,
+          "precision": 0.9594,
+          "plain_coverage": 0.864,
+          "plain_precision": 0.8536,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.42,
+          "coverage": 0.4727,
+          "precision": 0.9597,
+          "plain_coverage": 0.8336,
+          "plain_precision": 0.8689,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.43,
+          "coverage": 0.472,
+          "precision": 0.9607,
+          "plain_coverage": 0.8155,
+          "plain_precision": 0.8784,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.44,
+          "coverage": 0.4713,
+          "precision": 0.9614,
+          "plain_coverage": 0.8048,
+          "plain_precision": 0.8841,
+          "nameable": [
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.45,
+          "coverage": 0.7679,
+          "precision": 0.9002,
+          "plain_coverage": 0.7947,
+          "plain_precision": 0.8892,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.46,
+          "coverage": 0.758,
+          "precision": 0.9057,
+          "plain_coverage": 0.7841,
+          "plain_precision": 0.8947,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.47,
+          "coverage": 0.7503,
+          "precision": 0.9098,
+          "plain_coverage": 0.7761,
+          "plain_precision": 0.8987,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.48,
+          "coverage": 0.7436,
+          "precision": 0.9137,
+          "plain_coverage": 0.7688,
+          "plain_precision": 0.9026,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.49,
+          "coverage": 0.7352,
+          "precision": 0.9185,
+          "plain_coverage": 0.76,
+          "plain_precision": 0.9074,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.5,
+          "coverage": 0.7287,
+          "precision": 0.9221,
+          "plain_coverage": 0.7531,
+          "plain_precision": 0.911,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.51,
+          "coverage": 0.7237,
+          "precision": 0.925,
+          "plain_coverage": 0.7476,
+          "plain_precision": 0.914,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.52,
+          "coverage": 0.7205,
+          "precision": 0.9268,
+          "plain_coverage": 0.7439,
+          "plain_precision": 0.9159,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.53,
+          "coverage": 0.7161,
+          "precision": 0.9295,
+          "plain_coverage": 0.7391,
+          "plain_precision": 0.9187,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.54,
+          "coverage": 0.7121,
+          "precision": 0.9314,
+          "plain_coverage": 0.7347,
+          "plain_precision": 0.9207,
+          "nameable": [
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.55,
+          "coverage": 0.7107,
+          "precision": 0.9327,
+          "plain_coverage": 0.7301,
+          "plain_precision": 0.9225,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.56,
+          "coverage": 0.7063,
+          "precision": 0.9348,
+          "plain_coverage": 0.7253,
+          "plain_precision": 0.9247,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.57,
+          "coverage": 0.7022,
+          "precision": 0.9369,
+          "plain_coverage": 0.7211,
+          "plain_precision": 0.9268,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.58,
+          "coverage": 0.6982,
+          "precision": 0.9387,
+          "plain_coverage": 0.7169,
+          "plain_precision": 0.9286,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.59,
+          "coverage": 0.6941,
+          "precision": 0.9405,
+          "plain_coverage": 0.7124,
+          "plain_precision": 0.9306,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.6,
+          "coverage": 0.6896,
+          "precision": 0.9426,
+          "plain_coverage": 0.7079,
+          "plain_precision": 0.9326,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.61,
+          "coverage": 0.6856,
+          "precision": 0.9443,
+          "plain_coverage": 0.7036,
+          "plain_precision": 0.9344,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.62,
+          "coverage": 0.6816,
+          "precision": 0.946,
+          "plain_coverage": 0.6994,
+          "plain_precision": 0.9362,
+          "nameable": [
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.63,
+          "coverage": 0.6809,
+          "precision": 0.9472,
+          "plain_coverage": 0.6947,
+          "plain_precision": 0.9381,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.64,
+          "coverage": 0.6766,
+          "precision": 0.9492,
+          "plain_coverage": 0.6902,
+          "plain_precision": 0.9402,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.65,
+          "coverage": 0.6718,
+          "precision": 0.9507,
+          "plain_coverage": 0.6852,
+          "plain_precision": 0.9417,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.66,
+          "coverage": 0.6672,
+          "precision": 0.9523,
+          "plain_coverage": 0.6804,
+          "plain_precision": 0.9433,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.67,
+          "coverage": 0.662,
+          "precision": 0.9543,
+          "plain_coverage": 0.675,
+          "plain_precision": 0.9454,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.68,
+          "coverage": 0.6569,
+          "precision": 0.9562,
+          "plain_coverage": 0.6696,
+          "plain_precision": 0.9475,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.69,
+          "coverage": 0.6515,
+          "precision": 0.958,
+          "plain_coverage": 0.6641,
+          "plain_precision": 0.9493,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.7,
+          "coverage": 0.6459,
+          "precision": 0.9598,
+          "plain_coverage": 0.6584,
+          "plain_precision": 0.9511,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.71,
+          "coverage": 0.6399,
+          "precision": 0.9619,
+          "plain_coverage": 0.6522,
+          "plain_precision": 0.953,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.72,
+          "coverage": 0.6343,
+          "precision": 0.9643,
+          "plain_coverage": 0.6464,
+          "plain_precision": 0.9555,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.73,
+          "coverage": 0.6291,
+          "precision": 0.9662,
+          "plain_coverage": 0.6408,
+          "plain_precision": 0.9574,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.74,
+          "coverage": 0.6235,
+          "precision": 0.9676,
+          "plain_coverage": 0.635,
+          "plain_precision": 0.9589,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.75,
+          "coverage": 0.6183,
+          "precision": 0.9691,
+          "plain_coverage": 0.6296,
+          "plain_precision": 0.9604,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.76,
+          "coverage": 0.6122,
+          "precision": 0.9708,
+          "plain_coverage": 0.6234,
+          "plain_precision": 0.962,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.77,
+          "coverage": 0.6053,
+          "precision": 0.9725,
+          "plain_coverage": 0.6163,
+          "plain_precision": 0.9636,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.78,
+          "coverage": 0.5985,
+          "precision": 0.9736,
+          "plain_coverage": 0.6092,
+          "plain_precision": 0.9647,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.79,
+          "coverage": 0.5911,
+          "precision": 0.9753,
+          "plain_coverage": 0.6016,
+          "plain_precision": 0.9665,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.8,
+          "coverage": 0.5826,
+          "precision": 0.9769,
+          "plain_coverage": 0.5928,
+          "plain_precision": 0.9682,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.81,
+          "coverage": 0.5729,
+          "precision": 0.9782,
+          "plain_coverage": 0.583,
+          "plain_precision": 0.9694,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.82,
+          "coverage": 0.5619,
+          "precision": 0.9795,
+          "plain_coverage": 0.5719,
+          "plain_precision": 0.9705,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.83,
+          "coverage": 0.5484,
+          "precision": 0.9814,
+          "plain_coverage": 0.5582,
+          "plain_precision": 0.9723,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.84,
+          "coverage": 0.5329,
+          "precision": 0.9828,
+          "plain_coverage": 0.5425,
+          "plain_precision": 0.9734,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.85,
+          "coverage": 0.5127,
+          "precision": 0.9845,
+          "plain_coverage": 0.5222,
+          "plain_precision": 0.9749,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.86,
+          "coverage": 0.4762,
+          "precision": 0.9854,
+          "plain_coverage": 0.4851,
+          "plain_precision": 0.9753,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.87,
+          "coverage": 0.4408,
+          "precision": 0.986,
+          "plain_coverage": 0.4496,
+          "plain_precision": 0.9752,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.88,
+          "coverage": 0.432,
+          "precision": 0.9862,
+          "plain_coverage": 0.4372,
+          "plain_precision": 0.9767,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.89,
+          "coverage": 0.4135,
+          "precision": 0.9889,
+          "plain_coverage": 0.4215,
+          "plain_precision": 0.9778,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.9,
+          "coverage": 0.3085,
+          "precision": 0.9878,
+          "plain_coverage": 0.316,
+          "plain_precision": 0.9733,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        },
+        {
+          "line": 0.91,
+          "coverage": 0.2987,
+          "precision": 0.988,
+          "plain_coverage": 0.3036,
+          "plain_precision": 0.9746,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.92,
+          "coverage": 0.2848,
+          "precision": 0.9904,
+          "plain_coverage": 0.2896,
+          "plain_precision": 0.9765,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.93,
+          "coverage": 0.2658,
+          "precision": 0.9919,
+          "plain_coverage": 0.2705,
+          "plain_precision": 0.9772,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.94,
+          "coverage": 0.2482,
+          "precision": 0.9937,
+          "plain_coverage": 0.2528,
+          "plain_precision": 0.978,
+          "nameable": [
+            "Analysis",
+            "DoS",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.95,
+          "coverage": 0.2282,
+          "precision": 0.9953,
+          "plain_coverage": 0.2327,
+          "plain_precision": 0.9784,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.96,
+          "coverage": 0.1658,
+          "precision": 0.9952,
+          "plain_coverage": 0.1703,
+          "plain_precision": 0.9721,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.97,
+          "coverage": 0.1466,
+          "precision": 0.9965,
+          "plain_coverage": 0.1509,
+          "plain_precision": 0.9708,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.98,
+          "coverage": 0.1222,
+          "precision": 0.9979,
+          "plain_coverage": 0.1264,
+          "plain_precision": 0.9682,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance",
+            "Shellcode"
+          ]
+        },
+        {
+          "line": 0.99,
+          "coverage": 0.0958,
+          "precision": 0.9987,
+          "plain_coverage": 0.1,
+          "plain_precision": 0.9612,
+          "nameable": [
+            "Analysis",
+            "Exploits",
+            "Fuzzers",
+            "Generic",
+            "Reconnaissance"
+          ]
+        }
+      ],
+      "chosen": {
+        "line": 0.3,
+        "coverage": 0.4761,
+        "precision": 0.9559,
+        "passes_half_named": false,
+        "nameable": [
+          "Fuzzers",
+          "Generic",
+          "Reconnaissance"
+        ],
+        "per_type_named_precision": {
+          "Analysis": {
+            "named": 417,
+            "precision": 0.7362
+          },
+          "Backdoor": {
+            "named": 179,
+            "precision": 0.7207
+          },
+          "DoS": {
+            "named": 638,
+            "precision": 0.6223
+          },
+          "Exploits": {
+            "named": 37626,
+            "precision": 0.6591
+          },
+          "Fuzzers": {
+            "named": 13457,
+            "precision": 0.9294
+          },
+          "Generic": {
+            "named": 18469,
+            "precision": 0.9936
+          },
+          "Reconnaissance": {
+            "named": 5980,
+            "precision": 0.8992
+          },
+          "Shellcode": {
+            "named": 894,
+            "precision": 0.604
+          },
+          "Worms": {
+            "named": 425,
+            "precision": 0.08
+          }
+        },
+        "by_true_type": {
+          "Analysis": {
+            "rows": 1341,
+            "named_right": 0.0,
+            "named_wrong": 0.0067,
+            "unclear": 0.9933
+          },
+          "Backdoor": {
+            "rows": 1077,
+            "named_right": 0.0,
+            "named_wrong": 0.0316,
+            "unclear": 0.9684
+          },
+          "DoS": {
+            "rows": 8406,
+            "named_right": 0.0,
+            "named_wrong": 0.0282,
+            "unclear": 0.9718
+          },
+          "Exploits": {
+            "rows": 26833,
+            "named_right": 0.0,
+            "named_wrong": 0.0378,
+            "unclear": 0.9622
+          },
+          "Fuzzers": {
+            "rows": 14620,
+            "named_right": 0.8555,
+            "named_wrong": 0.0047,
+            "unclear": 0.1398
+          },
+          "Generic": {
+            "rows": 19159,
+            "named_right": 0.9578,
+            "named_wrong": 0.0038,
+            "unclear": 0.0384
+          },
+          "Reconnaissance": {
+            "rows": 7153,
+            "named_right": 0.7517,
+            "named_wrong": 0.0067,
+            "unclear": 0.2416
+          },
+          "Shellcode": {
+            "rows": 910,
+            "named_right": 0.0,
+            "named_wrong": 0.1978,
+            "unclear": 0.8022
+          },
+          "Worms": {
+            "rows": 117,
+            "named_right": 0.0,
+            "named_wrong": 0.0598,
+            "unclear": 0.9402
+          }
+        },
+        "unclear_true_type_in_two_guesses": 0.868,
+        "unclear_top_pairs": {
+          "DoS / Exploits": 28196,
+          "Exploits / Generic": 4752,
+          "Exploits / Fuzzers": 3896,
+          "Exploits / Reconnaissance": 2236,
+          "Exploits / Shellcode": 595,
+          "Analysis / Exploits": 527,
+          "Exploits / Worms": 477,
+          "DoS / Shellcode": 292
+        },
+        "unclear_with_backdoor_or_worms_guess": 0.0211,
+        "severe_named": {
+          "Backdoor": {
+            "named": 0,
+            "right": 0
+          },
+          "Worms": {
+            "named": 0,
+            "right": 0
+          }
+        }
+      },
+      "iterations_per_fold": [
+        24,
+        25,
+        11,
+        16,
+        11
+      ]
+    }
+  },
+  "better_setting": "balanced",
+  "full_fit": {
+    "setting": "balanced",
+    "seconds": 9.5,
+    "iterations": 37,
+    "size_mib_compress3": 1.05,
+    "median_ms_per_call_by_rows": {
+      "1": 6.08,
+      "10": 6.13,
+      "100": 6.89
+    }
+  },
+  "minutes": 1.2
+}

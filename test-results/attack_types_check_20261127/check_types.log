@@ -1,0 +1,57 @@
+79616 attack rows, 9 types, 39541 key groups
+attack_cat
+Exploits          26833
+Generic           19159
+Fuzzers           14620
+DoS                8406
+Reconnaissance     7153
+Analysis           1341
+Backdoor           1077
+Shellcode           910
+Worms               117
+folds ready after 5 s
+balanced fold 1/5 done after 14 s (33 iterations)
+balanced fold 2/5 done after 21 s (31 iterations)
+balanced fold 3/5 done after 28 s (33 iterations)
+balanced fold 4/5 done after 35 s (32 iterations)
+balanced fold 5/5 done after 43 s (33 iterations)
+unweighted fold 1/5 done after 48 s (24 iterations)
+unweighted fold 2/5 done after 53 s (25 iterations)
+unweighted fold 3/5 done after 55 s (11 iterations)
+unweighted fold 4/5 done after 58 s (16 iterations)
+unweighted fold 5/5 done after 61 s (11 iterations)
+
+== balanced: argmax accuracy 0.7426, macro F1 0.5932
+recall by type: {"Analysis": 0.349, "Backdoor": 0.5933, "DoS": 0.5616, "Exploits": 0.5853, "Fuzzers": 0.8584, "Generic": 0.9595, "Reconnaissance": 0.8064, "Shellcode": 0.8857, "Worms": 0.7009}
+line 0.3: named 62.3%, right when named 94.0%, half named: True
+nameable: Exploits, Fuzzers, Generic
+  Analysis        rows   1341  named right 0.0%  named wrong 2.2%  unclear 97.8%
+  Backdoor        rows   1077  named right 0.0%  named wrong 3.9%  unclear 96.1%
+  DoS             rows   8406  named right 0.0%  named wrong 16.3%  unclear 83.7%
+  Exploits        rows  26833  named right 58.5%  named wrong 2.6%  unclear 38.9%
+  Fuzzers         rows  14620  named right 85.8%  named wrong 0.9%  unclear 13.3%
+  Generic         rows  19159  named right 96.0%  named wrong 2.5%  unclear 1.6%
+  Reconnaissance  rows   7153  named right 0.0%  named wrong 2.3%  unclear 97.7%
+  Shellcode       rows    910  named right 0.0%  named wrong 8.3%  unclear 91.6%
+  Worms           rows    117  named right 0.0%  named wrong 18.8%  unclear 81.2%
+unclear rows with the true type in the two guesses: 0.6257
+unclear pairs: {"Analysis / DoS": 7101, "Backdoor / DoS": 5346, "Reconnaissance / Shellcode": 3504, "DoS / Exploits": 3426, "Analysis / Backdoor": 3390, "Exploits / Reconnaissance": 2680, "Fuzzers / Reconnaissance": 995, "DoS / Shellcode": 769}
+
+== unweighted: argmax accuracy 0.7896, macro F1 0.5352
+recall by type: {"Analysis": 0.2289, "Backdoor": 0.1198, "DoS": 0.049, "Exploits": 0.9382, "Fuzzers": 0.8575, "Generic": 0.9578, "Reconnaissance": 0.7523, "Shellcode": 0.5967, "Worms": 0.2906}
+line 0.3: named 47.6%, right when named 95.6%, half named: False
+nameable: Fuzzers, Generic, Reconnaissance
+  Analysis        rows   1341  named right 0.0%  named wrong 0.7%  unclear 99.3%
+  Backdoor        rows   1077  named right 0.0%  named wrong 3.2%  unclear 96.8%
+  DoS             rows   8406  named right 0.0%  named wrong 2.8%  unclear 97.2%
+  Exploits        rows  26833  named right 0.0%  named wrong 3.8%  unclear 96.2%
+  Fuzzers         rows  14620  named right 85.5%  named wrong 0.5%  unclear 14.0%
+  Generic         rows  19159  named right 95.8%  named wrong 0.4%  unclear 3.8%
+  Reconnaissance  rows   7153  named right 75.2%  named wrong 0.7%  unclear 24.2%
+  Shellcode       rows    910  named right 0.0%  named wrong 19.8%  unclear 80.2%
+  Worms           rows    117  named right 0.0%  named wrong 6.0%  unclear 94.0%
+unclear rows with the true type in the two guesses: 0.868
+unclear pairs: {"DoS / Exploits": 28196, "Exploits / Generic": 4752, "Exploits / Fuzzers": 3896, "Exploits / Reconnaissance": 2236, "Exploits / Shellcode": 595, "Analysis / Exploits": 527, "Exploits / Worms": 477, "DoS / Shellcode": 292}
+
+full fit: {"setting": "balanced", "seconds": 9.5, "iterations": 37, "size_mib_compress3": 1.05, "median_ms_per_call_by_rows": {"1": 6.08, "10": 6.13, "100": 6.89}}
+done in 1.2 min
