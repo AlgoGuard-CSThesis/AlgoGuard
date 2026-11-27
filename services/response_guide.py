@@ -84,7 +84,7 @@ def firewall_commands(address):
     return block, f'Remove-NetFirewallRule -DisplayName "{name}"'
 
 
-def cloud_addresses(url):
+def cloud_addresses(url) -> frozenset | None:
     """The IPv4 addresses of the cloud project's host, or ``None`` if they are unknown."""
     host = urlsplit(url or "").hostname
     if not host:
@@ -103,7 +103,7 @@ def cloud_addresses(url):
 
 
 def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_ip=None,
-          cloud=frozenset()):
+          cloud: frozenset | None = frozenset()):
     """The response guide for one Attack.
 
     ``cloud`` is ``cloud_addresses(...)``: an address in it never gets a command, and ``None``

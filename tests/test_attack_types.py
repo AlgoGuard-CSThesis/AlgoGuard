@@ -125,4 +125,5 @@ def test_a_failing_type_step_leaves_flows_untyped_not_lost(stacking_for_types):
     broken = {**part, "pipeline": None}
     verdicts, type_fields, _, type_error = score_batch(pipeline, rows, columns, broken)
     assert verdicts == score_rows(pipeline, rows, columns)[0]
-    assert type_fields == [None] * len(rows) and "AttributeError" in type_error
+    assert type_fields == [None] * len(rows)
+    assert type_error is not None and "AttributeError" in type_error

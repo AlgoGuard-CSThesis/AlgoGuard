@@ -24,7 +24,7 @@ def test_the_bundle_keeps_the_detector_and_adds_the_part(parts):
     assert bundle["pipeline"] is detector["pipeline"]
     assert bundle["workflow_version"] == detector["workflow_version"]
     found, problem = load_type_part(bundle)
-    assert problem is None and found["figures"] == {"ship": True}
+    assert problem is None and found is not None and found["figures"] == {"ship": True}
     assert "attack_types" not in detector
 
 
@@ -57,6 +57,7 @@ def test_the_bundle_is_recorded_as_a_new_local_model(trained_bundle, tmp_path):
     path = tmp_path / "bundle.joblib"
     new_id = tool.record_bundle(model_id, path)
     original, copy = get_model_result(model_id), get_model_result(new_id)
+    assert original is not None and copy is not None
     assert new_id != model_id and copy["artifact_path"] == str(path)
     for key in ("run_id", "model_name", "version", "accuracy", "f1_score", "roc_auc",
                 "evaluation_status"):

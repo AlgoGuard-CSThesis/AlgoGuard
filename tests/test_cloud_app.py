@@ -925,7 +925,9 @@ def test_a_review_keeps_the_type_filter(typed_cloud):
 def test_a_report_counts_its_alerts_by_type_with_a_guide_per_type(typed_cloud):
     client, page = _typed_alert_page(typed_cloud)
     alert_ids = re.findall(r'name="alert_id" value="(\d+)"', page)
-    request_id = re.search(r'name="request_id" value="([^"]+)"', page).group(1)
+    match = re.search(r'name="request_id" value="([^"]+)"', page)
+    assert match is not None
+    request_id = match.group(1)
     created = client.post("/reports", data={"_csrf_token": client.csrf,
                                             "request_id": request_id, "alert_id": alert_ids})
     assert created.status_code == 302

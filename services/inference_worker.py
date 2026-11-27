@@ -16,6 +16,7 @@ import subprocess
 import sys
 import threading
 from pathlib import Path
+from typing import cast
 
 from services.process_pipe import PIPE_ERRORS
 from services.process_pipe import receive as _receive
@@ -72,7 +73,7 @@ class InferenceWorker:
                 raise InferenceWorkerError("The inference process stopped answering.") from None
         if isinstance(reply, tuple) and len(reply) == 2 and reply[0] == "error":
             raise InferenceWorkerError(f"The inference process failed: {reply[1]}")
-        return reply
+        return cast(tuple, reply)  # score_batch's four values
 
     def close(self):
         if self._closed:
