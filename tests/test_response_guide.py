@@ -102,3 +102,15 @@ def test_cloud_addresses_resolve_and_only_successes_are_cached(monkeypatch):
     assert cloud_addresses("https://project.example.test") == frozenset({"198.51.100.7"})
     assert len(calls) == 2
     assert cloud_addresses("") is None and cloud_addresses(None) is None
+
+
+def test_the_first_step_mentions_a_command_only_when_one_is_shown():
+    """DEF-35: no "command below" when the guide shows no command."""
+    shown = guide("Reconnaissance", source_ip=PUBLIC, destination_ip=PRIVATE)
+    assert shown["command"] and "command below" in shown["steps"][0]
+    for advice in (guide("Reconnaissance"), guide("Exploits"), guide("Unclear", "DoS", "Exploits"),
+                   guide("DoS", source_ip=PRIVATE, destination_ip="10.0.0.1"),
+                   guide("DoS", source_ip=PUBLIC, destination_ip=PRIVATE, cloud=None)):
+        assert advice["command"] is None
+        assert not any("command below" in step for step in advice["steps"]), advice["steps"]
+        assert advice["steps"][0].startswith("Block the outside address")

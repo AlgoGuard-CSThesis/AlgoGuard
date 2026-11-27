@@ -29,8 +29,11 @@ MEANINGS = {
     "Backdoor": "A hidden way into a computer or its data that gets around its security.",
     "Worms": "Malware that copies itself to spread to other computers.",
 }
-BLOCK_STEP = ("Block the outside address on your router or firewall, or on this PC with the "
-              "command below.")
+BLOCK_STEP = "Block the outside address on your router or firewall."
+# Only when the guide shows a command (DEF-35): reports, manual entries and flows without a
+# single public address show none.
+BLOCK_STEP_WITH_COMMAND = ("Block the outside address on your router or firewall, or on this PC "
+                           "with the command below.")
 STEPS = {
     1: [BLOCK_STEP, "Watch the alerts for this address."],
     2: [BLOCK_STEP,
@@ -119,6 +122,7 @@ def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_i
     if level < 3 and address and cloud is not None and address not in cloud:
         block, unblock = firewall_commands(address)
         command = {"address": address, "block": block, "unblock": unblock}
+        steps[0] = BLOCK_STEP_WITH_COMMAND
     endpoints = [str(ip) for ip in (source_ip, destination_ip) if ip] if not address else []
     return {
         "version": GUIDE_VERSION, "type": attack_type, "level": level, "title": TITLES[level],
