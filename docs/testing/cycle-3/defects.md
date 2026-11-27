@@ -1,7 +1,8 @@
 # AlgoGuard test cycle 3: Defect Reports (2026-11-27 onwards)
 
 Numbering continues from cycle 2 (DEF-20 to DEF-33). Each defect also has a card on the Testing
-Kanban.
+Kanban. DEF-36 came from the evaluation of release 0.6.1, not from a cycle 3 test case: it was
+fixed on main and merged into 0.7.
 
 ## DEF-34 New Type column makes the Live Monitor feed and the Alerts table too wide at 1366 px
 
@@ -50,3 +51,35 @@ for an Attack, and on any alert whose outside address is unknown).
 **Actual:** every level 1 and 2 guide starts "Block the outside address on your router or
 firewall, or on this PC with the command below.", but reports never show a command, and neither
 do manual entries or flows without a single public address.
+
+## DEF-36 Respondents cannot get a Python that AlgoGuard accepts: it needs exactly 3.14.6, and python.org now points to 3.14.10
+
+| Field | Value |
+|---|---|
+| Found by | A respondent during the evaluation of 0.6.1, reported by the Lead Architect (area of C3-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-11-27 |
+| Severity / Priority | High / High |
+| Build | 0.6.1+498d7f0, the analyst package of the evaluation (main eb5cf0f has the same code) |
+| Environment | A respondent's Windows computer (details not reported). Reproduced on PC A with Python 3.14.10 from python.org's NuGet package in a scratch folder, so PC A's own Python was not changed |
+| Status | Fixed; waiting for a check on a computer without Python |
+| Fixed in commit | ed28879 on main: AlgoGuard accepts Python 3.14.6 or any later 3.14 release; `ALGOGUARD.cmd` installs Python 3.14.10 when there is no 3.14, and downloads, checks and opens the same installer when only an older 3.14 is there. Checks in e1d2e58; merged into feature/attack-types in cc14a64 |
+| Re-test | 2026-11-27 on PC A: Pass (Test Log rows 35 to 39). Still to do: `ALGOGUARD.cmd` on a Windows account without Python, as TC-17.W2 in cycle 2, or the respondent's own computer (row 40) |
+
+**Steps:** on a computer that has Python 3.14.10 (python.org's current 3.14) and no 3.14.6, unzip
+`AlgoGuard-analyst-0.6.1+498d7f0.zip` and double-click `ALGOGUARD.cmd`. By hand: open python.org's
+3.14.6 page, which now says "Python 3.14.6 has been superseded by Python 3.14.10".
+
+**Expected:** AlgoGuard uses a Python it can safely run, or `ALGOGUARD.cmd` gets one by itself;
+nobody has to look for an older Python on python.org.
+
+**Actual:** `ALGOGUARD.cmd` says "This computer has a Python 3.14 that AlgoGuard cannot use:
+AlgoGuard needs exactly Python 3.14.6" and opens the 3.14.6 page, which points to 3.14.10; the
+3.14.6 installer most likely refuses to install over a newer 3.14. On PC A, 0.6.1's code on Python
+3.14.10 says "Models need Python 3.14.6; this installation runs Python 3.14.10" (model check) and
+"AlgoGuard needs Python 3.14.6; this is 3.14.10" (window). A computer with no Python 3.14 still
+installed, because python.org still serves the 3.14.6 installer (checked 2026-11-27).
+
+**Cause:** 0.6.1 pinned the exact Python release in `find_python.cmd`, the window,
+`SETUP_ALGOGUARD.cmd` and the model check, although an update within 3.14 keeps the same packages
+and reads the same model files: model 72 gives identical scores on 3.14.6 and 3.14.10
+(`test-results/python_3_14_10/`).
