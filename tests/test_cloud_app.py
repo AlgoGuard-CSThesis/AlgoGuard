@@ -38,6 +38,7 @@ from tests.cloud_support import (
     wait_for,
 )
 from tests.fake_supabase import _score_matches_policy
+from tests.test_cloud_outbox import drained
 
 MANUAL_FLOW = {
     "dur": "5.5", "proto": "tcp", "service": "-", "state": "INT", "spkts": "2", "dpkts": "0",
@@ -217,6 +218,9 @@ def test_concurrent_bearer_requests_never_swap_identities(cloud):
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(predict, [ANALYST[0], ADMIN[0]] * 10))
     outbox = cloud.services.outbox
+    # A prediction waits at most a second for its event to be written; on a slow disk it answers
+    # "in memory" first and the writer stores it a moment later (DEF-37: CI read too early).
+    assert drained(outbox)
     with outbox.db_lock:
         owners = dict(outbox.db.execute("select event_uuid,profile_id from event").fetchall())
     for email, event_uuid in results:

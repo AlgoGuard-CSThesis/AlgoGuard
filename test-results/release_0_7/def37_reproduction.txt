@@ -1,0 +1,22 @@
+DEF-37 reproduction and re-test, 2026-11-28 03:10, PC A (Python 3.14.6, main after cccca78).
+
+CI run 46052779003 on cccca78 (release 0.7.0), job "checks (3.14.6)":
+  FAILED tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities
+  KeyError at tests\test_cloud_app.py:223 (an event_uuid the app had answered with was not in
+  the outbox's event table); 1 failed, 855 passed, 23 skipped. The 3.14.10 job passed.
+
+Cause: POST /predict waits at most 1 s for the outbox writer (Outbox.wait_durable) and otherwise
+answers "In memory only - not yet saved"; the writer stores the event a moment later. The test
+read the event table as soon as the 20 concurrent answers came back, without waiting for the
+writer. The app behaves as designed; the test read too early on a slow CI disk.
+
+slow_writer_plugin.py (this folder) makes the writer 1.5 s slower per group, longer than the 1 s
+wait, like a slow disk:
+
+  unchanged test, writer delayed 0.5 s:   1 passed (shorter than the 1 s wait: no failure)
+  unchanged test, writer delayed 1.5 s:   1 failed, KeyError at tests\test_cloud_app.py:223
+  fixed test (waits with drained()), writer delayed 1.5 s, 3 runs: 1 passed, 1 passed, 1 passed
+  fixed test file at normal speed: tests/test_cloud_app.py 49 passed; ruff clean
+
+Run: set PYTHONPATH to this folder, then
+  venv\Scripts\python.exe -m pytest -p slow_writer_plugin tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities
