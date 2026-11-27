@@ -71,7 +71,8 @@ def inference(pipeline, columns, numeric, defaults, repeats):
 def live(pipeline, columns, numeric, defaults, seconds, scorer_kind="in-process"):
     interface = next(item for item in list_capture_interfaces()
                      if "wi-fi" in item["label"].lower())
-    scorer = (LiveScorer(pipeline, columns, monitor.score_rows)
+    # Release 0.7: the live scorer replies like score_batch (verdicts, types, ms, type error).
+    scorer = (LiveScorer(pipeline, columns, monitor.score_batch)
               if scorer_kind == "process" else None)
     if scorer is not None:
         scorer.score([monitor._build_flow_row(dict(defaults), columns, numeric, defaults)])
@@ -91,7 +92,7 @@ def live(pipeline, columns, numeric, defaults, seconds, scorer_kind="in-process"
             rows = [monitor._build_flow_row(item["record"], columns, numeric, defaults)
                     for item in batch]
             if scorer is not None:
-                _verdicts, model_ms = scorer.score(rows)
+                _verdicts, _, model_ms, _ = scorer.score(rows)
             else:
                 _verdicts, model_ms = monitor.classify_rows(pipeline, rows, columns)
             now = time.time()

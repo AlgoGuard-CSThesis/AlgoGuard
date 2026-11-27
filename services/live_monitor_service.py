@@ -43,7 +43,7 @@ from services.deployment_service import DeploymentError, load_active_artifact
 from services.inference_worker import LiveScorer
 
 # classify_rows stays importable from here for the cycle-1 lag harness and older callers.
-from services.scoring_service import classify_rows, score_rows  # noqa: F401
+from services.scoring_service import classify_rows, score_batch, score_rows  # noqa: F401
 from services.traffic_source_service import (
     CsvReplaySource,
     LiveCaptureSource,
@@ -478,8 +478,8 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
     # behind a prediction (DEF-17); replays have no capture threads and score here.
     scorer = None
     if source_type == "live":
-        scorer = LiveScorer(pipeline, feature_columns,
-                            lambda model, rows, columns: score_rows(model, rows, columns))
+        # Legacy local mode stores no attack types (release 0.7), so no type part is passed.
+        scorer = LiveScorer(pipeline, feature_columns, score_batch)
         cleanup.callback(scorer.close)
         if scorer.fallback_reason:
             log_system_event(
@@ -581,7 +581,7 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
                 for item in batch
             ]
             if scorer is not None:
-                verdicts, latency_ms = scorer.score(flow_rows)
+                verdicts, _, latency_ms, _ = scorer.score(flow_rows)
             else:
                 verdicts, latency_ms = score_rows(pipeline, flow_rows, feature_columns)
             for event_data, flow_row, (predicted_value, confidence, attack_score) in zip(
