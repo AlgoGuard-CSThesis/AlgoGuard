@@ -1,0 +1,22 @@
+{# Release 0.7: what to do about an attack (services/response_guide.py). Advice only; AlgoGuard
+   runs nothing. #}
+{% macro response_guide(g, open=false) -%}
+<details class="response-guide"{% if open %} open{% endif %}>
+    <summary>What to do</summary>
+    <p class="guide-warning">{{ g.false_alarm }}</p>
+    <h3 class="guide-title">Level {{ g.level }}: {{ g.title }}{% if g.meaning %} &middot; {{ g.type }}{% endif %}</h3>
+    {% if g.meaning %}<p>{{ g.meaning }}</p>{% endif %}
+    {% if g.unclear_note %}<p>{{ g.unclear_note }}{% if g.guesses %} Closest: {{ g.guesses|join(' or ') }}.{% endif %}</p>{% endif %}
+    {% if g.serious_note %}<p class="guide-serious">{{ g.serious_note }}</p>{% endif %}
+    <ol>{% for step in g.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+    {% if g.command %}
+    <p>To block {{ g.command.address }} on this PC, run this in PowerShell as administrator:</p>
+    <pre class="guide-command"><code>{{ g.command.block }}</code></pre>
+    <p>To remove the block later:</p>
+    <pre class="guide-command"><code>{{ g.command.unblock }}</code></pre>
+    {% elif g.endpoints %}
+    <p>AlgoGuard cannot tell which of {{ g.endpoints|join(' and ') }} is outside your network, so it offers no command.</p>
+    {% endif %}
+    <p>{{ g.after }}</p>
+</details>
+{%- endmacro %}

@@ -44,6 +44,7 @@ from cloud_monitor import (
     CloudMonitor,
     LiveMonitorError,
     attack_scores_supported,
+    attack_types_supported,
     deployment_summary,
     flow_event,
 )
@@ -54,8 +55,10 @@ from model_delivery import ActiveModelStore
 from model_runtime import ModelDeliveryError, verify_manifest
 from node_enrollment import local_node_id
 from services.alert_policy import ALERT_STATUSES
+from services.attack_types import TYPE_FIELDS, UNAVAILABLE, load_type_part
 from services.live_monitor_service import get_options
 from services.password_policy import PASSWORD_RULE_TEXT, password_is_strong
+from services.response_guide import guide
 from services.simulation_service import (
     SimulationServiceError,
     predict_with_artifact,
@@ -566,9 +569,15 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
         }
 
     def manual_prediction(pinned, deployment, payload):
-        outcome = predict_with_artifact(pinned.artifact, payload)
+        types, type_problem = load_type_part(pinned.artifact)
+        outcome = predict_with_artifact(pinned.artifact, payload, types=types)
         event = flow_event(deployment, outcome, outcome["flow_data"], "simulation", None,
-                           include_scores=attack_scores_supported(g.repo))
+                           include_scores=attack_scores_supported(g.repo),
+                           include_types=types is not None and attack_types_supported(g.repo))
+        if outcome.get("type_error"):
+            audit(services.outbox, g.repo.context, "Prediction", "attack_types_failed",
+                  "Failure", f"The attack type was left out: {outcome['type_error']}",
+                  deployment["model_name"])
         submitted = services.outbox.submit(g.repo.context, "manual", event, capped=False)
         persistence = submitted["persistence"]
         if persistence == "in_memory":
@@ -594,6 +603,13 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             "alert_id": None,
             "alert_expected": outcome["prediction"] == "Attack"
             and persistence in ("in_memory", "durable_pending"),
+            # Release 0.7: the attack type and what to do (manual entries have no endpoints,
+            # so the guide offers no command).
+            **{key: outcome.get(key) for key in TYPE_FIELDS},
+            "types_note": None if types else (type_problem or UNAVAILABLE),
+            "guide": guide(outcome.get("attack_type"), outcome.get("attack_type_guess_1"),
+                           outcome.get("attack_type_guess_2"))
+            if outcome["prediction"] == "Attack" else None,
         }
 
     # -- authentication --------------------------------------------------------
