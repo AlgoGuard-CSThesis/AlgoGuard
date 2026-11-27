@@ -892,3 +892,47 @@ def test_a_cloud_without_type_columns_gets_untyped_uploads(typed_cloud, monkeypa
     monkeypatch.setattr(cloud_monitor, "SCORE_SUPPORT_RECHECK_SECONDS", 0.0)
     _, result = _attack_result(client)
     assert _stored_prediction(client, typed_cloud.fake, result)["attack_type"] == "Exploits"
+
+
+def _typed_alert_page(typed_cloud):
+    """A signed-in client whose installation has one typed (Exploits) alert in the cloud."""
+    client = signed_in(typed_cloud.app)
+    _, result = _attack_result(client)
+    wait_for(lambda: client.get(f"/api/events/{result['event_uuid']}").get_json().get("synced"))
+    return client, client.get("/alerts").get_data(as_text=True)
+
+
+def test_alerts_show_the_type_filter_by_it_and_say_what_to_do(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    assert "Exploits" in page and "What to do" in page and 'name="attack_type"' in page
+    assert "Level 2: Block the address, then check this PC" in page
+    assert "Exploits" in client.get("/alerts?attack_type=Exploits").get_data(as_text=True)
+    assert "No alerts recorded" in client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    assert client.get("/alerts?attack_type=Phishing").status_code == 200  # ignored, not an error
+    worms = client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    assert '<option value="Worms" selected>' in worms  # the filter stays chosen
+
+
+def test_a_review_keeps_the_type_filter(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    alert_id = re.findall(r'name="alert_id" value="(\d+)"', page)[0]
+    reviewed = client.post(f"/alerts/{alert_id}/status", data={
+        "_csrf_token": client.csrf, "alert_status": "Acknowledged",
+        "attack_type": "Exploits"})
+    assert reviewed.status_code == 302 and "attack_type=Exploits" in reviewed.headers["Location"]
+
+
+def test_a_report_counts_its_alerts_by_type_with_a_guide_per_type(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    alert_ids = re.findall(r'name="alert_id" value="(\d+)"', page)
+    request_id = re.search(r'name="request_id" value="([^"]+)"', page).group(1)
+    created = client.post("/reports", data={"_csrf_token": client.csrf,
+                                            "request_id": request_id, "alert_id": alert_ids})
+    assert created.status_code == 302
+    detail = client.get(created.headers["Location"]).get_data(as_text=True)
+    assert "Attacks by type" in detail and "What to do" in detail and "Exploits" in detail
+
+
+def test_the_dashboard_shows_the_type_of_recent_alerts(typed_cloud):
+    client, _ = _typed_alert_page(typed_cloud)
+    assert "Exploits" in client.get("/").get_data(as_text=True)

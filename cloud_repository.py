@@ -110,6 +110,7 @@ FILTERS = {
     "predicted_label",
     "is_active",
     "dataset_source",
+    "attack_type",  # release 0.7: the Alerts page's type filter
 }
 ID_FILTERS = {
     "profile_id",

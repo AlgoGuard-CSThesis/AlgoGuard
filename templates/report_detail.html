@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% from "_attack_score.html" import attack_score, attack_score_note %}
+{% from "_attack_type.html" import attack_type_label %}
+{% from "_response_guide.html" import response_guide %}
 
 {% block title %}Report #{{ report.report_id }} | AlgoGuard{% endblock %}
 
@@ -9,16 +11,34 @@
 <section class="panel">
     <div class="table-responsive">
         <table class="table data-table align-middle mb-0">
-            <thead><tr><th>Alert</th><th>Detected (UTC)</th><th>Prediction</th><th>Endpoints</th><th>Model</th><th>Confidence</th><th>Attack score</th><th>Status</th></tr></thead>
+            <thead><tr><th>Alert</th><th>Detected (UTC)</th><th>Prediction</th><th>Endpoints</th><th>Model</th><th>Confidence</th><th>Attack score</th>{% if config.CLOUD_MODE %}<th>Type</th>{% endif %}<th>Status</th></tr></thead>
             <tbody>
                 {% for alert in alerts %}
-                <tr><td><strong>#{{ alert.alert_id }}</strong></td><td>{{ alert.detected_at }}</td><td>#{{ alert.prediction_id }}<small>{{ alert.predicted_label }}</small></td><td>{{ alert.source_ip or '-' }} &rarr; {{ alert.destination_ip or '-' }}</td><td>{{ alert.model_name or 'Legacy model' }}</td><td>{{ '%.2f%%'|format(alert.confidence_score) if alert.confidence_score is not none else 'N/A' }}</td><td>{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}</td><td><span class="status-badge">{{ alert.alert_status }}</span></td></tr>
+                <tr><td><strong>#{{ alert.alert_id }}</strong></td><td>{{ alert.detected_at }}</td><td>#{{ alert.prediction_id }}<small>{{ alert.predicted_label }}</small></td><td>{{ alert.source_ip or '-' }} &rarr; {{ alert.destination_ip or '-' }}</td><td>{{ alert.model_name or 'Legacy model' }}</td><td>{{ '%.2f%%'|format(alert.confidence_score) if alert.confidence_score is not none else 'N/A' }}</td><td>{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}</td>{% if config.CLOUD_MODE %}<td>{{ attack_type_label(alert) }}</td>{% endif %}<td><span class="status-badge">{{ alert.alert_status }}</span></td></tr>
                 {% else %}
-                <tr><td colspan="8"><div class="empty-state"><i class="bi bi-shield-check"></i><h2>No visible evidence</h2></div></td></tr>
+                <tr><td colspan="{{ 9 if config.CLOUD_MODE else 8 }}"><div class="empty-state"><i class="bi bi-shield-check"></i><h2>No visible evidence</h2></div></td></tr>
                 {% endfor %}
             </tbody>
         </table>
     </div>
 </section>
+{% if config.CLOUD_MODE and type_counts %}
+{# Release 0.7: attacks by type, and what to do once per type. #}
+<section class="panel">
+    <h2>Attacks by type</h2>
+    <table class="table data-table align-middle mb-0">
+        <thead><tr><th>Type</th><th>Alerts</th></tr></thead>
+        <tbody>
+            {% for name, count in type_counts %}
+            <tr><td>{{ 'Type unclear' if name == 'Unclear' else (name or 'No type') }}</td><td>{{ count }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+<section class="panel">
+    <h2>What to do</h2>
+    {% for g in type_guides %}{{ response_guide(g, open=true) }}{% endfor %}
+</section>
+{% endif %}
 <p><a class="text-link" href="{{ url_for('reports') }}">Back to reports</a></p>
 {% endblock %}
