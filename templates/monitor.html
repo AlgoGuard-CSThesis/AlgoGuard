@@ -161,13 +161,12 @@
                         <th>Verdict</th>
                         <th>Confidence</th>
                         <th>Attack score</th>
-                        {% if config.CLOUD_MODE %}<th>Type</th>{% endif %}
                         <th>Actual</th>
                         {% if config.CLOUD_MODE %}<th>Saved</th>{% endif %}
                     </tr>
                 </thead>
                 <tbody id="feedBody">
-                    <tr class="feed-empty-row"><td colspan="{{ 10 if config.CLOUD_MODE else 8 }}">Start a session to see classified traffic.</td></tr>
+                    <tr class="feed-empty-row"><td colspan="{{ 9 if config.CLOUD_MODE else 8 }}">Start a session to see classified traffic.</td></tr>
                 </tbody>
             </table>
         </div>
@@ -458,27 +457,25 @@
                 scoreBadge.textContent = "Not scored";
             }
             scoreCell.appendChild(scoreBadge);
-            row.appendChild(scoreCell);
-
-            // The attack type arrives with the event (release 0.7, cloud mode): a name,
-            // "Unclear" or none.
-            if (CLOUD_MODE) {
-                const typeCell = document.createElement("td");
+            // The attack type arrives with the event (release 0.7, cloud mode). It sits under
+            // the score so the feed keeps its width (DEF-34): a name or "Type unclear".
+            if (CLOUD_MODE && event.attack_type) {
+                const typeLine = document.createElement("div");
+                typeLine.className = "feed-type";
                 if (event.attack_type === "Unclear") {
-                    typeCell.textContent = "Type unclear";
+                    typeLine.textContent = "Type unclear";
                     if (event.attack_type_guess_1) {
-                        typeCell.title = "Closest: " + event.attack_type_guess_1 + " or "
+                        typeLine.title = "Closest: " + event.attack_type_guess_1 + " or "
                             + event.attack_type_guess_2;
                     }
-                } else if (event.attack_type) {
-                    const typeProbability = Number(event.attack_type_p1);
-                    typeCell.textContent = event.attack_type + (Number.isFinite(typeProbability)
-                        ? " · " + (typeProbability * 100).toFixed(0) + "%" : "");
                 } else {
-                    typeCell.textContent = verdict === "Attack" ? "—" : "";
+                    const typeProbability = Number(event.attack_type_p1);
+                    typeLine.textContent = event.attack_type + (Number.isFinite(typeProbability)
+                        ? " · " + (typeProbability * 100).toFixed(0) + "%" : "");
                 }
-                row.appendChild(typeCell);
+                scoreCell.appendChild(typeLine);
             }
+            row.appendChild(scoreCell);
 
             const actualCell = document.createElement("td");
             if (event.actual === null || event.actual === undefined) {
@@ -569,7 +566,7 @@
         const row = document.createElement("tr");
         row.className = "feed-empty-row";
         const cell = document.createElement("td");
-        cell.colSpan = CLOUD_MODE ? 10 : 8;
+        cell.colSpan = CLOUD_MODE ? 9 : 8;
         cell.textContent = "Waiting for classified traffic…";
         row.appendChild(cell);
         feedBody.replaceChildren(row);

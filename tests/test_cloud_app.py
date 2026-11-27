@@ -938,3 +938,15 @@ def test_a_report_counts_its_alerts_by_type_with_a_guide_per_type(typed_cloud):
 def test_the_dashboard_shows_the_type_of_recent_alerts(typed_cloud):
     client, _ = _typed_alert_page(typed_cloud)
     assert "Exploits" in client.get("/").get_data(as_text=True)
+
+
+def test_types_sit_under_the_score_so_the_tables_keep_their_width(typed_cloud):
+    """DEF-34: no extra column on the Live Monitor feed or the Alerts table at 1366 px."""
+    client, page = _typed_alert_page(typed_cloud)
+    header = re.search(r"<thead>(.*?)</thead>", page, re.S)
+    assert header is not None
+    assert "<th>Type</th>" not in header.group(1) and header.group(1).count("<th") == 11
+    assert "Exploits" in page and "What to do" in page  # still shown, under the score
+    assert 'class="filter-grid filter-grid-alerts"' in page
+    monitor = client.get("/monitor").get_data(as_text=True)
+    assert "<th>Type</th>" not in monitor and 'colspan="9"' in monitor

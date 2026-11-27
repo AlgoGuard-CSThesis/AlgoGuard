@@ -16,7 +16,7 @@
 
 {% if config.CLOUD_MODE %}
 <form class="panel filter-panel" method="get">
-    <div class="filter-grid">
+    <div class="filter-grid filter-grid-alerts">
         {{ node_select(scope) }}
         <div><label class="form-label" for="date_from">From (UTC)</label><input class="form-control" type="date" id="date_from" name="date_from" value="{{ dates.date_from }}"></div>
         <div><label class="form-label" for="date_to">To (UTC)</label><input class="form-control" type="date" id="date_to" name="date_to" value="{{ dates.date_to }}"></div>
@@ -34,7 +34,7 @@
 <section class="panel">
     <div class="table-responsive">
         <table class="table data-table align-middle mb-0 alert-table">
-            <thead><tr>{% if config.CLOUD_MODE %}<th><span class="visually-hidden">Select for report</span></th>{% endif %}<th>Alert</th>{% if config.CLOUD_MODE %}<th>Computer</th>{% endif %}<th>Detected (UTC)</th><th>Source &rarr; Destination</th><th>Prediction</th><th>Confidence</th><th>Attack score</th>{% if config.CLOUD_MODE %}<th>Type</th>{% endif %}<th>Status</th><th>Review</th><th>Description</th></tr></thead>
+            <thead><tr>{% if config.CLOUD_MODE %}<th><span class="visually-hidden">Select for report</span></th>{% endif %}<th>Alert</th>{% if config.CLOUD_MODE %}<th>Computer</th>{% endif %}<th>Detected (UTC)</th><th>Source &rarr; Destination</th><th>Prediction</th><th>Confidence</th><th>Attack score</th><th>Status</th><th>Review</th><th>Description</th></tr></thead>
             <tbody>
                 {% for alert in alerts %}
                 {% set reviewed = alert.alert_status in ('Acknowledged', 'Resolved') %}
@@ -48,8 +48,8 @@
                     {# Every alert is an Attack verdict, so the cell names the model that made it. #}
                     <td>#{{ alert.prediction_id }}<small>{{ alert.model_name or 'Legacy model' }}</small></td>
                     <td>{{ '%.2f%%'|format(alert.confidence_score) if alert.confidence_score is not none else 'N/A' }}</td>
-                    <td>{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}</td>
-                    {% if config.CLOUD_MODE %}<td class="type-cell">{{ attack_type_label(alert) }}{% if alert.guide %}{{ response_guide(alert.guide) }}{% endif %}</td>{% endif %}
+                    {# Release 0.7: the type and the guide sit under the score, so the table keeps its width (DEF-34). #}
+                    <td class="score-cell">{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}{% if config.CLOUD_MODE %}<div class="alert-type">{{ attack_type_label(alert) }}</div>{% if alert.guide %}{{ response_guide(alert.guide) }}{% endif %}{% endif %}</td>
                     <td><span class="status-badge review-{{ (alert.alert_status or 'unknown')|lower }}">{{ alert.alert_status }}</span></td>
                     <td>
                         {% if config.CLOUD_MODE and not alert.writable %}<span class="text-muted-soft" title="Review this alert on the computer that recorded it">View only</span>{% else %}
@@ -64,7 +64,7 @@
                     <td class="description-cell">{{ alert.description }}</td>
                 </tr>
                 {% else %}
-                <tr><td colspan="{{ 12 if config.CLOUD_MODE else 9 }}"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2>{% if config.CLOUD_MODE %}<p>Alerts appear here after their records upload. Queued records are shown on the dashboard.</p>{% endif %}</div></td></tr>
+                <tr><td colspan="{{ 11 if config.CLOUD_MODE else 9 }}"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2>{% if config.CLOUD_MODE %}<p>Alerts appear here after their records upload. Queued records are shown on the dashboard.</p>{% endif %}</div></td></tr>
                 {% endfor %}
             </tbody>
         </table>
