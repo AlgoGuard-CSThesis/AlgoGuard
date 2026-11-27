@@ -1,0 +1,34 @@
+Switch-on preparation, 2026-11-28 about 05:50 (Asia/Manila), PC A, main 89d4589. Read-only: nothing was applied.
+
+venv\Scripts\python.exe cloud_migrate.py --status
+Target: the hosted pilot (Supabase transaction pooler, sslmode=require)
+  [applied] 20260922010000_baseline_deny_by_default.sql
+  [applied] 20260922020000_identity_core.sql
+  [applied] 20260922030000_application_tables.sql
+  [applied] 20260922040000_ingest_events_and_manifests.sql
+  [applied] 20260925010000_protected_roles.sql
+  [applied] 20260926010000_enrollment_administration.sql
+  [applied] 20260926011000_identity_owner_runtime.sql
+  [applied] 20260926020000_relational_access.sql
+  [applied] 20260926030000_atomic_flow_contract.sql
+  [applied] 20260926031000_service_rpc_schema_usage.sql
+  [applied] 20260926040000_model_publication.sql
+  [applied] 20260927010000_capture_lifecycle.sql
+  [applied] 20260927020000_operational_reports.sql
+  [applied] 20260927030000_application_audit.sql
+  [applied] 20260928010000_legacy_transfer.sql
+  [applied] 20261025010000_attack_score_bands.sql
+  [applied] 20261027010000_node_health.sql
+  [applied] 20261027020000_node_read_once.sql
+  [applied] 20261027030000_retention.sql
+  [PENDING] 20261127010000_attack_types.sql
+exit: 0
+
+venv\Scripts\python.exe cloud_migrate.py --dry-run
+Target: the hosted pilot (Supabase transaction pooler, sslmode=require)
+1 pending migration(s):
+  20261127010000_attack_types.sql  sha256=47c930407a4d…
+Dry run: nothing was applied.
+exit: 0
+
+Migration checksum as cloud_migrate.py computes it (line endings normalised to LF): 47c930407a4dfbc7b15b2c37c0b65afe17f6c11beaceadd33e793da3fb53f38e

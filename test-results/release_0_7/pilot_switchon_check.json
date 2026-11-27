@@ -1,0 +1,55 @@
+{
+  "active_manifests": [
+    5
+  ],
+  "check_constraint": true,
+  "predictions": {
+    "typed": 0,
+    "total": 14170
+  },
+  "computers_by_version_and_deployment": [
+    {
+      "app_version": "0.6.0+7fe5251",
+      "deployment_id": 3,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+24e2d6e",
+      "deployment_id": 4,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+498d7f0",
+      "deployment_id": 4,
+      "computers": 2
+    }
+  ],
+  "verify_manifest_0_7": "accepted",
+  "manifest_5": {
+    "status": "active",
+    "object_bytes": 33486053,
+    "workflow_version": "stacking-five-v4",
+    "python_version": "3.14.6",
+    "sha256": "6cd4a0700ce5b1c305687fb058f26af389da5f9fe5a8af638dde3b900f35c088"
+  },
+  "same_compatibility_as_manifest_4": {
+    "workflow_version": true,
+    "feature_schema_version": true,
+    "python_version": true,
+    "dependency_versions": true,
+    "dependency_lock": true
+  },
+  "manifest_4_status": "superseded",
+  "type_columns": {
+    "prediction": true,
+    "alert_detail": true
+  },
+  "type_column_types": {
+    "attack_type_p1": "double precision",
+    "attack_type_p2": "double precision",
+    "attack_type": "text",
+    "attack_type_guess_1": "text",
+    "attack_type_guess_2": "text",
+    "attack_type_policy": "text"
+  }
+}

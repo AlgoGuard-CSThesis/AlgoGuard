@@ -22,7 +22,12 @@ Windows account without Python (Test Log row 40).
 instead of after the last respondent. `feature/attack-types` was merged into main as cccca78
 (the same files as the tested branch; analyst package 0.7.0+cccca78). Until the switch-on, a 0.7
 computer shows "Attack types are not available with this model" and uploads untyped; TC3-28 runs
-after the switch-on.
+after the switch-on. Later the same day the Lead Architect decided to proceed with 0.7:
+respondents get the 0.7.0+cccca78 package. The switch-on bundle was built and checked (local model
+97, Test Log row 50), and at the Lead Architect's word ("just update it to 0.7") the pilot was
+switched on at 06:01 to 06:05: the migration applied, and the bundle published as deployment 5 on
+the second attempt (the first stopped during the upload and left nothing behind; rows 51 and 52).
+TC3-28's cloud checks passed (row 53); its in-app part on PC A is still to do.
 
 DEF-37 came from CI on that merge: a cloud test read the outbox before its writer had stored the
 events on a slow CI disk, and the next run failed it on one 503 from the in-process fake cloud.
@@ -41,8 +46,9 @@ Only the test was wrong; it now waits for the writer and tries a 503 again.
 | C3-SEC-01 Response guide safety | TC3-18 to TC3-20 | Pass |
 | C3-PRF-01 Performance | TC3-21 | Pass: type step median 5-6 ms |
 | C3-USE-01 Usability | TC3-22 | Pass after DEF-34, and again on main (65 pages, 0 problems, 0 overflow); DEF-36 fixed, waiting for the install check on an account without Python |
-| C3-REG-01 Regression and compatibility | TC3-23 to TC3-26 | Pass: identical scores; 0.6.1 loads the bundle; clean install 0.7.0+863dce9 and again on main (0.7.0+d81fe9a); bundle tool refusals |
-| (deferred) | TC3-27, TC3-28 | Not executed |
+| C3-REG-01 Regression and compatibility | TC3-23 to TC3-26 | Pass: identical scores; 0.6.1 loads the bundle; clean install 0.7.0+863dce9 and again on main (0.7.0+d81fe9a); bundle tool refusals; the real switch-on bundle (local model 97): identical scores, the publish checks pass |
+| (switch-on) | TC3-28 | Cloud part Pass (rows 51 to 53): migration applied, bundle active as deployment 5, accepted by the 0.7 manifest check, the same compatibility fields as deployment 4; in-app part on PC A still to do |
+| (deferred) | TC3-27 | Not executed |
 
 ## 3. Defects
 
@@ -72,7 +78,8 @@ usually shorter; whether to shorten the Computer column is the Lead Architect's 
   Worms and Backdoor are never named; the test's 228 Generic rows were named correctly only 20.6%
   of the time.
 - **Switch-on order matters:** cloud migration first, then the bundle, then the computers. A
-  computer on 0.6.1 ignores the types; PC B still needs updating.
+  computer on 0.6.1 ignores the types. PC B reports 0.6.1+498d7f0, so it keeps detecting and
+  shows types only after it gets 0.7.
 
 ## 5. Evidence
 
@@ -80,7 +87,10 @@ usually shorter; whether to shorten the Computer column is the Lead Architect's 
 - `test-results/release_0_7/`: `bundle_checks.json`, `old_client_check.txt`,
   `ui_walk_cb125d9.json`, `ui_walk_863dce9.json`, `ui_walk_baseline_498d7f0.json`,
   `clean_install_863dce9.json`; on main: `setup_smoke_cccca78.txt`, `ui_walk_main_2818ca4.json`,
-  `clean_install_d81fe9a.json`; DEF-37: `def37_reproduction.txt`, `slow_writer_plugin.py`
+  `clean_install_d81fe9a.json`; DEF-37: `def37_reproduction.txt`, `slow_writer_plugin.py`;
+  switch-on preparation: `check_real_bundle.py`, `real_bundle_model_97.json`,
+  `pilot_dry_run_20261128.txt`; switch-on: `switch_on_20261128.txt`, `publication_state.py`,
+  `publish_with_timings.py`, `pilot_switchon_check.py`, `pilot_switchon_check.json`
 - `test-results/python_3_14_10/` (DEF-36: Python 3.14.10 checks, identical model scores, the
   download dry runs, both suites)
 - `test-results/board_updates_20261127_*.json` (board changes)

@@ -1,0 +1,50 @@
+Switch-on of release 0.7 on the hosted pilot, 2026-11-28 (Asia/Manila), PC A, main 89d4589.
+Decision: the Lead Architect, "just update it to 0.7". Order of docs/MAINTAINER_GUIDE.md section 5.
+The "Target:" lines (the pilot's database host) are left out. No secret was printed.
+
+== 1. Cloud first: the attack-types migration (06:01:45 to 06:01:49) ==
+venv\Scripts\python.exe cloud_migrate.py --yes
+1 pending migration(s):
+  20261127010000_attack_types.sql  sha256=47c930407a4d…
+applied  20261127010000_attack_types.sql
+Done.
+exit: 0
+
+venv\Scripts\python.exe cloud_migrate.py --status   (last three lines)
+  [applied] 20261027020000_node_read_once.sql
+  [applied] 20261027030000_retention.sql
+  [applied] 20261127010000_attack_types.sql
+exit: 0
+venv\Scripts\python.exe cloud_migrate.py --dry-run
+Up to date: no pending migrations.
+
+== 2. Publish local model 97 (the bundle), first attempt (06:02:08 to 06:02:28) ==
+venv\Scripts\python.exe publish_model.py --model-id 97 --publication-id 9fe058d5-1cff-47fd-b567-c33b8ef7b644 --yes
+Publication failed: Publication incomplete during upload. Operation failed. Retry the same publication identity.
+exit: 1
+
+State afterwards (read-only, publication_state.py):
+this publication: manifest 5, deployment 5, model 5, status 'orphaned',
+  note 'Publication incomplete; retry by publication identity', object_bytes 33486053,
+  sha256 6cd4a0700ce5...
+active: manifest 4, deployment 4 (run 13 alone, 33060140 bytes) - unchanged for every computer
+object HEAD: 400 (the storage API's answer for a missing object): the file never reached storage
+"Operation failed." means a network-level error; publish_model.py does not name it. Every storage
+call in publish_model.py is given 10 s (timeout=10). Cause of this stop: not known.
+
+== 3. Retry with the same publication ID (06:05:25 to 06:05:38) ==
+The guide's path for a failed publication. Run through publish_with_timings.py, which calls the
+same publish_model.publish() with the same arguments and also times each storage call:
+venv\Scripts\python.exe publish_with_timings.py c:\Users\sanmi\AlgoGuard 97 9fe058d5-1cff-47fd-b567-c33b8ef7b644
+{"publication_id": "9fe058d5-1cff-47fd-b567-c33b8ef7b644", "manifest_id": 5, "deployment_id": 5, "status": "active"}
+total 8.4 s; storage calls: [{"method": "HEAD", "result": 400, "seconds": 0.65}, {"method": "POST", "result": 200, "seconds": 2.38}, {"method": "GET", "result": 200, "seconds": 0.59}]
+exit: 0
+
+State afterwards (read-only, publication_state.py):
+this publication: manifest 5, deployment 5, status 'active', note None, object_bytes 33486053,
+  sha256 6cd4a0700ce5...
+active: manifest 5 only (stacking-five-v4)
+object HEAD: 200, content-length 33486053
+
+== 4. Cloud checks: pilot_switchon_check.json ==
+Undo, if ever needed: publish model 72 again with a new publication ID; the new columns stay.

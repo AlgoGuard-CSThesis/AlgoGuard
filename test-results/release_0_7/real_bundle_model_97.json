@@ -1,0 +1,61 @@
+{
+  "local_model": 97,
+  "artifact_path": "saved_models\\attack_types_v1\\bundle_model_72.joblib",
+  "record": {
+    "run_id": 13,
+    "model_name": "Stacking Ensemble",
+    "version": "stacking-five-v4",
+    "f1_score": 94.646639,
+    "accuracy": 94.795432,
+    "roc_auc": 99.266842
+  },
+  "publish_prechecks": {
+    "eligible": true,
+    "reason": "Stacking passed every deployment quality requirement.",
+    "bytes": 33486053,
+    "within_limit": true,
+    "sha256": "6cd4a0700ce5b1c305687fb058f26af389da5f9fe5a8af638dde3b900f35c088",
+    "workflow_version": "stacking-five-v4",
+    "python_version": "3.14.6",
+    "training_runtime": "3.14.6"
+  },
+  "identical_scores": {
+    "holdout_eval.csv": {
+      "rows": 15939,
+      "identical": true
+    },
+    "algoguard_big.csv": {
+      "rows": 5000,
+      "identical": true
+    },
+    "algoguard_bigger.csv": {
+      "rows": 10000,
+      "identical": true
+    },
+    "algoguard_biggest.csv": {
+      "rows": 20000,
+      "identical": true
+    }
+  },
+  "all_identical": true,
+  "type_part": {
+    "loads": true,
+    "problem": null,
+    "tested_loads": true,
+    "attack_rows": 3403,
+    "same_types_as_tested_bundle": true,
+    "figures": {
+      "share_named": 0.6773,
+      "right_when_named": 0.8772
+    },
+    "types_given": {
+      "Generic": 1604,
+      "Unclear": 666,
+      "Exploits": 556,
+      "Fuzzers": 342,
+      "Reconnaissance": 227,
+      "Analysis": 5,
+      "DoS": 3
+    }
+  }
+}

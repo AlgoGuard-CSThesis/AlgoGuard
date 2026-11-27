@@ -1,0 +1,14 @@
+{
+  "applied": "2026-11-28 05:52",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C3-REG-01",
+      "action": "real switch-on bundle checked (2026-11-28 05:52); status Done"
+    },
+    {
+      "card": "C3-LOG-01",
+      "action": "Test Log rows 1-50 (2026-11-28 05:52); status Done"
+    }
+  ]
+}
