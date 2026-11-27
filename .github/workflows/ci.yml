@@ -19,14 +19,19 @@ jobs:
     # AlgoGuard targets Windows (Npcap, PowerShell setup), so the checks run there too.
     runs-on: windows-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        # AlgoGuard runs on Python 3.14.6 (the release its models were made with, recorded in
+        # requirements-model.lock) or any later 3.14 release: check the oldest and the one that
+        # ALGOGUARD.cmd installs (launcher_core.PYTHON_MINIMUM and PYTHON_INSTALL).
+        python-version: ["3.14.6", "3.14.10"]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
         with:
-          # Must match the runtime recorded in requirements-model.lock (model_runtime.PYTHON_VERSION):
-          # the app refuses to load models on any other patch release.
-          python-version: "3.14.6"
+          python-version: ${{ matrix.python-version }}
 
       - uses: actions/setup-node@v4
         with:

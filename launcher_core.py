@@ -20,8 +20,13 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-# Also in find_python.cmd (PYTHON_VERSION), which ALGOGUARD.cmd and SETUP_ALGOGUARD.cmd use.
-PYTHON_VERSION = "3.14.6"
+# AlgoGuard runs on PYTHON_MINIMUM, the release its models were made with, or any later release
+# of the same series (3.14): an update within 3.14 keeps the same packages and reads the same model
+# files. ALGOGUARD.cmd installs PYTHON_INSTALL when it finds no such Python. Both values are also
+# in find_python.cmd, which ALGOGUARD.cmd and SETUP_ALGOGUARD.cmd use; model_runtime.py applies
+# the same rule to models.
+PYTHON_MINIMUM = "3.14.6"
+PYTHON_INSTALL = "3.14.10"
 URL_NAME = "NEXT_PUBLIC_SUPABASE_URL"
 KEY_NAME = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY"
 DEFAULT_PORT = 5000
@@ -171,15 +176,23 @@ def port_in_use(port: int) -> bool:
         return False
 
 
+def python_usable(version: str) -> bool:
+    """Whether AlgoGuard runs on this Python: PYTHON_MINIMUM or a later release of its series."""
+    series, _, first = PYTHON_MINIMUM.rpartition(".")
+    match = re.fullmatch(rf"{re.escape(series)}\.(\d+)", version)
+    return match is not None and int(match.group(1)) >= int(first)
+
+
 def status(folder, *, current_version=None, system_root=None) -> Status:
     """What is ready in this AlgoGuard folder, as five checks for the window."""
     folder = Path(folder)
     version = current_version or platform.python_version()
-    python = Check(version == PYTHON_VERSION,
-                   f"{version} found" if version == PYTHON_VERSION
-                   else f"AlgoGuard needs Python {PYTHON_VERSION}; this is {version}")
+    usable = python_usable(version)
+    python = Check(usable, f"{version} found" if usable
+                   else f"AlgoGuard needs Python {PYTHON_MINIMUM} or a later 3.14; this is "
+                        f"{version}")
     installed = python_version_of(venv_python(folder)) if venv_python(folder).exists() else ""
-    if installed == PYTHON_VERSION:
+    if python_usable(installed):
         packages = Check(True, "Installed")
         code, message = check_settings(folder)
         # config.py's own wording points to the .env file, which is right for the manual route;
@@ -215,7 +228,7 @@ def setup_steps(folder, base_python=None) -> list[Step]:
     base = str(base_python or Path(sys.executable).with_name("python.exe"))
     python = venv_python(folder)
     steps = []
-    if not (python.exists() and python_version_of(python) == PYTHON_VERSION):
+    if not (python.exists() and python_usable(python_version_of(python))):
         steps.append(Step("Creating the Python environment", [base, "-m", "venv", "venv"]))
     steps.append(Step("Installing AlgoGuard's Python packages (a few minutes the first time)",
                       [str(python), "-m", "pip", "install", "--disable-pip-version-check",

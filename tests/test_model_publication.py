@@ -58,6 +58,28 @@ def test_the_publisher_says_why_it_refused(monkeypatch, capsys):
     assert "The evaluated local model does not exist." in capsys.readouterr().out
 
 
+@pytest.mark.parametrize("version, accepted", [
+    ("3.14.6", True), ("3.14.10", True), ("3.14.5", False), ("3.13.9", False), ("3.15.0", False),
+])
+def test_a_model_made_on_the_same_314_series_is_accepted(version, accepted):
+    runtime = {**training_runtime(), "python": version}
+    artifact = {"feature_columns": list(FLOW_FEATURE_COLUMNS), "training_runtime": runtime}
+    if accepted:
+        verify_artifact_contract(artifact)
+    else:
+        with pytest.raises(ModelDeliveryError, match="runtime"):
+            verify_artifact_contract(artifact)
+
+
+def test_a_model_made_with_other_packages_or_extra_runtime_fields_is_refused():
+    runtime = training_runtime()
+    for changed in ({**runtime, "dependencies": {**runtime["dependencies"], "numpy": "0.0.0"}},
+                    {**runtime, "platform": "other"}, "3.14.6"):
+        artifact = {"feature_columns": list(FLOW_FEATURE_COLUMNS), "training_runtime": changed}
+        with pytest.raises(ModelDeliveryError, match="runtime"):
+            verify_artifact_contract(artifact)
+
+
 def test_artifact_requires_producer_versions_and_exact_feature_schema():
     artifact: dict = {"feature_columns": list(FLOW_FEATURE_COLUMNS)}
     with pytest.raises(ModelDeliveryError, match="runtime"):

@@ -1,18 +1,27 @@
 @echo off
 REM ---------------------------------------------------------------------
-REM Finds Python 3.14.6 (64-bit, with Tcl/Tk) for AlgoGuard. ALGOGUARD.cmd
-REM and SETUP_ALGOGUARD.cmd call it; it is not meant to be run by itself,
-REM and it never changes anything.
+REM Finds a Python that AlgoGuard can use: Python 3.14.6 or a later 3.14
+REM release (64-bit, with Tcl/Tk). ALGOGUARD.cmd and SETUP_ALGOGUARD.cmd
+REM call it; it is not meant to be run by itself, and it never changes
+REM anything.
 REM
 REM Sets PYTHON (python.exe) and PYTHONW (pythonw.exe) when it finds one,
-REM or OTHER_PYTHON when only another Python 3.14 is installed. It looks
-REM in this order: the Python launcher (py -3.14), the folder where
-REM ALGOGUARD.cmd installs Python, and the Windows registry (PEP 514).
+REM or OTHER_PYTHON and OTHER_VERSION when only another Python 3.14 is
+REM installed (older than 3.14.6, or without Tcl/Tk). It looks in this
+REM order: the Python launcher (py -3.14), the folder where ALGOGUARD.cmd
+REM installs Python, and the Windows registry (PEP 514).
+REM
+REM PYTHON_MINIMUM is the release AlgoGuard's models were made with; any
+REM later 3.14 release runs them too. PYTHON_INSTALL is the release that
+REM ALGOGUARD.cmd downloads when it finds none. launcher_core.py holds the
+REM same two values.
 REM ---------------------------------------------------------------------
-set "PYTHON_VERSION=3.14.6"
+set "PYTHON_MINIMUM=3.14.6"
+set "PYTHON_INSTALL=3.14.10"
 set "PYTHON="
 set "PYTHONW="
 set "OTHER_PYTHON="
+set "OTHER_VERSION="
 set "AG_CANDIDATE="
 set "AG_PROBE=%TEMP%\AlgoGuard-python-%RANDOM%.txt"
 
@@ -35,6 +44,7 @@ exit /b 1
 for %%i in ("%PYTHON%") do set "PYTHONW=%%~dpipythonw.exe"
 if not exist "%PYTHONW%" set "PYTHONW=%PYTHON%"
 set "OTHER_PYTHON="
+set "OTHER_VERSION="
 del "%AG_PROBE%" >nul 2>&1
 set "AG_PROBE="
 set "AG_CANDIDATE="
@@ -43,11 +53,15 @@ exit /b 0
 :ag_try
 if defined PYTHON exit /b 0
 if not exist "%~1" exit /b 0
-"%~1" -c "import platform, sys, tkinter; sys.exit(platform.python_version() != '%PYTHON_VERSION%')" <nul >nul 2>&1
+REM Usable: the same series as PYTHON_MINIMUM (3.14), at that release or later, with Tcl/Tk.
+"%~1" -c "import sys, tkinter; low = tuple(map(int, sys.argv[1].split('.'))); sys.exit(sys.version_info[:2] != low[:2] or sys.version_info[:3] < low)" %PYTHON_MINIMUM% <nul >nul 2>&1
 if errorlevel 1 goto ag_other
 set "PYTHON=%~1"
 exit /b 0
 :ag_other
-"%~1" -c "import sys; sys.exit(sys.version_info[:2] != (3, 14))" <nul >nul 2>&1
-if not errorlevel 1 set "OTHER_PYTHON=%~1"
+"%~1" -c "import platform, sys; print(platform.python_version()); sys.exit(sys.version_info[:2] != (3, 14))" <nul >"%AG_PROBE%" 2>nul
+if errorlevel 1 exit /b 0
+set "OTHER_PYTHON=%~1"
+set /p OTHER_VERSION=<"%AG_PROBE%"
+if not defined OTHER_VERSION set "OTHER_VERSION=3.14"
 exit /b 0

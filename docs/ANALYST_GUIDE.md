@@ -13,10 +13,11 @@ addresses, ports, sizes and timing. **Capture only on networks you are allowed t
 ## 1. What you need
 
 - Windows 10 or 11, 64-bit, with an internet connection.
-- **Python 3.14.6 (64-bit).** The model only loads with this exact version. You don't need to
-  install it yourself: if it is missing, `ALGOGUARD.cmd` offers to install it for you (section
-  2). To install it by hand instead, use the "Windows installer (64-bit)" from
-  <https://www.python.org/downloads/release/python-3146/> with the default options.
+- **Python 3.14 (64-bit), version 3.14.6 or later.** The model was made with 3.14.6 and loads on
+  any later 3.14 release, but not on 3.13 or 3.15. You don't need to install it yourself: if
+  there is none, `ALGOGUARD.cmd` installs Python 3.14.10 for you (section 2). To install it by
+  hand instead, use the "Windows installer (64-bit)" from
+  <https://www.python.org/downloads/release/python-31410/> with the default options.
 - **Npcap**, only if you want to capture live traffic. The AlgoGuard window's **Install Npcap**
   button gets it for you (section 2). Replaying recorded files and samples works without it.
 - From your administrator: your **e-mail address and password**, the project **URL** (starts
@@ -28,13 +29,19 @@ addresses, ports, sizes and timing. **Capture only on networks you are allowed t
 1. Unzip the AlgoGuard package to a folder you own, for example `C:\AlgoGuard`. Do not run it
    from a USB stick or a network drive. The zip holds one folder named `AlgoGuard`; the files
    named below are inside it.
-2. Double-click **`ALGOGUARD.cmd`**. If Python 3.14.6 is missing, it asks
-   `Install Python 3.14.6 and set up AlgoGuard now? [Y/N]`. Press **Y**:
-   - it downloads the official installer from python.org (about 30 MB);
+2. Double-click **`ALGOGUARD.cmd`**. If the computer has a Python it can use (3.14.6 or a later
+   3.14), the AlgoGuard window opens at once. If there is no Python 3.14, it asks
+   `Install Python 3.14.10 and set up AlgoGuard now? [Y/N]`. Press **Y**:
+   - it downloads the official installer from python.org (about 32 MB);
    - it checks that the file is exactly the one python.org publishes, and deletes it otherwise;
    - it installs Python for your Windows account only, with a progress bar, and never changes a
      Python already on the computer. If Windows asks you to allow the installer, allow it (on an
      account without administrator rights, an administrator approves it).
+
+   If the computer has an older Python 3.14 (3.14.0 to 3.14.5), it asks
+   `Download Python 3.14.10 and open its installer now? [Y/N]` instead. Press **Y**: it downloads
+   and checks the same installer and opens it. Press **Upgrade Now** (or **Install Now**) there,
+   and close the installer when it says that setup was successful.
 
    Press **N** to install Python yourself instead: the download page opens.
 3. The AlgoGuard window opens and, the first time, offers to **set up** AlgoGuard (right after
@@ -240,8 +247,8 @@ Administrators also see:
 |---|---|
 | `AlgoGuard cannot start. This installation is not set up yet.` | Double-click `ALGOGUARD.cmd`, press **Set up**, then **Settings**, and enter the two values. |
 | `Settings problem: ...` | Press **Settings** in the AlgoGuard window and correct the value; the message names it. Common causes: the URL is not `https://`, or the key is not a `sb_publishable_` key. A wrong `ALGOGUARD_HOST` (it must be `127.0.0.1`) is fixed in the `.env` file itself. |
-| `AlgoGuard needs Python 3.14.6` or `Models need Python 3.14.6` | Delete the `venv` folder, then double-click `ALGOGUARD.cmd`: it offers to install Python 3.14.6 if it is missing, and the window sets AlgoGuard up again (or run `SETUP_ALGOGUARD.cmd`). |
-| `This computer has a Python 3.14 that AlgoGuard cannot use` | Another Python 3.14 is installed, which AlgoGuard does not change. Install Python 3.14.6 from the page that opens, then double-click `ALGOGUARD.cmd` again. |
+| `AlgoGuard needs Python 3.14.6 or a later 3.14` or `Models need Python 3.14.6 or a later 3.14` | Delete the `venv` folder, then double-click `ALGOGUARD.cmd`: it offers to install Python 3.14.10 if no usable Python is found, and the window sets AlgoGuard up again (or run `SETUP_ALGOGUARD.cmd`). |
+| `This computer has Python 3.14.x, which AlgoGuard cannot use` | That Python 3.14 is older than 3.14.6, or was installed without Tcl/Tk. Press **Y**: `ALGOGUARD.cmd` downloads and checks Python 3.14.10 and opens its installer. Press **Upgrade Now** (or **Install Now**; if it shows **Modify**, press it and keep "tcl/tk and IDLE" ticked), then double-click `ALGOGUARD.cmd` again if the window does not open by itself. |
 | `The downloaded file is not the one python.org publishes` | The download was damaged or replaced on the way, so it was deleted and nothing was installed. Try again later, or install Python by hand (section 1). |
 | `This installation's Python packages differ from the model's` | Press **Set up** in the AlgoGuard window again (or run `SETUP_ALGOGUARD.cmd`). |
 | Sign-in says the e-mail or password was not accepted | Check them, then check that Windows' clock is right: in an administrator Command Prompt run `w32tm /resync`. A clock more than 10 seconds off makes every sign-in fail. AlgoGuard has no page for changing or resetting a password: if you forgot yours, ask your administrator, and the maintainer sets a new one for you. |

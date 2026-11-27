@@ -117,8 +117,49 @@ def test_status_of_a_fresh_folder(folder, monkeypatch):
 def test_status_reports_a_wrong_python_and_a_running_app(folder, monkeypatch):
     monkeypatch.setattr(core, "port_in_use", lambda port: port == 5000)
     state = core.status(folder, current_version="3.13.1", system_root=str(folder))
-    assert not state.python.ok and "3.14.6" in state.python.text
+    assert not state.python.ok and "3.14.6 or a later 3.14" in state.python.text
     assert state.running.ok and "5000" in state.running.text
+
+
+@pytest.mark.parametrize("version, usable", [
+    ("3.14.6", True), ("3.14.10", True), ("3.14.12", True),
+    ("3.14.5", False), ("3.14.0", False), ("3.13.9", False), ("3.15.0", False),
+    ("3.14", False), ("3.14.10rc1", False), ("", False),
+])
+def test_python_usable_means_the_models_release_or_a_later_314(version, usable):
+    assert core.python_usable(version) is usable
+
+
+def test_the_window_and_the_model_check_accept_the_same_pythons():
+    import model_runtime
+
+    assert core.PYTHON_MINIMUM == model_runtime.PYTHON_VERSION
+    assert core.python_usable(core.PYTHON_INSTALL)
+    for version in ("3.14.5", "3.14.6", "3.14.10", "3.14.99", "3.15.0", "3.13.12", "3.14"):
+        assert core.python_usable(version) == model_runtime.python_supported(version), version
+
+
+def test_status_accepts_a_later_314_and_its_venv(folder, monkeypatch):
+    monkeypatch.setattr(core, "port_in_use", lambda port: False)
+    monkeypatch.setattr(core, "python_version_of", lambda executable: "3.14.10")
+    monkeypatch.setattr(core, "check_settings", lambda where: (0, "Settings OK."))
+    core.venv_python(folder).parent.mkdir(parents=True)
+    core.venv_python(folder).write_bytes(b"")
+    state = core.status(folder, current_version="3.14.10", system_root=str(folder))
+    assert state.python == core.Check(True, "3.14.10 found")
+    assert state.packages == core.Check(True, "Installed")
+    assert len(core.setup_steps(folder, base_python="C:\\Python\\python.exe")) == 1
+
+
+def test_status_asks_to_redo_a_venv_made_with_an_older_314(folder, monkeypatch):
+    monkeypatch.setattr(core, "port_in_use", lambda port: False)
+    monkeypatch.setattr(core, "python_version_of", lambda executable: "3.14.5")
+    core.venv_python(folder).parent.mkdir(parents=True)
+    core.venv_python(folder).write_bytes(b"")
+    state = core.status(folder, current_version="3.14.10", system_root=str(folder))
+    assert not state.packages.ok and "Python 3.14.5" in state.packages.text
+    steps = core.setup_steps(folder, base_python="C:\\Python\\python.exe")
+    assert steps[0].command == ["C:\\Python\\python.exe", "-m", "venv", "venv"]
 
 
 def test_status_uses_the_settings_check_once_packages_exist(folder, monkeypatch):
@@ -501,10 +542,13 @@ def _batch_value(name, file):
 
 
 def test_python_is_pinned_once_and_installed_for_this_account_only():
-    version = _batch_value("PYTHON_VERSION", "find_python.cmd")
-    assert version == core.PYTHON_VERSION
+    assert _batch_value("PYTHON_MINIMUM", "find_python.cmd") == core.PYTHON_MINIMUM
+    version = _batch_value("PYTHON_INSTALL", "find_python.cmd")
+    assert version == core.PYTHON_INSTALL and core.python_usable(version)
     url = _batch_value("PYTHON_URL", "ALGOGUARD.cmd")
     assert url == f"https://www.python.org/ftp/python/{version}/python-{version}-amd64.exe"
+    page = _batch_value("PYTHON_PAGE", "ALGOGUARD.cmd")
+    assert page == f"https://www.python.org/downloads/release/python-{version.replace('.', '')}/"
     assert re.fullmatch(r"[0-9a-f]{64}", _batch_value("PYTHON_SHA256", "ALGOGUARD.cmd"))
     launcher = (ROOT / "ALGOGUARD.cmd").read_text(encoding="ascii")
     install = [line for line in launcher.splitlines() if "/passive" in line]
@@ -515,7 +559,51 @@ def test_python_is_pinned_once_and_installed_for_this_account_only():
     for file in ("ALGOGUARD.cmd", "SETUP_ALGOGUARD.cmd"):
         text = (ROOT / file).read_text(encoding="ascii")
         assert 'call "%~dp0find_python.cmd"' in text, file
-        assert "PYTHON_VERSION=" not in text, f"{file} must take the version from find_python.cmd"
+        for name in ("PYTHON_MINIMUM=", "PYTHON_INSTALL=", "PYTHON_VERSION="):
+            assert name not in text, f"{file} must take the versions from find_python.cmd"
+
+
+def _batch_code(file, pattern):
+    """The Python one-liner a batch file runs to judge an interpreter."""
+    match = re.search(pattern, (ROOT / file).read_text(encoding="ascii"))
+    assert match, f"no version check in {file}"
+    return match.group(1)
+
+
+@pytest.mark.parametrize("file, pattern, needs_tk", [
+    ("find_python.cmd", r'"%~1" -c "(import sys, tkinter;[^"]+)" %PYTHON_MINIMUM%', True),
+    ("SETUP_ALGOGUARD.cmd", r'set "CHECK_VERSION=([^"]+)"', False),
+])
+def test_the_batch_files_accept_the_minimum_or_a_later_release_of_its_series(
+        file, pattern, needs_tk):
+    """The check runs with this interpreter against several minimums instead of several
+    interpreters: the minimum itself and older ones of the series pass, newer ones and other
+    series do not."""
+    if needs_tk:
+        pytest.importorskip("tkinter")
+    code = _batch_code(file, pattern)
+
+    def accepted(minimum):
+        return subprocess.run([sys.executable, "-c", code, minimum], capture_output=True,
+                              timeout=60).returncode == 0
+
+    major, minor, patch = sys.version_info[:3]
+    assert accepted(f"{major}.{minor}.{patch}")
+    assert not accepted(f"{major}.{minor}.{patch + 1}")
+    assert not accepted(f"{major}.{minor - 1}.{patch}")
+    assert not accepted(f"{major}.{minor + 1}.0")
+    if patch:
+        assert accepted(f"{major}.{minor}.{patch - 1}")
+
+
+def test_find_python_names_the_other_314_it_cannot_use():
+    import platform
+
+    code = _batch_code("find_python.cmd", r'"%~1" -c "(import platform, sys;[^"]+)" <nul')
+    probe = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                           timeout=60)
+    assert probe.stdout.strip() == platform.python_version()
+    assert probe.returncode == (0 if sys.version_info[:2] == (3, 14) else 1)
 
 
 windows_only = pytest.mark.skipif(sys.platform != "win32", reason="Windows batch file")
@@ -527,7 +615,7 @@ def _find_python(**changes):
     env.update(changes)
     result = subprocess.run(
         ["cmd", "/d", "/c", "call", str(ROOT / "find_python.cmd"), "&", "set", "PYTHON", "&",
-         "set", "OTHER_PYTHON"], capture_output=True, text=True, env=env, timeout=180)
+         "set", "OTHER_"], capture_output=True, text=True, env=env, timeout=180)
     return dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
 
 
@@ -539,7 +627,7 @@ def _usable(python):
     probe = subprocess.run([python, "-c", "import platform, tkinter; "
                             "print(platform.python_version())"], capture_output=True, text=True,
                            timeout=60)
-    return probe.returncode == 0 and probe.stdout.strip() == core.PYTHON_VERSION
+    return probe.returncode == 0 and core.python_usable(probe.stdout.strip())
 
 
 @windows_only
@@ -547,7 +635,8 @@ def test_find_python_finds_the_folder_algoguard_installs_into(tmp_path):
     """No Python launcher on PATH: the per-user folder of ALGOGUARD.cmd's install is found."""
     base = Path(sys.base_prefix)
     if not _usable(str(base / "python.exe")):
-        pytest.skip(f"this interpreter is not Python {core.PYTHON_VERSION} with Tcl/Tk")
+        pytest.skip(f"this interpreter is not Python {core.PYTHON_MINIMUM} or a later 3.14 "
+                    "with Tcl/Tk")
     local = tmp_path / "Local App (Data) & more"
     folder = local / "Programs" / "Python" / "Python314"
     folder.parent.mkdir(parents=True)
@@ -557,8 +646,9 @@ def test_find_python_finds_the_folder_algoguard_installs_into(tmp_path):
         found = _find_python(PATH=_system32_only(), LocalAppData=str(local))
         assert found.get("PYTHON") == str(folder / "python.exe")
         assert found.get("PYTHONW") == str(folder / "pythonw.exe")
-        assert found.get("PYTHON_VERSION") == core.PYTHON_VERSION
-        assert "OTHER_PYTHON" not in found
+        assert found.get("PYTHON_MINIMUM") == core.PYTHON_MINIMUM
+        assert found.get("PYTHON_INSTALL") == core.PYTHON_INSTALL
+        assert "OTHER_PYTHON" not in found and "OTHER_VERSION" not in found
     finally:
         os.rmdir(folder)  # removes the junction only, never the Python it points to
 
@@ -589,5 +679,5 @@ def test_find_python_asks_the_python_launcher_first():
     probe = subprocess.run([launcher, "-3.14", "-c", "import sys; print(sys.executable)"],
                            capture_output=True, text=True, timeout=60)
     if probe.returncode != 0 or not _usable(probe.stdout.strip()):
-        pytest.skip(f"the Python launcher has no Python {core.PYTHON_VERSION}")
+        pytest.skip(f"the Python launcher has no Python {core.PYTHON_MINIMUM} or later 3.14")
     assert _find_python().get("PYTHON") == probe.stdout.strip()

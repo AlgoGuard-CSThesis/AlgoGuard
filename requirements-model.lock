@@ -1,4 +1,4 @@
-# Model serialization runtime: Python 3.14.6 (64-bit).
+# Model serialization runtime: Python 3.14.6 (64-bit); models also load on later 3.14 releases.
 # Keep training and inference on the same lock; manifests record its SHA-256.
 numpy==2.5.1
 scipy==1.18.0

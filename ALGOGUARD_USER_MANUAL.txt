@@ -124,11 +124,14 @@ authorized to monitor.
 The full steps are in docs/ANALYST_GUIDE.md. In short, on each computer:
 
 1. Unzip the package. It holds one folder named AlgoGuard. Double-click
-   ALGOGUARD.cmd inside it. If Python 3.14.6 is missing, it offers to install
-   it: press Y, and it downloads the official installer from python.org,
-   checks it is the genuine file and installs Python for your Windows account
-   only (a Python already installed is never changed). If Windows asks you to
-   allow the installer, allow it.
+   ALGOGUARD.cmd inside it. AlgoGuard runs on Python 3.14.6 or a later 3.14
+   release. If there is none, it offers to install Python 3.14.10: press Y,
+   and it downloads the official installer from python.org, checks it is the
+   genuine file and installs Python for your Windows account only (a Python
+   already installed is never changed). If only an older Python 3.14 is
+   there, press Y as well: it downloads and checks the same installer and
+   opens it; press Upgrade Now in it. If Windows asks you to allow the
+   installer, allow it.
 2. The AlgoGuard window opens and, the first time, sets AlgoGuard up (2 to 10
    minutes, depending on the connection). The Settings form then opens: enter
    the project URL and publishable key your administrator gave you and press
