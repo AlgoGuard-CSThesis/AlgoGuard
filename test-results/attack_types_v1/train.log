@@ -1,0 +1,28 @@
+{
+  "protocol": "test-results/attack_types_v1/protocol.md",
+  "file": "saved_models/attack_types_v1/type_model.joblib",
+  "sha256": "710ecb3fce2e9dc2552e89cc4ad2386040edb783fb900fc3544bca727ad01a7d",
+  "bytes": 424103,
+  "seconds": 6.2,
+  "iterations": 14,
+  "weighting": "none",
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "lines": {
+    "Analysis": 0.88,
+    "DoS": 0.59,
+    "Exploits": 0.52,
+    "Fuzzers": 0.3,
+    "Generic": 0.3,
+    "Reconnaissance": 0.3
+  }
+}
