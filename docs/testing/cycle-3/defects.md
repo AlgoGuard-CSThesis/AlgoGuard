@@ -2,7 +2,7 @@
 
 Numbering continues from cycle 2 (DEF-20 to DEF-33). Each defect also has a card on the Testing
 Kanban. DEF-36 came from the evaluation of release 0.6.1, not from a cycle 3 test case: it was
-fixed on main and merged into 0.7.
+fixed on main and merged into 0.7. DEF-37 was found by CI after 0.7 went onto main.
 
 ## DEF-34 New Type column makes the Live Monitor feed and the Alerts table too wide at 1366 px
 
@@ -83,3 +83,31 @@ installed, because python.org still serves the 3.14.6 installer (checked 2026-11
 `SETUP_ALGOGUARD.cmd` and the model check, although an update within 3.14 keeps the same packages
 and reads the same model files: model 72 gives identical scores on 3.14.6 and 3.14.10
 (`test-results/python_3_14_10/`).
+
+## DEF-37 A cloud test reads the outbox before its writer has stored the events (CI only)
+
+| Field | Value |
+|---|---|
+| Found by | TC3-03 in CI on the 0.7 release (C3-UNT-01, Cel Hendrix N. San Miguel) |
+| Date found | 2026-11-28 |
+| Severity / Priority | Low (test only) / Medium (CI on main was red) |
+| Build | cccca78 (main, release 0.7.0) |
+| Environment | GitHub Actions, windows-latest, Python 3.14.6 job of CI run 46052779003; the 3.14.10 job of the same run passed |
+| Status | Fixed; waiting for CI on the fix |
+| Fixed in commit | the test waits for the outbox writer (the suite's `drained()` helper) before reading the event table |
+| Re-test | 2026-11-28 03:10 on PC A: with the writer slowed past the 1 s wait, the old test fails with CI's KeyError and the fixed one passes 3 of 3; `tests/test_cloud_app.py` 49 passed (Test Log row 42) |
+
+**Steps:** run `tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities`
+on a computer whose disk takes more than a second to commit a group of outbox writes (CI runner),
+or with `test-results/release_0_7/slow_writer_plugin.py`.
+
+**Expected:** the test checks every answered prediction against its stored owner.
+
+**Actual:** KeyError at `tests/test_cloud_app.py:223`: an event the app had answered with was not
+in the outbox's event table yet.
+
+**Cause:** `POST /predict` waits at most one second for the outbox writer and otherwise answers
+"In memory only - not yet saved"; the writer stores the event a moment later. The test read the
+table as soon as the answers came back. The application behaves as designed; only the test was
+wrong. The test is unchanged since 2026-11-11 and is not part of the 0.7 work: CI had not hit the
+slow case before.

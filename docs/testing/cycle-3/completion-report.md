@@ -2,7 +2,7 @@
 
 Version 1.0 draft · 2026-11-27 · Status: **awaiting the Lead Architect's acceptance** · Plan:
 `test-plan.md` · Log: `test-log.md` · Defects: `defects.md` · Board: Testing Kanban, cards C3-*,
-DEF-34, DEF-35, DEF-36
+DEF-34 to DEF-37
 
 ## 1. Verdict
 
@@ -23,6 +23,9 @@ instead of after the last respondent. `feature/attack-types` was merged into mai
 (the same files as the tested branch; analyst package 0.7.0+cccca78). Until the switch-on, a 0.7
 computer shows "Attack types are not available with this model" and uploads untyped; TC3-28 runs
 after the switch-on.
+
+DEF-37 came from CI on that merge: a cloud test read the outbox before its writer had stored the
+events, on a slow CI disk. Only the test was wrong; it now waits for the writer.
 
 ## 2. Results by card
 
@@ -47,6 +50,7 @@ after the switch-on.
 | DEF-34 Type column made the feed and the Alerts table too wide at 1366 px | Medium | TC3-22 | d77f4d3 | Pass (10:17, 10:35) |
 | DEF-35 Guide mentioned "the command below" with no command shown | Low | TC3-15 | 4156584 | Pass (10:43) |
 | DEF-36 AlgoGuard accepted only Python 3.14.6, and python.org now points to 3.14.10 | High | A respondent (0.6.1 evaluation) | ed28879 on main, merged in cc14a64 | Pass on PC A; the install on a computer without Python is still to do |
+| DEF-37 A cloud test read the outbox before its writer had stored the events (test only) | Low | CI on cccca78 | main, after 3e76336 | Pass on PC A (slowed writer, 3 of 3); CI on the fix to follow |
 
 Found during the build, before the cycle, and fixed then (not counted as cycle defects): the
 legacy monitor and the 6A latency harness read the live scorer's old reply (5818d60), a shared
