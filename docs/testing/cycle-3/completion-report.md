@@ -18,6 +18,12 @@ later 3.14, and `ALGOGUARD.cmd` installs 3.14.10) and merged into 0.7 (cc14a64),
 checks passed again on Python 3.14.6 and 3.14.10. One check is still to do: the install on a
 Windows account without Python (Test Log row 40).
 
+**Decision, 2026-11-28:** the Lead Architect chose to put 0.7 on main during the evaluation,
+instead of after the last respondent. `feature/attack-types` was merged into main as cccca78
+(the same files as the tested branch; analyst package 0.7.0+cccca78). Until the switch-on, a 0.7
+computer shows "Attack types are not available with this model" and uploads untyped; TC3-28 runs
+after the switch-on.
+
 ## 2. Results by card
 
 | Card | Test cases | Result |
