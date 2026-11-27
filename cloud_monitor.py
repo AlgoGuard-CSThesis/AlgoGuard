@@ -31,6 +31,7 @@ from model_runtime import ModelDeliveryError
 from services import live_monitor_service as legacy
 from services.alert_policy import attack_score_fields, severity_for_confidence
 from services.inference_worker import LiveScorer
+from services.scoring_service import score_batch
 from services.traffic_source_service import (
     LiveCaptureSource,
     TrafficSourceCancelled,
@@ -530,9 +531,7 @@ class CloudMonitor:
         # waiting behind a prediction (DEF-17); replays score here.
         scorer = None
         if source_type == "live":
-            scorer = LiveScorer(
-                pipeline, feature_columns,
-                lambda model, rows, columns: legacy.score_rows(model, rows, columns))
+            scorer = LiveScorer(pipeline, feature_columns, score_batch)
             cleanup.callback(scorer.close)
             if scorer.fallback_reason is None:
                 try:
@@ -646,10 +645,9 @@ class CloudMonitor:
                     for item in batch
                 ]
                 if scorer is not None:
-                    verdicts, latency_ms = scorer.score(flow_rows)
+                    verdicts, _, latency_ms, _ = scorer.score(flow_rows)
                 else:
-                    verdicts, latency_ms = legacy.score_rows(pipeline, flow_rows,
-                                                             feature_columns)
+                    verdicts, _, latency_ms, _ = score_batch(pipeline, flow_rows, feature_columns)
                 for event_data, flow_row, (predicted, confidence, attack_score) in zip(
                         batch, flow_rows, verdicts):
                     row_index += 1
