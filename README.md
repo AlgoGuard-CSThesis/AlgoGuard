@@ -22,7 +22,7 @@ The Live Monitor accepts three traffic sources through one pipeline: **live pack
 | Reading how the models are trained, evaluated and chosen, and what the measured results mean | [docs/MODEL_TRAINING.md](docs/MODEL_TRAINING.md); the test plans, logs and completion reports are in [docs/testing/](docs/testing/) |
 | Reviewing how and why it was built | [AlgoGuard Iterations (plan).md](<AlgoGuard Iterations (plan).md>), [the backlog](<AlgoGuard Migration (backlog).md>) and the stage records in [docs/migration/](docs/migration/) |
 
-**Analyst quick start.** Unzip the analyst package (or clone this repository) and double-click `ALGOGUARD.cmd`. If Python 3.14.6 is missing it offers to install it (the official python.org installer, checked against its published SHA-256, for the current Windows account only). The window then sets AlgoGuard up, asks for the project URL and publishable key from your administrator, starts AlgoGuard and opens the browser to sign in. Later: double-click and press **Start**. For live capture, **Install Npcap** opens Npcap's own installer, and live capture may need **Restart as administrator** (`SETUP_ALGOGUARD.cmd` and `START_ALGOGUARD.cmd` do the setting up and starting by hand). An administrator approves the computer once on the Nodes page.
+**Analyst quick start.** Unzip the analyst package (or clone this repository) and double-click `ALGOGUARD.cmd`. AlgoGuard runs on Python 3.14.6 or a later 3.14 release; if there is none, it offers to install Python 3.14.10 (the official python.org installer, checked against its published SHA-256, for the current Windows account only). The window then sets AlgoGuard up, asks for the project URL and publishable key from your administrator, starts AlgoGuard and opens the browser to sign in. Later: double-click and press **Start**. For live capture, **Install Npcap** opens Npcap's own installer, and live capture may need **Restart as administrator** (`SETUP_ALGOGUARD.cmd` and `START_ALGOGUARD.cmd` do the setting up and starting by hand). An administrator approves the computer once on the Nodes page.
 
 ## Runtime Architecture
 
@@ -91,7 +91,7 @@ AlgoGuard/
 |-- config.py                  settings (.env), checked with `python config.py`
 |-- ALGOGUARD.cmd              analyst entry: installs Python when missing, opens the window
 |-- algoguard_launcher.pyw, launcher_core.py   the AlgoGuard window (standard library only)
-|-- find_python.cmd            finds Python 3.14.6 for the .cmd files
+|-- find_python.cmd            finds Python 3.14 (3.14.6 or later) for the .cmd files
 |-- SETUP_ALGOGUARD.cmd        analyst setup by hand: packages and .env
 |-- START_ALGOGUARD.cmd        analyst start by hand
 |-- train.py, publish_model.py, cloud_migrate.py, bootstrap_admin.py, reset_password.py,
@@ -112,7 +112,7 @@ AlgoGuard/
 
 ## Installation
 
-Analysts follow [the analyst guide](docs/ANALYST_GUIDE.md): `ALGOGUARD.cmd` (it installs Python 3.14.6 when missing), the two cloud settings, then **Start** (or by hand: `SETUP_ALGOGUARD.cmd`, the settings, `START_ALGOGUARD.cmd`). Maintainers clone the repository and install the development and maintainer requirements as in [the maintainer guide](docs/MAINTAINER_GUIDE.md):
+Analysts follow [the analyst guide](docs/ANALYST_GUIDE.md): `ALGOGUARD.cmd` (it installs Python 3.14.10 when no usable Python 3.14 is found), the two cloud settings, then **Start** (or by hand: `SETUP_ALGOGUARD.cmd`, the settings, `START_ALGOGUARD.cmd`). Maintainers clone the repository and install the development and maintainer requirements as in [the maintainer guide](docs/MAINTAINER_GUIDE.md):
 
 ```bat
 git clone https://github.com/AlgoGuard-CSThesis/AlgoGuard.git
@@ -121,7 +121,7 @@ py -3.14 -m venv venv
 venv\Scripts\python.exe -m pip install -r requirements-dev.txt -r requirements-maintainer.txt
 ```
 
-Use the Python version recorded in `requirements-model.lock` (3.14.6): published models record their exact runtime, and loading refuses a mismatch. The web interface is self-contained (Bootstrap and its icons are vendored under `static/vendor/`).
+Use Python 3.14.6, the version recorded in `requirements-model.lock`, or a later 3.14 release: published models record the release they were made with, and loading refuses any Python outside that release's series or older than it. The web interface is self-contained (Bootstrap and its icons are vendored under `static/vendor/`).
 
 `python config.py` checks the settings without starting anything. `python app.py` serves the cloud application when `.env` holds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; without them it refuses to start and says how to set it up. AlgoGuard listens on `127.0.0.1` with the debugger off; cloud mode refuses any other host.
 

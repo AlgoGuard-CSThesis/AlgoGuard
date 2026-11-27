@@ -186,8 +186,19 @@ def test_an_artifact_that_differs_from_its_manifest_is_refused(delivery):
         cache.load_active()
 
 
-def test_runtime_mismatch_prevents_deserialization(delivery, monkeypatch):
+@pytest.mark.parametrize("version", ["3.13.0", "3.14.5", "3.15.0"])
+def test_runtime_mismatch_prevents_deserialization(delivery, monkeypatch, version):
     _, manifest, _, _, _ = delivery
-    monkeypatch.setattr("model_runtime.platform.python_version", lambda: "3.13.0")
+    monkeypatch.setattr("model_runtime.platform.python_version", lambda: version)
     with pytest.raises(ModelDeliveryError, match="Python"):
         verify_manifest(manifest)
+
+
+@pytest.mark.parametrize("version", ["3.14.6", "3.14.10"])
+def test_a_published_model_loads_on_its_release_or_a_later_314(delivery, monkeypatch, version):
+    """The manifest keeps recording 3.14.6; a later 3.14 release still loads the model."""
+    cache, manifest, _, _, _ = delivery
+    monkeypatch.setattr("model_runtime.platform.python_version", lambda: version)
+    assert manifest["python_version"] == "3.14.6"
+    verify_manifest(manifest)
+    assert cache.load_active().artifact["test"] == "verified bytes"

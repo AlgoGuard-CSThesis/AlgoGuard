@@ -1,0 +1,7 @@
+== 3.14.6 (PC A's venv)
+{"python": "3.14.6", "model_sha256": "2a91716ee3c72f0134eb19068aff2c5a7170544c2791f9ae9e171ab47ab5baf3", "model_made_with": "3.14.6", "algoguard_big": {"rows": 5000, "attack": 3522}, "training_set": {"rows": 167082, "attack": 82040}}
+== 3.14.10 (separate copy)
+{"python": "3.14.10", "model_sha256": "2a91716ee3c72f0134eb19068aff2c5a7170544c2791f9ae9e171ab47ab5baf3", "model_made_with": "3.14.6", "algoguard_big": {"rows": 5000, "attack": 3522}, "training_set": {"rows": 167082, "attack": 82040}}
+== compare
+{'algoguard_big': ((5000, 2), True, 0.0), 'training_set': ((167082, 2), True, 0.0)}
+

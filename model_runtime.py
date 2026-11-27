@@ -13,6 +13,10 @@ WORKFLOW_VERSION = "stacking-five-v4"
 # Workflow versions a published model may carry: v3 (model 60) and v4 (training run 13 onwards).
 ACCEPTED_WORKFLOW_VERSIONS = ("stacking-five-v3", "stacking-five-v4")
 FEATURE_SCHEMA_VERSION = "unsw-nb15-flow-window-v2"
+# The Python release that published models record (manifests and the lock identifier). Models
+# load on this release or any later release of the same series (3.14): an update within 3.14
+# keeps the same packages and reads the same model files. launcher_core.py and find_python.cmd
+# apply the same rule when they look for a Python.
 PYTHON_VERSION = "3.14.6"
 LOCK_PATH = Path(__file__).with_name("requirements-model.lock")
 MAX_MODEL_BYTES = 512 * 1024 * 1024
@@ -35,12 +39,20 @@ def lock_identifier():
     return hashlib.sha256((PYTHON_VERSION + "\n" + content).encode()).hexdigest()
 
 
+def python_supported(version) -> bool:
+    """Python PYTHON_VERSION or a later release of the same series (3.14)."""
+    series, _, first = PYTHON_VERSION.rpartition(".")
+    match = re.fullmatch(rf"{re.escape(series)}\.(\d+)", str(version))
+    return match is not None and int(match.group(1)) >= int(first)
+
+
 def verify_runtime():
-    if platform.python_version() != PYTHON_VERSION:
+    version = platform.python_version()
+    if not python_supported(version):
         raise ModelDeliveryError(
-            f"Models need Python {PYTHON_VERSION}; this installation runs Python "
-            f"{platform.python_version()}. Install Python {PYTHON_VERSION} and run "
-            "SETUP_ALGOGUARD.cmd again."
+            f"Models need Python {PYTHON_VERSION} or a later 3.14; this installation runs "
+            f"Python {version}. Delete the venv folder, then double-click ALGOGUARD.cmd to "
+            "set AlgoGuard up again."
         )
     try:
         matches = all(
@@ -79,8 +91,13 @@ def training_runtime():
 def verify_artifact_contract(artifact):
     from services.flow_tracker_service import FLOW_FEATURE_COLUMNS
 
-    expected = {"python": PYTHON_VERSION, "dependencies": locked_dependencies()}
-    if artifact.get("training_runtime") != expected:
+    runtime = artifact.get("training_runtime")
+    if not (
+        isinstance(runtime, dict)
+        and set(runtime) == {"python", "dependencies"}
+        and python_supported(runtime["python"])
+        and runtime["dependencies"] == locked_dependencies()
+    ):
         raise ModelDeliveryError(
             "This model was trained with a different model runtime. The maintainer must "
             "retrain it with requirements-model.lock."

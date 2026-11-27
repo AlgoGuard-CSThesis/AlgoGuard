@@ -11,13 +11,14 @@ setlocal
 cd /d "%~dp0"
 title AlgoGuard setup
 call "%~dp0find_python.cmd"
-set "CHECK_VERSION=import platform, sys; sys.exit(platform.python_version() != '%PYTHON_VERSION%')"
+REM Usable: Python PYTHON_MINIMUM or a later release of the same series (3.14), as find_python.cmd.
+set "CHECK_VERSION=import sys; low = tuple(map(int, sys.argv[1].split('.'))); sys.exit(sys.version_info[:2] != low[:2] or sys.version_info[:3] < low)"
 
 if exist "venv\Scripts\python.exe" goto have_venv
 if not defined PYTHON (
-    echo AlgoGuard needs Python %PYTHON_VERSION% ^(64-bit^), which was not found.
-    echo Double-click ALGOGUARD.cmd to install it, or install it from
-    echo https://www.python.org/downloads/release/python-3146/ and run this file again.
+    echo AlgoGuard needs Python %PYTHON_MINIMUM% or a later 3.14 release ^(64-bit^), which was not found.
+    echo Double-click ALGOGUARD.cmd instead: it downloads Python %PYTHON_INSTALL% from python.org,
+    echo installs it and sets AlgoGuard up.
     goto failed
 )
 echo [1/3] Creating the Python environment in the venv folder...
@@ -25,10 +26,10 @@ echo [1/3] Creating the Python environment in the venv folder...
 if errorlevel 1 goto failed
 
 :have_venv
-venv\Scripts\python.exe -c "%CHECK_VERSION%"
+venv\Scripts\python.exe -c "%CHECK_VERSION%" %PYTHON_MINIMUM%
 if errorlevel 1 (
-    echo The venv folder was made with a different Python version.
-    echo Delete the venv folder, install Python %PYTHON_VERSION% if needed, and run this file again.
+    echo The venv folder was made with a Python that AlgoGuard cannot use.
+    echo Delete the venv folder and run this file again, or double-click ALGOGUARD.cmd.
     goto failed
 )
 echo [2/3] Installing AlgoGuard's Python packages ^(a few minutes the first time^)...

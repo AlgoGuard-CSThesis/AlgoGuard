@@ -1,0 +1,39 @@
+===== no_python
+AlgoGuard needs Python 3.14.6 or a later 3.14 release (64-bit), and this
+computer has none yet. This window can download Python 3.14.10 from python.org
+(about 32 MB), check that it is the genuine file, and install it for your Windows
+account only. If Windows asks you to allow the installer, allow it.
+CHOICE: Y
+Downloading Python 3.14.10 from python.org...
+Checked: this is the file python.org publishes for Python 3.14.10.
+Installing Python 3.14.10 for your Windows account (a minute or two)...
+WOULD RUN PASSIVE: "C:\Users\sanmi\AppData\Local\Temp\AlgoGuard-python-3.14.10-amd64.exe" /passive InstallAllUsers=0 Include_launcher=0 PrependPath=0 Shortcuts=0 Include_test=0 Include_doc=0
+Python 3.14.10 is installed. The AlgoGuard window opens and sets up AlgoGuard.
+WOULD OPEN THE ALGOGUARD WINDOW: --set-up
+exit code 0; installer left in %TEMP%: False
+===== older_314
+This computer has Python 3.14.3, which AlgoGuard cannot use: it needs Python
+3.14.6 or a later 3.14 release (64-bit, with Tcl/Tk). This window can download
+Python 3.14.10 from python.org (about 32 MB), check that it is the genuine file,
+and open its installer. In the installer, press Upgrade Now or Install Now. If it shows
+Modify, press Modify and keep "tcl/tk and IDLE" ticked. If Windows asks you to allow
+the installer, allow it.
+CHOICE: Y
+Downloading Python 3.14.10 from python.org...
+Checked: this is the file python.org publishes for Python 3.14.10.
+The Python installer opens. When it says that setup was successful, close it.
+WOULD RUN INSTALLER WINDOW: "C:\Users\sanmi\AppData\Local\Temp\AlgoGuard-python-3.14.10-amd64.exe"
+Python 3.14.10 is installed. The AlgoGuard window opens and sets up AlgoGuard.
+WOULD OPEN THE ALGOGUARD WINDOW: --set-up
+exit code 0; installer left in %TEMP%: False
+===== wrong_file
+AlgoGuard needs Python 3.14.6 or a later 3.14 release (64-bit), and this
+computer has none yet. This window can download Python 3.14.10 from python.org
+(about 32 MB), check that it is the genuine file, and install it for your Windows
+account only. If Windows asks you to allow the installer, allow it.
+CHOICE: Y
+Downloading Python 3.14.10 from python.org...
+The downloaded file is not the one python.org publishes for Python 3.14.10,
+so it was deleted and nothing was installed. Try again later, or install Python
+from https://www.python.org/downloads/release/python-31410/
+exit code 1; installer left in %TEMP%: False

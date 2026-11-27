@@ -1,0 +1,12 @@
+== python.org installer
+sha256 92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965
+bytes 33498520
+signature Valid | CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+== NuGet package
+python.exe signature Valid | CN=Python Software Foundation, O=Python Software Foundation, L=Beaverton, S=Oregon, C=US
+3.14.10 64 bit
+tkinter: no ModuleNotFoundError
+== venv with AlgoGuard's packages
+No broken requirements found.
+venv 3.14.10 numpy 2.5.1 sklearn 1.9.0 pandas 3.0.3
+done

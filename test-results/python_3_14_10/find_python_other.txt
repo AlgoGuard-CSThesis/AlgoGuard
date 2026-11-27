@@ -1,0 +1,8 @@
+find_python.cmd (a copy without the registry step), PATH = System32 only, LocalAppData = a
+scratch folder whose Programs\Python\Python314 is Python 3.14.10 without Tcl/Tk (NuGet copy).
+Expected: no PYTHON; OTHER_PYTHON and OTHER_VERSION name it.
+
+PYTHON_INSTALL=3.14.10
+PYTHON_MINIMUM=3.14.6
+OTHER_PYTHON=%SCRATCH%\findpython_other\Local App (Data) & more\Programs\Python\Python314\python.exe
+OTHER_VERSION=3.14.10

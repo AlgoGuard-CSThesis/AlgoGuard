@@ -41,8 +41,11 @@ npm ci
 copy .env.maintainer.example .env.maintainer
 ```
 
-Use Python 3.14.6, the version recorded in `requirements-model.lock`: models record the exact
-runtime they were trained with, and both publishing and loading refuse a mismatch. `npm ci`
+Use Python 3.14.6, the version recorded in `requirements-model.lock`, or a later 3.14 release.
+Models record the Python they were trained with; publishing and loading accept 3.14.6 and any
+later 3.14 release (`model_runtime.python_supported`), because an update within 3.14 keeps the
+same packages and reads the same model files, and refuse any other series or an older 3.14.
+Manifests and the lock identifier keep recording 3.14.6, so published models stay valid. `npm ci`
 installs the Supabase command-line tool and the type checker used by the checks.
 
 To run the app on this computer as an analyst would, fill in `.env` the same way an analyst
@@ -220,15 +223,20 @@ together. The window still opens if they are missing.
 **Installers the package fetches.** The zip carries no installers; it downloads two, each
 pinned to one file:
 
-- **Python.** `ALGOGUARD.cmd` installs it when no usable Python is found, for the current
-  Windows account only (`/passive InstallAllUsers=0 Include_launcher=0 PrependPath=0`, so no
-  PATH change). It refuses a file whose SHA-256 differs from `PYTHON_SHA256`. It never changes a
-  Python 3.14 that is already installed.
+- **Python.** A usable Python is 3.14.6 or a later 3.14 release, 64-bit, with Tcl/Tk.
+  `ALGOGUARD.cmd` installs `PYTHON_INSTALL` (3.14.10) when there is no Python 3.14, for the
+  current Windows account only (`/passive InstallAllUsers=0 Include_launcher=0 PrependPath=0`, so
+  no PATH change). When only an older 3.14 (or one without Tcl/Tk) is installed, it downloads and
+  checks the same installer and opens it with its own window, where the person presses
+  **Upgrade Now**: it never changes an installed Python by itself. It refuses a file whose
+  SHA-256 differs from `PYTHON_SHA256`.
   - Windows may still ask to allow the installer. It did on PC A's fresh test account in test
     cycle 2 (DEF-30), although nothing was installed for the whole computer; the cause is not
     known.
-  - The version is set in `find_python.cmd` (`PYTHON_VERSION`) and `launcher_core.py`
-    (`PYTHON_VERSION`).
+  - The versions are set in `find_python.cmd` and `launcher_core.py` (`PYTHON_MINIMUM`, the
+    release models record, and `PYTHON_INSTALL`, the release to download). `model_runtime.py`
+    keeps `PYTHON_VERSION` equal to `PYTHON_MINIMUM`. python.org moves each 3.14 release page to
+    a newer release over time, but keeps its files, so a pinned installer stays downloadable.
   - The download is set in `ALGOGUARD.cmd` (`PYTHON_URL`, `PYTHON_SHA256`): the "Windows
     installer (64-bit)" and its SHA-256 from the release page on python.org.
   - `tests/test_launcher.py` checks that these agree.
@@ -243,7 +251,7 @@ pinned to one file:
 
 Change the pins only together with a release, and test the new installers on a Windows account
 that has neither installed, as in test cycle 2 (TC-17.W2). Copy Python's installer logs
-(`%TEMP%\Python 3.14.6*.log` on that account) before deleting the account: they show whether the
+(`%TEMP%\Python 3.14.*.log` on that account) before deleting the account: they show whether the
 installer asked Windows for administrator rights.
 
 ## 7. Backups and recovery
