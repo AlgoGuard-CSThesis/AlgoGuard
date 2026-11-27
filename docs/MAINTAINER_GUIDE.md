@@ -151,10 +151,30 @@ second publication. Running captures keep the model they started with; new sessi
 one. To go back to an earlier model, publish that local model again with a new ID; for example
 model 60, which 0.6.1 still accepts.
 
+**Attack types (release 0.7).** The attack-type model travels inside the model bundle, next to
+run 13's detector, which is not changed. It was trained and tested once under its own protocol
+(`test-results/attack_types_v1/`; `docs/MODEL_TRAINING.md` section 11). To switch it on, in this
+order:
+
+1. **Cloud first.** Apply `supabase/migrations/20261127010000_attack_types.sql` (section 4). It
+   adds six optional columns; older computers keep uploading without them.
+2. **Build and record the bundle.** `bundle_attack_types.py` refuses unless the type model is
+   the tested one and its test met the ship rule. It writes
+   `saved_models/attack_types_v1/bundle_model_72.joblib` and records it as a new local model:
+
+   ```bat
+   venv\Scripts\python.exe bundle_attack_types.py --model-id 72
+   ```
+
+3. **Publish** the new local model it names, as above. Computers on 0.6.1 load the bundle and
+   ignore the types; computers on 0.7 show them.
+4. **Going back:** publish model 72 again with a new ID. 0.7 computers then show no types; the
+   new columns stay, unused.
+
 **Workflow versions.**
-- **Which release accepts what.** Release 0.6.1 accepts models of workflow v3 (model 60) and v4
-  (training run 13 onwards, with the histogram Gradient Boosting member). Release 0.6.0 accepts
-  v3 only.
+- **Which release accepts what.** Releases 0.6.1 and 0.7 accept models of workflow v3 (model 60)
+  and v4 (training run 13 onwards, with the histogram Gradient Boosting member); the attack-type
+  bundle is v4. Release 0.6.0 accepts v3 only.
 - **No fallback.** A computer that cannot load the active model stops detecting; it does not
   fall back to an older one.
 - **So upgrade first.** Every analyst computer must run 0.6.1 or later before a v4 model is

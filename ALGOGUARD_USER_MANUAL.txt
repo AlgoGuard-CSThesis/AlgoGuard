@@ -272,9 +272,11 @@ While a session runs you will see:
       normal portion and the attack portion.
     - A feed table of the most recent flows, newest at the top, showing the
       time, source and destination, protocol, service, verdict, the model's
-      confidence, and (for sample replay) the true label recorded in the
-      dataset. A true label shown in amber means the model got that one wrong.
-      Packet sources show real addresses and ports and a dash for Actual.
+      confidence, the attack score, the attack type of each Attack (release
+      0.7; "Type unclear" when no type is likely enough), and (for sample
+      replay) the true label recorded in the dataset. A true label shown in
+      amber means the model got that one wrong. Packet sources show real
+      addresses and ports and a dash for Actual.
 
 Pause freezes the stream without ending the session, Resume continues it, and
 Stop ends it. Refreshing your browser during a session is safe: the page
@@ -408,6 +410,16 @@ of its flow ("Manual entry" for hand-typed predictions) and its attack
 score: Low below 50%, Medium from 50%, High from 70%, Very high from 90%.
 The score is the model's probability, not a measure of harm. Alerts stored
 before scores existed show "Not scored" with their old severity.
+
+From release 0.7 each alert also shows its attack type, and "What to do"
+opens a short guide in three levels: block the address (Reconnaissance,
+Analysis, Fuzzers, DoS, Generic), block it and check this PC (Exploits,
+Shellcode, and every "Type unclear"), or isolate this PC (Backdoor, Worms).
+When one end of the flow is a public address, the guide shows a Windows
+Firewall command to block it and the command to remove the block; you run
+them yourself in PowerShell as administrator. AlgoGuard never blocks anything
+on its own. Each guide starts with a reminder that about 4 in 100 normal
+browsing flows are flagged, so check for a false alarm before blocking.
 
 Every alert starts Open. Press Acknowledge when you start looking into it and
 Resolve when it is handled; Reopen puts it back. The dashboard's Open Alerts
@@ -572,11 +584,14 @@ docs/MODEL_TRAINING.md.
 
 If asked how accurate it is:
 
-Give the untouched-data figures from section 10 (76.0% of attacks caught,
-2.3% false alarms, accuracy 86.2%) and say which targets were not met and
-why (Fuzzers). An honest number with its reason is stronger than the
-replay's near-100% match rate, which only shows the model reproducing rows
-it was trained on.
+Give the untouched-data figures of training run 13 from section 8 of
+docs/MODEL_TRAINING.md (92.8% of attacks caught, 6.9% false alarms, accuracy
+92.9% on 32,610 unseen flows), say that this is a same-file test, that it
+catches 76% of Fuzzers, and that attacks on live traffic are untested. For
+attack types (release 0.7): 67.7% of the attacks it catches get a type, and
+87.7% of those types are right (section 11). An honest number with its
+reason is stronger than the replay's near-100% match rate, which only shows
+the model reproducing rows it was trained on.
 
 
 13. QUICK CHECKLIST BEFORE DEMO

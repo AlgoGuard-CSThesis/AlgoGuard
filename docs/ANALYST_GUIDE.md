@@ -195,20 +195,55 @@ percentage.
 A confident Normal verdict has a **Low** attack score. Read scores with these limits in mind:
 
 - **A score is not a measure of harm or impact.** No band means "critical".
-- **It is not a guaranteed likelihood.** On data the model had never seen, about 1 in 5 flows
+- **It is not a guaranteed likelihood.** On data the model had never seen, about 1 in 12 flows
   scored Low were in fact attacks.
 - **Live traffic.** On ordinary browsing on the computer whose traffic the model was trained
-  with, 3–7% of normal flows were labelled Attack. Other computers and networks may see more.
+  with, 4.1–4.4% of normal flows were labelled Attack. Other computers and networks may see more.
   Detection of real attacks in live traffic has not been tested. Treat live verdicts as leads to
   check, not as proof.
 - **Sample replay accuracy is not a measured accuracy.** The bundled samples come from the
   model's training data.
-- **Measured on data it had never seen**, the model caught 76% of attacks and wrongly flagged
-  2.3% of normal flows (108,700 UNSW-NB15 flows). Most misses are one attack type, Fuzzers.
-  How this was measured, and what "anomaly" and "Attack" mean here, is explained in
-  `docs/MODEL_TRAINING.md`.
+- **Measured on data it had never seen** (32,610 UNSW-NB15 flows), the model (training run 13)
+  caught 92.8% of attacks and wrongly flagged 6.9% of normal flows; accuracy 92.9%. It catches
+  76% of one attack type, Fuzzers. How this was measured, and what "anomaly" and "Attack" mean
+  here, is explained in `docs/MODEL_TRAINING.md`.
 
 Alerts recorded before scores existed show **Not scored** with their old severity label.
+
+### Attack types and what to do (release 0.7)
+
+From release 0.7 a second model names the **type** of each flow called Attack, in the Live
+Monitor's Type column, on Manual Prediction, on Alerts and in reports. It is one of the nine
+UNSW-NB15 attack types with how likely it is (for example "Reconnaissance · 88%"), or **Type
+unclear** when no type is likely enough; hold the pointer over "Type unclear" to see the two
+closest guesses. Normal flows have no type, and alerts recorded before 0.7 show a dash.
+
+The types it names well are the common ones: Fuzzers, Reconnaissance, Exploits and Generic.
+DoS, Analysis and Backdoor flows usually look exactly like other types in the data, and
+Shellcode and Worms are too rare to learn, so these mostly show as Type unclear. Read a type
+with the same care as a verdict: false alarms get a type too (on ordinary browsing most often
+Exploits), and types have not been tested on real attacks in live traffic.
+
+Each alert has a **What to do** guide, by level:
+
+| Level | Types | What it says |
+|---|---|---|
+| 1. Block the address | Reconnaissance, Analysis, Fuzzers, DoS, Generic | Block the outside address; watch for it again |
+| 2. Block, then check this PC | Exploits, Shellcode, and every Type unclear | Block the address, install updates, run a full scan, look for unknown programs or accounts |
+| 3. Isolate this PC | Backdoor, Worms | Disconnect the PC, tell your administrator, scan it, change passwords from another device |
+
+- **AlgoGuard never blocks anything itself.** When the flow has exactly one public address, the
+  guide shows a Windows Firewall command that blocks it on this PC, and the command that removes
+  the block. Run them yourself in PowerShell opened as administrator. No command is offered for
+  addresses inside your network, for the sample replay's made-up addresses, for manual entries,
+  or for the cloud project's own addresses.
+- **Check for a false alarm first.** About 4 in 100 normal browsing flows are flagged. If the
+  address is a site you were using, mark the alert Resolved instead of blocking.
+- **Record what you did** with the alert's status: Acknowledged while you work on it, Resolved
+  when it is handled.
+
+If the active model has no attack types, the Live Monitor and Manual Prediction say so, and
+everything else works as before.
 
 ## 8. Other pages
 
