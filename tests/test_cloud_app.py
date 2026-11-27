@@ -209,8 +209,15 @@ def test_concurrent_bearer_requests_never_swap_identities(cloud):
     api = cloud.app.test_client()
 
     def predict(email):
-        response = api.post("/predict", json=MANUAL_FLOW,
-                            headers={"Authorization": "Bearer " + tokens[email]})
+        # On a crowded CI runner one call to the in-process fake cloud can fail, and the app then
+        # answers 503 "The cloud is unavailable" as designed (DEF-37). This test checks who owns
+        # each answer, not availability, so such an answer is tried again, twice at most.
+        for attempt in range(3):
+            response = api.post("/predict", json=MANUAL_FLOW,
+                                headers={"Authorization": "Bearer " + tokens[email]})
+            if response.status_code != 503:
+                break
+            time.sleep(0.5 * (attempt + 1))
         body = response.get_json()
         assert response.status_code == 200 and "event_uuid" in body, body
         return email, body["event_uuid"]

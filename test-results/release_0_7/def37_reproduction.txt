@@ -20,3 +20,22 @@ wait, like a slow disk:
 
 Run: set PYTHONPATH to this folder, then
   venv\Scripts\python.exe -m pytest -p slow_writer_plugin tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities
+
+Second symptom, 2026-11-28 03:33. CI run 46055066639 on 9c6db0d (with the first fix), job "checks (3.14.10)":
+  FAILED tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities
+  AssertionError: 503 {'message': 'The cloud is unavailable. Pending records stay on this
+  computer.'} for one of the 20 concurrent predictions; 1 failed, 855 passed. The 3.14.6 job of
+  the same run passed. No traceback from the fake cloud server was captured, so its own code did
+  not fail: one of the app's calls to it timed out or lost its connection on the busy runner
+  (the kind of failure DEF-20 dealt with in cycle 2). A prediction makes the same cloud calls in
+  0.7 as in 0.6.1 (cloud_app.manual_prediction: the type check only runs for a model with types).
+
+Not reproduced on PC A: 6 runs while 12 processes kept all 12 CPUs busy passed, and no call to
+the fake cloud failed (each run took about 2.5 times longer).
+
+Fix: the test's predict() tries a 503 answer again, twice at most, half a second and a second
+later. What the test checks, that no answer carries the other person's identity, is unchanged.
+Check with injected failures (the fake cloud's own fault switch, first three reads answer 503):
+  without the retry (the old logic): status codes 200 x 17 and 503 x 3, CI's symptom
+  with the retry (the fixed test):   1 passed, all three injected failures used
+  the fixed test alone, normal speed and with slow_writer_plugin.py: 1 passed, 1 passed
