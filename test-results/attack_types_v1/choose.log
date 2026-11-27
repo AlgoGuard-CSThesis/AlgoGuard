@@ -1,0 +1,15 @@
+balanced weighting
+  fold 1/5 done
+  fold 2/5 done
+  fold 3/5 done
+  fold 4/5 done
+  fold 5/5 done
+none weighting
+  fold 1/5 done
+  fold 2/5 done
+  fold 3/5 done
+  fold 4/5 done
+  fold 5/5 done
+balanced: named 70.3%, right when named 93.0%, lines {'Analysis': 0.98, 'Backdoor': 0.88, 'DoS': 0.82, 'Exploits': 0.3, 'Fuzzers': 0.3, 'Generic': 0.3, 'Reconnaissance': 0.67}, never named ['Shellcode', 'Worms']
+none: named 73.8%, right when named 91.8%, lines {'Analysis': 0.88, 'DoS': 0.59, 'Exploits': 0.52, 'Fuzzers': 0.3, 'Generic': 0.3, 'Reconnaissance': 0.3}, never named ['Backdoor', 'Shellcode', 'Worms']
+chosen weighting: none; stop: False

@@ -1,0 +1,171 @@
+{
+  "protocol": "test-results/attack_types_v1/protocol.md",
+  "training_sha256": "fd3128e6b251a549b2af64273a9421663887fa4cd02ddc795e928f430e2879bd",
+  "rows": 79616,
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "folds": 5,
+  "seed": 13,
+  "settings": {
+    "balanced": {
+      "lines": {
+        "Analysis": 0.98,
+        "Backdoor": 0.88,
+        "DoS": 0.82,
+        "Exploits": 0.3,
+        "Fuzzers": 0.3,
+        "Generic": 0.3,
+        "Reconnaissance": 0.67
+      },
+      "never_named": [
+        "Shellcode",
+        "Worms"
+      ],
+      "rows": 79616,
+      "share_named": 0.7035,
+      "right_when_named": 0.93,
+      "by_type": {
+        "Analysis": {
+          "rows": 1341,
+          "named_right": 0.0731,
+          "named_wrong": 0.0224,
+          "unclear": 0.9045
+        },
+        "Backdoor": {
+          "rows": 1077,
+          "named_right": 0.1086,
+          "named_wrong": 0.0483,
+          "unclear": 0.8431
+        },
+        "DoS": {
+          "rows": 8406,
+          "named_right": 0.0162,
+          "named_wrong": 0.1686,
+          "unclear": 0.8153
+        },
+        "Exploits": {
+          "rows": 26833,
+          "named_right": 0.5847,
+          "named_wrong": 0.0558,
+          "unclear": 0.3595
+        },
+        "Fuzzers": {
+          "rows": 14620,
+          "named_right": 0.8581,
+          "named_wrong": 0.0114,
+          "unclear": 0.1305
+        },
+        "Generic": {
+          "rows": 19159,
+          "named_right": 0.9595,
+          "named_wrong": 0.0251,
+          "unclear": 0.0154
+        },
+        "Reconnaissance": {
+          "rows": 7153,
+          "named_right": 0.7155,
+          "named_wrong": 0.024,
+          "unclear": 0.2605
+        },
+        "Shellcode": {
+          "rows": 910,
+          "named_right": 0.0,
+          "named_wrong": 0.0945,
+          "unclear": 0.9055
+        },
+        "Worms": {
+          "rows": 117,
+          "named_right": 0.0,
+          "named_wrong": 0.1966,
+          "unclear": 0.8034
+        }
+      }
+    },
+    "none": {
+      "lines": {
+        "Analysis": 0.88,
+        "DoS": 0.59,
+        "Exploits": 0.52,
+        "Fuzzers": 0.3,
+        "Generic": 0.3,
+        "Reconnaissance": 0.3
+      },
+      "never_named": [
+        "Backdoor",
+        "Shellcode",
+        "Worms"
+      ],
+      "rows": 79616,
+      "share_named": 0.738,
+      "right_when_named": 0.9184,
+      "by_type": {
+        "Analysis": {
+          "rows": 1341,
+          "named_right": 0.085,
+          "named_wrong": 0.0746,
+          "unclear": 0.8404
+        },
+        "Backdoor": {
+          "rows": 1077,
+          "named_right": 0.0,
+          "named_wrong": 0.0817,
+          "unclear": 0.9183
+        },
+        "DoS": {
+          "rows": 8406,
+          "named_right": 0.0176,
+          "named_wrong": 0.2276,
+          "unclear": 0.7548
+        },
+        "Exploits": {
+          "rows": 26833,
+          "named_right": 0.651,
+          "named_wrong": 0.039,
+          "unclear": 0.31
+        },
+        "Fuzzers": {
+          "rows": 14620,
+          "named_right": 0.8555,
+          "named_wrong": 0.0163,
+          "unclear": 0.1282
+        },
+        "Generic": {
+          "rows": 19159,
+          "named_right": 0.9578,
+          "named_wrong": 0.0255,
+          "unclear": 0.0168
+        },
+        "Reconnaissance": {
+          "rows": 7153,
+          "named_right": 0.7517,
+          "named_wrong": 0.0846,
+          "unclear": 0.1637
+        },
+        "Shellcode": {
+          "rows": 910,
+          "named_right": 0.0,
+          "named_wrong": 0.2659,
+          "unclear": 0.7341
+        },
+        "Worms": {
+          "rows": 117,
+          "named_right": 0.0,
+          "named_wrong": 0.6325,
+          "unclear": 0.3675
+        }
+      }
+    }
+  },
+  "weighting": "none",
+  "stop": false,
+  "minutes": 1.2
+}
