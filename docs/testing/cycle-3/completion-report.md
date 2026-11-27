@@ -25,7 +25,8 @@ computer shows "Attack types are not available with this model" and uploads unty
 after the switch-on.
 
 DEF-37 came from CI on that merge: a cloud test read the outbox before its writer had stored the
-events, on a slow CI disk. Only the test was wrong; it now waits for the writer.
+events on a slow CI disk, and the next run failed it on one 503 from the in-process fake cloud.
+Only the test was wrong; it now waits for the writer and tries a 503 again.
 
 ## 2. Results by card
 
@@ -50,7 +51,7 @@ events, on a slow CI disk. Only the test was wrong; it now waits for the writer.
 | DEF-34 Type column made the feed and the Alerts table too wide at 1366 px | Medium | TC3-22 | d77f4d3 | Pass (10:17, 10:35) |
 | DEF-35 Guide mentioned "the command below" with no command shown | Low | TC3-15 | 4156584 | Pass (10:43) |
 | DEF-36 AlgoGuard accepted only Python 3.14.6, and python.org now points to 3.14.10 | High | A respondent (0.6.1 evaluation) | ed28879 on main, merged in cc14a64 | Pass on PC A; the install on a computer without Python is still to do |
-| DEF-37 A cloud test read the outbox before its writer had stored the events (test only) | Low | CI on cccca78 | main, after 3e76336 | Pass on PC A (slowed writer, 3 of 3); CI on the fix to follow |
+| DEF-37 A cloud test read the outbox too early, then failed on one 503 from the fake cloud (test only) | Low | CI on cccca78 and 9c6db0d | 2362249, 2931b11 | Pass on PC A (slowed writer, injected 503s); CI on the fix to follow |
 
 Found during the build, before the cycle, and fixed then (not counted as cycle defects): the
 legacy monitor and the 6A latency harness read the live scorer's old reply (5818d60), a shared

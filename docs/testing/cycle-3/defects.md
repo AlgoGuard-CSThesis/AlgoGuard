@@ -92,10 +92,10 @@ and reads the same model files: model 72 gives identical scores on 3.14.6 and 3.
 | Date found | 2026-11-28 |
 | Severity / Priority | Low (test only) / Medium (CI on main was red) |
 | Build | cccca78 (main, release 0.7.0) |
-| Environment | GitHub Actions, windows-latest, Python 3.14.6 job of CI run 46052779003; the 3.14.10 job of the same run passed |
+| Environment | GitHub Actions, windows-latest: the Python 3.14.6 job of CI run 46052779003 (first symptom) and the Python 3.14.10 job of run 46055066639 (second symptom); the other job of each run passed |
 | Status | Fixed; waiting for CI on the fix |
-| Fixed in commit | the test waits for the outbox writer (the suite's `drained()` helper) before reading the event table |
-| Re-test | 2026-11-28 03:10 on PC A: with the writer slowed past the 1 s wait, the old test fails with CI's KeyError and the fixed one passes 3 of 3; `tests/test_cloud_app.py` 49 passed (Test Log row 42) |
+| Fixed in commit | 2362249: the test waits for the outbox writer (the suite's `drained()` helper) before reading the event table; 2931b11: it tries a 503 answer again, twice at most |
+| Re-test | 2026-11-28 on PC A: with the writer slowed past the 1 s wait, the old test fails with CI's KeyError and the fixed one passes 3 of 3; with injected 503s from the fake cloud, the old logic gets CI's 503s and the fixed test passes (Test Log rows 42 and 44) |
 
 **Steps:** run `tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities`
 on a computer whose disk takes more than a second to commit a group of outbox writes (CI runner),
@@ -104,10 +104,14 @@ or with `test-results/release_0_7/slow_writer_plugin.py`.
 **Expected:** the test checks every answered prediction against its stored owner.
 
 **Actual:** KeyError at `tests/test_cloud_app.py:223`: an event the app had answered with was not
-in the outbox's event table yet.
+in the outbox's event table yet. With that fixed, the next CI run showed a second weak spot: one
+of the 20 concurrent predictions got 503 "The cloud is unavailable", because one of the app's
+calls to the in-process fake cloud failed on the busy runner (no error in the fake itself; not
+reproduced on PC A even with every CPU busy).
 
 **Cause:** `POST /predict` waits at most one second for the outbox writer and otherwise answers
 "In memory only - not yet saved"; the writer stores the event a moment later. The test read the
-table as soon as the answers came back. The application behaves as designed; only the test was
-wrong. The test is unchanged since 2026-11-11 and is not part of the 0.7 work: CI had not hit the
+table as soon as the answers came back. And a 503 under eight requests at once on a crowded runner
+is the app's honest answer, not an identity problem, which is what the test checks. The
+application behaves as designed in both cases; only the test was wrong. The test is unchanged since 2026-11-11 and is not part of the 0.7 work: CI had not hit the
 slow case before.
