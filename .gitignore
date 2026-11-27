@@ -82,3 +82,6 @@ node_modules/
 # Stage 6D.1 analyst packages (scripts/build_analyst_package.py) and their build stamp.
 dist/
 /BUILD
+
+# Planning notes, kept on the maintainer's computer only
+docs/superpowers/

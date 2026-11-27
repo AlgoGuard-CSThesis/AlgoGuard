@@ -1,8 +1,7 @@
 # AlgoGuard test cycle 3: test plan (release 0.7, attack types)
 
-Version 1.0 · 2026-11-27 · Board: Testing Kanban, cards C3-* · Design:
-`docs/superpowers/specs/2026-11-27-attack-types-design.md` · Plans:
-`docs/superpowers/plans/2026-11-27-attack-types-model.md` (A) and `...-attack-types-app.md` (B)
+Version 1.0 · 2026-11-27 · Board: Testing Kanban, cards C3-* · Release notes: README
+("Attack Types and What to Do") and `docs/MODEL_TRAINING.md` section 11
 
 ## 1. Purpose
 

@@ -422,8 +422,8 @@ and academic work should cite its publications.
 A DICT respondent asked AlgoGuard to say what kind of attack it found. Release 0.7 adds a second
 model that runs only on flows the detector calls Attack and names one of UNSW-NB15's nine attack
 types, or says "Type unclear". The detector (run 13) is not changed: the type model travels in
-the same bundle, and the Normal/Attack verdicts and scores stay identical. Design:
-`docs/superpowers/specs/2026-11-27-attack-types-design.md`.
+the same bundle, and the Normal/Attack verdicts and scores stay identical. The design and the
+protocol's choices are summarised below; the evidence is in `test-results/`.
 
 **Feasibility check (training rows only)** [`test-results/attack_types_check_20261127/`]:
 - 22.0% of the attack rows have an identical twin (the same 16 measurements) labelled with
