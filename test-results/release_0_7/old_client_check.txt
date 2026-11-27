@@ -1,0 +1,6 @@
+Release 0.7 check (spec section 8): the 0.6.1 application code (commit 498d7f0, run from a temporary worktree) loads the 0.7 bundle built by check_bundle.py --write, with the same checks the analyst computers run.
+
+release 0.6.1
+checks passed: _validate_stacking_artifact, verify_artifact_contract, workflow stacking-five-v4
+verdicts on 20 sample rows: [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1]
+bundle carries attack_types (ignored by this release): True

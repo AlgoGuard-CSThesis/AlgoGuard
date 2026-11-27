@@ -9,6 +9,8 @@ https://github.com/users/bry22191919-hash/projects/4/views/2
 
 AlgoGuard detects anomalies in network traffic: flows that look like the attacks in the labelled UNSW-NB15 data it was trained on, reported as Normal or Attack verdicts with an attack score ([docs/MODEL_TRAINING.md](docs/MODEL_TRAINING.md) explains what that does and does not cover). Analysts run it on their own Windows computers: it classifies each network flow as Normal or Attack with a deployed Stacking Ensemble, and stores detections in a shared cloud project (Supabase) where administrators manage accounts, approve computers and review every installation's records. Models are trained and published by a maintainer; analyst installations only download and verify them.
 
+From release 0.7 a second model names the **attack type** of each flow called Attack (one of UNSW-NB15's nine types, or "Type unclear"), and every alert has a **What to do** guide in three levels: block the address, block it and check this PC, or isolate this PC. AlgoGuard only advises; see [Attack Types and What to Do](#attack-types-and-what-to-do).
+
 The Live Monitor accepts three traffic sources through one pipeline: **live packet capture** from a network interface (packets are grouped into flows in real time and each flow is classified when it ends), **recorded packet captures** (`.pcap` files replayed through the same flow tracker), and **labelled CSV replay** of bundled UNSW-NB15 samples, which keeps ground-truth labels visible for demonstrations. Live capture needs the Npcap driver and administrator rights on Windows; without them both replay sources keep working. AlgoGuard observes and classifies traffic; it never blocks it, and it stores flow metadata only, never packet payloads. Capture live traffic only on networks you are authorized to monitor.
 
 ## Which guide to read
@@ -311,6 +313,21 @@ The main limits are:
 - **Live features.** Live features follow UNSW-NB15's definitions. On a fresh capture, 15 of the 16 inputs matched Argus within the predeclared tolerances; the 16th, `sload`, matches only once Argus's Ethernet-header bytes are discounted (99% of flows). Evidence: one PC, one Wi-Fi adapter, generated web traffic.
 - **False alarms on live traffic (DEF-19).** UNSW-NB15 labels every HTTPS (`ssl`) row an attack, so HTTPS is reported as an unidentified service (`-`), and runs 10 and 13 have seen modern benign traffic. On ordinary browsing run 13 labels 4.1–4.4% of benign flows Attack (model 60: 3–7%; run 8 labelled 70–97%). That holds for the PC whose traffic it was trained with; other computers may see more, and attacks on live traffic remain untested.
 - **Latency.** Live sessions capture packets and score flows in two separate processes, so neither waits behind the other or behind the web pages. In the app, from a flow's last packet to its verdict took a median of 89–92 ms and a 95th percentile of 114–129 ms (two 90-second runs on 2026-10-26, about 90 packets/s), within the 500 ms budget; 50 ms of that is the hold for packets in flight. Upload to the cloud adds about 0.8–0.9 s (median).
+- **Attack types (release 0.7).** Of the attacks run 13 caught in its one-time test, the type model named 67.7% and 87.7% of those names were right. It names Fuzzers, Reconnaissance and Exploits well. Most DoS, Analysis and Backdoor flows have identical twins of another type in UNSW-NB15, so they show as Type unclear; Shellcode and Worms are never named. False alarms get a type too (on ordinary browsing mostly Exploits), and types on live attacks are untested (`docs/MODEL_TRAINING.md`, section 11).
+
+## Attack Types and What to Do
+
+From release 0.7, when the active model carries the attack-type part, every flow called Attack also shows its **type**: one of UNSW-NB15's nine attack types with its probability, or **Type unclear** with the two closest guesses. The type comes from a second model, run 13's Gradient Boosting settings trained on the attack rows only, which runs after the detector and never changes a verdict (`services/attack_types.py`). The Live Monitor feed, Manual Prediction, Alerts (with a Type filter), the Dashboard and reports show it, and the cloud stores it with each Attack (six optional columns; a computer leaves them out until the cloud has them).
+
+Each alert has a **What to do** guide (`services/response_guide.py`):
+
+| Level | Types | Advice |
+|---|---|---|
+| 1. Block the address | Reconnaissance, Analysis, Fuzzers, DoS, Generic | Block the outside address |
+| 2. Block, then check this PC | Exploits, Shellcode, and every Type unclear | Block, update, scan, look for unknown programs or accounts |
+| 3. Isolate this PC | Backdoor, Worms | Disconnect the PC, tell the administrator, scan, change passwords |
+
+AlgoGuard never runs a command. For levels 1 and 2, when exactly one end of the flow is a public address, the guide shows a Windows Firewall command that blocks it on this PC and the command that removes the block, for the analyst to run as administrator; it never offers one for private, replay or manual addresses or for the cloud project's own addresses. Every guide starts with the false-alarm warning. Without the attack-type part (for example model 72 alone), the Live Monitor and Manual Prediction say that attack types are not available, and everything else works as in 0.6.1. Publishing the part is a maintainer step (`docs/MAINTAINER_GUIDE.md`, section 5).
 
 ## Manual Prediction
 
@@ -385,4 +402,4 @@ Lost the `admin` password of a disposable legacy local database: stop the server
 
 ## Scope
 
-AlgoGuard is intended for academic and controlled use, released at the scope of its documented pilot: its research targets (accuracy, F1 and recall of 90% on untouched data, and attack detection on live traffic) are not met, as recorded under Accuracy, Scores and Their Limits. Model quality depends on representative, correctly labeled data. Each installation captures and classifies traffic on its own host, stores flow metadata only, and never blocks traffic or inspects payloads; administrators can observe installations but not control their captures. It is not a replacement for a production IDS/IPS or a security operations platform.
+AlgoGuard is intended for academic and controlled use, released at the scope of its documented pilot: training run 13 meets the targets of 90% accuracy, F1 and recall on untouched data only in a same-file test, and attack detection on live traffic is untested, as recorded under Accuracy, Scores and Their Limits. Model quality depends on representative, correctly labeled data. Each installation captures and classifies traffic on its own host, stores flow metadata only, and never blocks traffic or inspects payloads; its response guide only advises. Administrators can observe installations but not control their captures. It is not a replacement for a production IDS/IPS or a security operations platform.

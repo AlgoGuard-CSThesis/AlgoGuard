@@ -44,6 +44,7 @@ from cloud_monitor import (
     CloudMonitor,
     LiveMonitorError,
     attack_scores_supported,
+    attack_types_supported,
     deployment_summary,
     flow_event,
 )
@@ -54,8 +55,10 @@ from model_delivery import ActiveModelStore
 from model_runtime import ModelDeliveryError, verify_manifest
 from node_enrollment import local_node_id
 from services.alert_policy import ALERT_STATUSES
+from services.attack_types import ATTACK_TYPES, TYPE_FIELDS, UNAVAILABLE, UNCLEAR, load_type_part
 from services.live_monitor_service import get_options
 from services.password_policy import PASSWORD_RULE_TEXT, password_is_strong
+from services.response_guide import LEVEL_OF, cloud_addresses, guide
 from services.simulation_service import (
     SimulationServiceError,
     predict_with_artifact,
@@ -256,9 +259,15 @@ def _date_bounds(values):
     return tuple(bounds) if any(bounds) else None
 
 
+TYPE_FILTERS = ATTACK_TYPES + (UNCLEAR,)
+
+
 def _list_view(values):
-    """The computer and date choice of a list page, kept when an action returns to it."""
+    """The computer, date and attack-type choice of a list page, kept when an action returns."""
     kept = {}
+    attack_type = (values.get("attack_type") or "").strip()
+    if attack_type in TYPE_FILTERS:
+        kept["attack_type"] = attack_type
     node = (values.get("node") or "").strip()
     if node == "all":
         kept["node"] = node
@@ -566,9 +575,15 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
         }
 
     def manual_prediction(pinned, deployment, payload):
-        outcome = predict_with_artifact(pinned.artifact, payload)
+        types, type_problem = load_type_part(pinned.artifact)
+        outcome = predict_with_artifact(pinned.artifact, payload, types=types)
         event = flow_event(deployment, outcome, outcome["flow_data"], "simulation", None,
-                           include_scores=attack_scores_supported(g.repo))
+                           include_scores=attack_scores_supported(g.repo),
+                           include_types=types is not None and attack_types_supported(g.repo))
+        if outcome.get("type_error"):
+            audit(services.outbox, g.repo.context, "Prediction", "attack_types_failed",
+                  "Failure", f"The attack type was left out: {outcome['type_error']}",
+                  deployment["model_name"])
         submitted = services.outbox.submit(g.repo.context, "manual", event, capped=False)
         persistence = submitted["persistence"]
         if persistence == "in_memory":
@@ -594,6 +609,13 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             "alert_id": None,
             "alert_expected": outcome["prediction"] == "Attack"
             and persistence in ("in_memory", "durable_pending"),
+            # Release 0.7: the attack type and what to do (manual entries have no endpoints,
+            # so the guide offers no command).
+            **{key: outcome.get(key) for key in TYPE_FIELDS},
+            "types_note": None if types else (type_problem or UNAVAILABLE),
+            "guide": guide(outcome.get("attack_type"), outcome.get("attack_type_guess_1"),
+                           outcome.get("attack_type_guess_2"))
+            if outcome["prediction"] == "Attack" else None,
         }
 
     # -- authentication --------------------------------------------------------
@@ -810,29 +832,39 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
     def alert_history():
         offset = _offset()
         alert_status = request.args.get("alert_status", "").strip()[:40]
+        attack_type = request.args.get("attack_type", "").strip()[:40]
+        if attack_type not in TYPE_FILTERS:
+            attack_type = ""
         dates = {key: request.args.get(key, "").strip() for key in ("date_from", "date_to")}
         between = _date_bounds(dates)
         repo = g.repo
         scope = node_scope(repo)
+        filters = {key: value for key, value in (("alert_status", alert_status),
+                                                 ("attack_type", attack_type)) if value}
         page = repo.list_records(
             "alert_detail", offset=offset, page_size=PAGE_SIZE, descending=True,
-            filters={"alert_status": alert_status} if alert_status else None,
-            between=between, **scope["query"])
+            filters=filters or None, between=between, **scope["query"])
         local = str(services.node_id)
+        # Release 0.7: each alert's response guide; the cloud's own addresses never get a
+        # block command, and while they are unknown no command is offered.
+        cloud = cloud_addresses(cfg.supabase_url)
         # Changes stay local (6B.1): a review goes to this installation's own alerts only, so
         # another computer's alerts are view only here, even for a member of that computer.
         alerts = [
             {**row, "computer": scope["names"].get(row["node_id"]),
              "received_at": _utc_text(row.get("created_at")),
              "upload_delay": _upload_delay(row.get("detected_at"), row.get("created_at")),
-             "writable": row["node_id"] == local}
+             "writable": row["node_id"] == local,
+             "guide": guide(row.get("attack_type"), row.get("attack_type_guess_1"),
+                            row.get("attack_type_guess_2"), row.get("source_ip"),
+                            row.get("destination_ip"), cloud=cloud)}
             for row in page.rows
         ]
         return render_template(
             "alerts.html", alerts=alerts, next_offset=page.next_offset, offset=offset,
             page_size=PAGE_SIZE, alert_status=alert_status, report_request_id=str(uuid4()),
             node_id=str(services.node_id), alert_statuses=ALERT_STATUSES, scope=scope,
-            dates=dates,
+            dates=dates, attack_type=attack_type, attack_type_options=TYPE_FILTERS,
         )
 
     @app.post("/alerts/<int:alert_id>/status")
@@ -986,7 +1018,16 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
     @app.get("/reports/<int:report_id>")
     def report_detail(report_id):
         report, alerts = report_evidence(report_id)
-        return render_template("report_detail.html", report=report, alerts=alerts)
+        # Release 0.7: attacks by type, and what to do once per type (no block commands in a
+        # report: it is read away from the flows).
+        counts = {}
+        for alert in alerts:
+            counts[alert.get("attack_type")] = counts.get(alert.get("attack_type"), 0) + 1
+        type_counts = sorted(counts.items(), key=lambda item: (-item[1], item[0] or "~"))
+        type_guides = [guide(name, cloud=None) for name in sorted(
+            counts, key=lambda name: (LEVEL_OF.get(name, 2), name or "~"))]
+        return render_template("report_detail.html", report=report, alerts=alerts,
+                               type_counts=type_counts, type_guides=type_guides)
 
     @app.get("/api/reports/<int:report_id>")
     def report_json(report_id):

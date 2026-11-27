@@ -769,3 +769,184 @@ def test_app_entry_point_serves_the_cloud_app_without_touching_sqlite(tmp_path):
     assert result.stdout.split() == ["True", "False"]
     assert not database.exists() and not database.parent.joinpath("database").exists()
     assert (tmp_path / "state" / "node-id").exists()
+
+
+# -- Release 0.7: attack types ---------------------------------------------------------
+
+TYPED_FIELDS = {"attack_type": "Exploits", "attack_type_guess_1": "Exploits",
+                "attack_type_p1": 0.6, "attack_type_guess_2": "DoS", "attack_type_p2": 0.2,
+                "attack_type_policy": "attack-types-v1"}
+
+
+def test_a_typed_event_carries_the_six_fields_only_when_asked():
+    from services.attack_types import TYPE_FIELDS
+    from tests.fake_supabase import _type_matches_policy
+
+    deployment = {"model_id": 1, "deployment_id": 1, "model_name": "Stacking Ensemble"}
+    result = {"prediction": "Attack", "confidence": 97.0, "latency_ms": 1.0, **TYPED_FIELDS}
+    plain = flow_event(deployment, result, {"dur": 1.0}, "simulation", None)
+    assert not set(TYPE_FIELDS) & set(plain["prediction"])
+    typed = flow_event(deployment, result, {"dur": 1.0}, "simulation", None,
+                       include_types=True)
+    assert {key: typed["prediction"][key] for key in TYPE_FIELDS} == TYPED_FIELDS
+    assert _type_matches_policy(typed["prediction"])
+    assert _type_matches_policy({"predicted_label": "Normal"})
+    for change in ({"attack_type": "DoS"}, {"attack_type_p2": 0.9},
+                   {"predicted_label": "Normal"}, {"attack_type_policy": None},
+                   {"attack_type_guess_2": "Exploits"}, {"attack_type_p1": True}):
+        assert not _type_matches_policy({**typed["prediction"], **change}), change
+    untyped = flow_event(deployment, {**result, "attack_type": None}, {"dur": 1.0},
+                         "simulation", None, include_types=True)
+    assert not set(TYPE_FIELDS) & set(untyped["prediction"])
+
+
+def test_the_live_monitor_feed_names_attack_types(typed_cloud):
+    client = signed_in(typed_cloud.app)
+    post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
+    data = monitor_until(client, lambda data: any(
+        event["prediction"] == "Attack" for event in data["events"]))
+    attacks = [event for event in data["events"] if event["prediction"] == "Attack"]
+    normals = [event for event in data["events"] if event["prediction"] == "Normal"]
+    assert attacks and all(event["attack_type"] == "Exploits" for event in attacks)
+    assert all(event["attack_type_guess_2"] == "DoS" for event in attacks)
+    assert all(event.get("attack_type") is None for event in normals)
+    assert data["session"]["types_note"] is None
+    post_json(client, "/monitor/stop")
+
+
+def test_without_a_type_part_the_monitor_says_types_are_unavailable(cloud):
+    client = signed_in(cloud.app)
+    post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
+    data = monitor_until(client, lambda data: data["events"])
+    assert data["session"]["types_note"] == "Attack types are not available with this model."
+    assert all(event.get("attack_type") is None for event in data["events"])
+    post_json(client, "/monitor/stop")
+
+
+def _attack_result(client):
+    """Post sample attack flows until the test model calls one Attack (it misses some)."""
+    for flow in attack_rows(40):
+        result = post_json(client, "/predict", flow).get_json()
+        if result["prediction"] == "Attack":
+            return flow, result
+    raise AssertionError("no sample flow was called Attack")
+
+
+def _stored_prediction(client, fake, result):
+    synced = wait_for(lambda: (lambda data: data if data.get("synced") else None)(
+        client.get(f"/api/events/{result['event_uuid']}").get_json()))
+    return next(row for row in fake.rows("prediction")
+                if str(row["prediction_id"]) == str(synced["prediction_id"]))
+
+
+def test_manual_prediction_names_the_type_and_gives_the_guide(typed_cloud):
+    client = signed_in(typed_cloud.app)
+    _, result = _attack_result(client)
+    assert (result["attack_type"], result["attack_type_guess_2"]) == ("Exploits", "DoS")
+    assert result["types_note"] is None
+    assert result["guide"]["level"] == 2 and result["guide"]["command"] is None
+    stored = _stored_prediction(client, typed_cloud.fake, result)
+    assert stored["attack_type"] == "Exploits"
+    assert stored["attack_type_policy"] == "attack-types-v1"
+
+
+def test_a_normal_manual_prediction_has_no_type_or_guide(typed_cloud):
+    import csv
+    from pathlib import Path
+
+    client = signed_in(typed_cloud.app)
+    path = Path(__file__).resolve().parents[1] / "datasets" / "algoguard_big.csv"
+    with path.open(newline="", encoding="utf-8") as handle:
+        normals = [{key: value for key, value in row.items() if key != "label"}
+                   for row in csv.DictReader(handle) if row["label"] == "Normal"][:8]
+    results = [post_json(client, "/predict", flow).get_json() for flow in normals]
+    assert any(result["prediction"] == "Normal" for result in results)
+    for result in results:
+        if result["prediction"] == "Normal":
+            assert result["attack_type"] is None and result["guide"] is None
+
+
+def test_the_prediction_page_shows_the_type_and_what_to_do(typed_cloud):
+    client = signed_in(typed_cloud.app)
+    flow, _ = _attack_result(client)
+    page = client.post("/simulation", data={**flow, "_csrf_token": client.csrf})
+    text = page.get_data(as_text=True)
+    assert "Exploits" in text and "What to do" in text and "AlgoGuard can be wrong" in text
+
+
+def test_a_model_without_types_says_so_on_manual_prediction(cloud):
+    client = signed_in(cloud.app)
+    result = post_json(client, "/predict", attack_rows(1)[0]).get_json()
+    assert result["types_note"] == "Attack types are not available with this model."
+    assert result["attack_type"] is None
+
+
+def test_a_cloud_without_type_columns_gets_untyped_uploads(typed_cloud, monkeypatch):
+    cloud_monitor._TYPE_SUPPORT.clear()
+    typed_cloud.fake.attack_types = False
+    client = signed_in(typed_cloud.app)
+    _, result = _attack_result(client)
+    assert result["attack_type"] == "Exploits"  # the analyst still sees the type
+    assert _stored_prediction(client, typed_cloud.fake, result).get("attack_type") is None
+    typed_cloud.fake.attack_types = True
+    monkeypatch.setattr(cloud_monitor, "SCORE_SUPPORT_RECHECK_SECONDS", 0.0)
+    _, result = _attack_result(client)
+    assert _stored_prediction(client, typed_cloud.fake, result)["attack_type"] == "Exploits"
+
+
+def _typed_alert_page(typed_cloud):
+    """A signed-in client whose installation has one typed (Exploits) alert in the cloud."""
+    client = signed_in(typed_cloud.app)
+    _, result = _attack_result(client)
+    wait_for(lambda: client.get(f"/api/events/{result['event_uuid']}").get_json().get("synced"))
+    return client, client.get("/alerts").get_data(as_text=True)
+
+
+def test_alerts_show_the_type_filter_by_it_and_say_what_to_do(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    assert "Exploits" in page and "What to do" in page and 'name="attack_type"' in page
+    assert "Level 2: Block the address, then check this PC" in page
+    assert "Exploits" in client.get("/alerts?attack_type=Exploits").get_data(as_text=True)
+    assert "No alerts recorded" in client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    assert client.get("/alerts?attack_type=Phishing").status_code == 200  # ignored, not an error
+    worms = client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    assert '<option value="Worms" selected>' in worms  # the filter stays chosen
+
+
+def test_a_review_keeps_the_type_filter(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    alert_id = re.findall(r'name="alert_id" value="(\d+)"', page)[0]
+    reviewed = client.post(f"/alerts/{alert_id}/status", data={
+        "_csrf_token": client.csrf, "alert_status": "Acknowledged",
+        "attack_type": "Exploits"})
+    assert reviewed.status_code == 302 and "attack_type=Exploits" in reviewed.headers["Location"]
+
+
+def test_a_report_counts_its_alerts_by_type_with_a_guide_per_type(typed_cloud):
+    client, page = _typed_alert_page(typed_cloud)
+    alert_ids = re.findall(r'name="alert_id" value="(\d+)"', page)
+    match = re.search(r'name="request_id" value="([^"]+)"', page)
+    assert match is not None
+    request_id = match.group(1)
+    created = client.post("/reports", data={"_csrf_token": client.csrf,
+                                            "request_id": request_id, "alert_id": alert_ids})
+    assert created.status_code == 302
+    detail = client.get(created.headers["Location"]).get_data(as_text=True)
+    assert "Attacks by type" in detail and "What to do" in detail and "Exploits" in detail
+
+
+def test_the_dashboard_shows_the_type_of_recent_alerts(typed_cloud):
+    client, _ = _typed_alert_page(typed_cloud)
+    assert "Exploits" in client.get("/").get_data(as_text=True)
+
+
+def test_types_sit_under_the_score_so_the_tables_keep_their_width(typed_cloud):
+    """DEF-34: no extra column on the Live Monitor feed or the Alerts table at 1366 px."""
+    client, page = _typed_alert_page(typed_cloud)
+    header = re.search(r"<thead>(.*?)</thead>", page, re.S)
+    assert header is not None
+    assert "<th>Type</th>" not in header.group(1) and header.group(1).count("<th") == 11
+    assert "Exploits" in page and "What to do" in page  # still shown, under the score
+    assert 'class="filter-grid filter-grid-alerts"' in page
+    monitor = client.get("/monitor").get_data(as_text=True)
+    assert "<th>Type</th>" not in monitor and 'colspan="9"' in monitor

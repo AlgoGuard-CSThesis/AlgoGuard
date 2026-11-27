@@ -30,7 +30,9 @@ from cloud_sync import audit
 from model_runtime import ModelDeliveryError
 from services import live_monitor_service as legacy
 from services.alert_policy import attack_score_fields, severity_for_confidence
+from services.attack_types import TYPE_FIELDS, UNAVAILABLE, load_type_part
 from services.inference_worker import LiveScorer
+from services.scoring_service import score_batch
 from services.traffic_source_service import (
     LiveCaptureSource,
     TrafficSourceCancelled,
@@ -46,6 +48,7 @@ TRACKED_UPDATES = 50
 # A database without attack-score columns is asked again after this long.
 SCORE_SUPPORT_RECHECK_SECONDS = 300.0
 _SCORE_SUPPORT = {}  # project URL -> (supported, monotonic time of the check)
+_TYPE_SUPPORT = {}  # the same for the release 0.7 attack-type columns
 
 
 def _utc_iso():
@@ -83,8 +86,22 @@ def attack_scores_supported(repo):
     return supported
 
 
+def attack_types_supported(repo):
+    """Whether uploads may carry attack types (release 0.7), cached like the score check."""
+    known = _TYPE_SUPPORT.get(repo.base_url)
+    now = time.monotonic()
+    if known and (known[0] or now - known[1] < SCORE_SUPPORT_RECHECK_SECONDS):
+        return known[0]
+    try:
+        supported = repo.attack_types_supported()
+    except RepositoryError:
+        return False
+    _TYPE_SUPPORT[repo.base_url] = (supported, now)
+    return supported
+
+
 def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=None,
-               include_scores=True):
+               include_scores=True, include_types=False):
     """One immutable store_flow_batch event; its UUID is fixed before any upload."""
     endpoints = endpoints or {}
     event_time = _utc_iso()
@@ -114,6 +131,8 @@ def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=
     if include_scores and result.get("attack_probability") is not None:
         body["prediction"].update({key: result[key] for key in (
             "attack_probability", "attack_score_band", "score_band_policy")})
+    if include_types and result.get("attack_type"):
+        body["prediction"].update({key: result[key] for key in TYPE_FIELDS})
     if result["prediction"] == "Attack":
         body["alert"] = {
             "severity_level": severity_for_confidence(result["confidence"]),
@@ -337,6 +356,7 @@ class CloudMonitor:
             storage_stopped=session.get("storage_stopped", False),
             stopped_at=session.get("stopped_at"),
             authorization_ends_at=session.get("authorization_ends_at"),
+            types_note=session.get("types_note"),
         )
         return public
 
@@ -488,6 +508,10 @@ class CloudMonitor:
         numeric_columns = set(artifact.get("numeric_columns") or [])
         defaults = artifact.get("feature_defaults") or {}
         pipeline = artifact.get("pipeline")
+        # Release 0.7: the bundle's attack-type part, if any; a missing or invalid one leaves the
+        # session untyped, never stopped.
+        types, type_problem = load_type_part(artifact)
+        include_types = types is not None and attack_types_supported(repo)
         source_type = session["source_type"]
         source_tag = "live_capture" if source_type == "live" else "live_monitor"
 
@@ -530,9 +554,7 @@ class CloudMonitor:
         # waiting behind a prediction (DEF-17); replays score here.
         scorer = None
         if source_type == "live":
-            scorer = LiveScorer(
-                pipeline, feature_columns,
-                lambda model, rows, columns: legacy.score_rows(model, rows, columns))
+            scorer = LiveScorer(pipeline, feature_columns, score_batch, types)
             cleanup.callback(scorer.close)
             if scorer.fallback_reason is None:
                 try:
@@ -559,6 +581,7 @@ class CloudMonitor:
             self.context = repo.context
             session["capture_id"] = capture_id
             session["deployment"] = deployment
+            session["types_note"] = None if types else (type_problem or UNAVAILABLE)
             session["dropped"] = 0
             if stop_event.is_set():
                 return "stopped"
@@ -581,7 +604,8 @@ class CloudMonitor:
                 raise LiveMonitorError(str(error)) from None
         return self._loop(session, stop_event, pause_event, repo.context, source, pipeline,
                           feature_columns, numeric_columns, defaults, deployment, source_tag,
-                          include_scores=include_scores, scorer=scorer)
+                          include_scores=include_scores, scorer=scorer, types=types,
+                          include_types=include_types)
 
     def _check_authorization(self, session):
         identity = session["identity"]
@@ -610,7 +634,7 @@ class CloudMonitor:
 
     def _loop(self, session, stop_event, pause_event, context, source, pipeline, feature_columns,
               numeric_columns, defaults, deployment, source_tag, include_scores=True,
-              scorer=None):
+              scorer=None, types=None, include_types=False):
         source_type = session["source_type"]
         final_state = "completed"
         row_index = -1
@@ -646,12 +670,17 @@ class CloudMonitor:
                     for item in batch
                 ]
                 if scorer is not None:
-                    verdicts, latency_ms = scorer.score(flow_rows)
+                    verdicts, type_fields, latency_ms, type_error = scorer.score(flow_rows)
                 else:
-                    verdicts, latency_ms = legacy.score_rows(pipeline, flow_rows,
-                                                             feature_columns)
-                for event_data, flow_row, (predicted, confidence, attack_score) in zip(
-                        batch, flow_rows, verdicts):
+                    verdicts, type_fields, latency_ms, type_error = score_batch(
+                        pipeline, flow_rows, feature_columns, types)
+                if type_error and not session.get("type_error_logged"):
+                    session["type_error_logged"] = True
+                    audit(self.outbox, context, "Live Monitor", "attack_types_failed", "Failure",
+                          f"Attack types were left out of this session: {type_error}",
+                          deployment["model_name"])
+                for event_data, flow_row, (predicted, confidence, attack_score), type_info in zip(
+                        batch, flow_rows, verdicts, type_fields):
                     row_index += 1
                     record = event_data["record"]
                     actual = event_data["actual"]
@@ -664,9 +693,11 @@ class CloudMonitor:
                         "confidence": round(confidence * 100, 2),
                         "latency_ms": round(latency_ms, 3),
                         **attack_score_fields(attack_score),
+                        **(type_info or {}),
                     }
                     event = flow_event(deployment, result, flow_row, source_tag,
-                                       session["capture_id"], event_data, include_scores)
+                                       session["capture_id"], event_data, include_scores,
+                                       include_types)
                     if stop_event.is_set():
                         return "stopped"  # Never add work after the capture closed.
                     if legacy._should_persist(session["persist"], prediction):
@@ -726,6 +757,7 @@ class CloudMonitor:
                 "confidence": result["confidence"],
                 "attack_probability": result.get("attack_probability"),
                 "attack_score_band": result.get("attack_score_band"),
+                **{key: result.get(key) for key in TYPE_FIELDS[:5]},
                 "latency_ms": result["latency_ms"],
                 "detection_lag_ms": round(lag_ms, 1) if lag_ms is not None else None,
                 "actual": actual,

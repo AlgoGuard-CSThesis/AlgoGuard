@@ -1081,3 +1081,23 @@ code {
     color: var(--muted);
     opacity: 0.7;
 }
+
+/* Release 0.7: attack types and the response guide. */
+.status-badge.type-named { background: rgba(15, 158, 144, .18); color: #0f9e90; }
+.status-badge.type-unclear { background: rgba(255, 255, 255, .08); color: inherit; }
+.response-guide { margin-top: .5rem; }
+.response-guide summary { cursor: pointer; font-weight: 600; }
+.response-guide .guide-title { font-size: 1rem; margin: .5rem 0; }
+.response-guide .guide-warning, .response-guide .guide-serious { font-weight: 600; }
+.response-guide .guide-command { white-space: pre-wrap; word-break: break-all; font-size: .8rem; }
+
+/* DEF-34: the type sits under the attack score, so the feed and the Alerts table keep the
+   width they had in 0.6.1; an opened guide wraps inside a capped width. */
+.feed-type { display: block; margin-top: .15rem; font-size: .75rem; opacity: .85; white-space: nowrap; }
+.alert-type { margin-top: .3rem; }
+.score-cell .response-guide { max-width: 22rem; white-space: normal; }
+@media (min-width: 1321px) {
+    .filter-grid.filter-grid-alerts {
+        grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(125px, 0.75fr)) auto;
+    }
+}

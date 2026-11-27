@@ -1,0 +1,40 @@
+{
+  "spec": "docs/superpowers/specs/2026-11-27-attack-types-design.md (section 8)",
+  "identical_scores": {
+    "holdout_eval.csv": {
+      "rows": 15939,
+      "identical": true
+    },
+    "algoguard_big.csv": {
+      "rows": 5000,
+      "identical": true
+    },
+    "algoguard_bigger.csv": {
+      "rows": 10000,
+      "identical": true
+    },
+    "algoguard_biggest.csv": {
+      "rows": 20000,
+      "identical": true
+    }
+  },
+  "all_identical": true,
+  "bundle_bytes": 33486381,
+  "bundle_mib": 31.94,
+  "within_50_mib": true,
+  "workflow_version": "stacking-five-v4",
+  "type_step_ms_by_rows": {
+    "1": {
+      "median_ms": 5.41,
+      "p95_ms": 8.19
+    },
+    "10": {
+      "median_ms": 5.17,
+      "p95_ms": 6.19
+    },
+    "50": {
+      "median_ms": 5.99,
+      "p95_ms": 8.47
+    }
+  }
+}

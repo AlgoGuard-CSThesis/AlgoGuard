@@ -16,6 +16,7 @@ import subprocess
 import sys
 import threading
 from pathlib import Path
+from typing import cast
 
 from services.process_pipe import PIPE_ERRORS
 from services.process_pipe import receive as _receive
@@ -30,9 +31,12 @@ class InferenceWorkerError(RuntimeError):
 
 
 class InferenceWorker:
-    """One child process that scores batches of flow rows with a given pipeline."""
+    """One child process that scores batches of flow rows with a given pipeline.
 
-    def __init__(self, pipeline, feature_columns):
+    ``types`` is the model's attack-type part (release 0.7) or ``None``.
+    """
+
+    def __init__(self, pipeline, feature_columns, types=None):
         self._lock = threading.Lock()
         self._closed = False
         self._process = subprocess.Popen(
@@ -45,7 +49,7 @@ class InferenceWorker:
         timer = threading.Timer(START_TIMEOUT_SECONDS, self._process.kill)
         timer.start()
         try:
-            _send(self._process.stdin, (pipeline, list(feature_columns)))
+            _send(self._process.stdin, (pipeline, list(feature_columns), types))
             ready = _receive(self._process.stdout)
         except PIPE_ERRORS as error:
             self.close()
@@ -57,7 +61,8 @@ class InferenceWorker:
             raise InferenceWorkerError(f"The inference process did not start: {ready}")
 
     def score(self, rows):
-        """Same result as ``scoring_service.score_rows``: verdicts and model milliseconds."""
+        """Same result as ``scoring_service.score_batch``: verdicts, type fields, model
+        milliseconds and the type error."""
         with self._lock:
             if self._closed:
                 raise InferenceWorkerError("The inference process is closed.")
@@ -68,7 +73,7 @@ class InferenceWorker:
                 raise InferenceWorkerError("The inference process stopped answering.") from None
         if isinstance(reply, tuple) and len(reply) == 2 and reply[0] == "error":
             raise InferenceWorkerError(f"The inference process failed: {reply[1]}")
-        return reply
+        return cast(tuple, reply)  # score_batch's four values
 
     def close(self):
         if self._closed:
@@ -98,14 +103,15 @@ class LiveScorer:
     ``fallback_reason`` says why, for the session log.
     """
 
-    def __init__(self, pipeline, feature_columns, score_here):
+    def __init__(self, pipeline, feature_columns, score_here, types=None):
         self.pipeline = pipeline
         self.feature_columns = feature_columns
+        self.types = types
         self._score_here = score_here
         self.worker = None
         self.fallback_reason = None
         try:
-            self.worker = InferenceWorker(pipeline, feature_columns)
+            self.worker = InferenceWorker(pipeline, feature_columns, types)
         except InferenceWorkerError as error:
             self.fallback_reason = str(error)
 
@@ -117,7 +123,7 @@ class LiveScorer:
                 self.worker.close()
                 self.worker = None
                 self.fallback_reason = str(error)
-        return self._score_here(self.pipeline, rows, self.feature_columns)
+        return self._score_here(self.pipeline, rows, self.feature_columns, self.types)
 
     def close(self):
         if self.worker is not None:
@@ -129,9 +135,9 @@ def _serve():
     """Child side: receive the pipeline, then answer batches until told to stop."""
     requests, replies = sys.stdin.buffer, sys.stdout.buffer
     sys.stdout = sys.stderr  # nothing else may write into the reply stream
-    from services.scoring_service import score_rows
+    from services.scoring_service import score_batch
 
-    pipeline, feature_columns = _receive(requests)
+    pipeline, feature_columns, types = _receive(requests)
     _send(replies, "ready")
     while True:
         try:
@@ -141,7 +147,7 @@ def _serve():
         if rows is None:
             return
         try:
-            reply = score_rows(pipeline, rows, feature_columns)
+            reply = score_batch(pipeline, rows, feature_columns, types)
         except Exception as error:
             reply = ("error", f"{type(error).__name__}: {error}")
         _send(replies, reply)

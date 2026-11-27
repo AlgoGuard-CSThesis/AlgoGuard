@@ -15,6 +15,7 @@ MAINTAINER_ONLY = (
     "train.py", "migrate.py", "publish_model.py", "cloud_migrate.py", "bootstrap_admin.py",
     "cloud_recovery.py", "cleanup_model_objects.py", "legacy_backup.py", "legacy_import.py",
     "maintainer_env.py", "check_db_connection.py", "reset_password.py",
+    "bundle_attack_types.py",  # release 0.7 maintainer tool
     ".env.maintainer.example", "requirements-maintainer.txt",
     "services/training_service.py", "services/evaluation_service.py",
 )

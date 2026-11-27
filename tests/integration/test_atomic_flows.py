@@ -261,3 +261,53 @@ def test_a_direct_prediction_insert_cannot_store_a_mismatched_band(cloud, scope,
     }
     result = cloud["request"]("POST", "/rest/v1/prediction", cloud["users"][1], json=forged)
     assert result.status_code == 400
+
+
+# -- Release 0.7: attack types (20261127010000_attack_types.sql) -----------------------
+
+TYPED = {"attack_type": "Exploits", "attack_type_guess_1": "Exploits", "attack_type_p1": 0.61,
+         "attack_type_guess_2": "DoS", "attack_type_p2": 0.22,
+         "attack_type_policy": "attack-types-v1"}
+
+
+def typed_event(scope, **fields):
+    payload = event(scope)
+    payload["prediction"].update({**TYPED, **fields})
+    return payload
+
+
+def test_attack_types_are_stored_and_older_clients_stay_untyped(cloud, scope, local_stack):
+    repo = repository(cloud, scope, local_stack)
+    assert repo.attack_types_supported()
+    typed = repo.store_flows([typed_event(scope)])[0]
+    unclear = repo.store_flows([typed_event(scope, attack_type="Unclear")])[0]
+    older = repo.store_flows([event(scope)])[0]
+    rows = dict((row[0], row[1:]) for row in cloud["sql"](
+        "select prediction_id,attack_type,attack_type_guess_2,attack_type_policy "
+        "from public.prediction where prediction_id in (%s,%s,%s)",
+        (int(typed.prediction_id), int(unclear.prediction_id), int(older.prediction_id))))
+    assert rows[int(typed.prediction_id)] == ("Exploits", "DoS", "attack-types-v1")
+    assert rows[int(unclear.prediction_id)] == ("Unclear", "DoS", "attack-types-v1")
+    assert rows[int(older.prediction_id)] == (None, None, None)
+    alerts = repo.list_records("alert_detail", filters={"alert_id": [typed.alert_id]}).rows
+    assert alerts[0]["attack_type"] == "Exploits" and alerts[0]["attack_type_p1"] == 0.61
+
+
+@pytest.mark.parametrize("fields", [
+    {"attack_type": "DoS"}, {"attack_type": "Phishing"}, {"attack_type_guess_2": "Exploits"},
+    {"attack_type_p1": 1.5}, {"attack_type_p2": 0.9}, {"attack_type_policy": "attack-types-v0"},
+    {"attack_type_policy": None}, {"attack_type_p1": None},
+])
+def test_a_type_that_breaks_the_rules_is_refused(cloud, scope, local_stack, fields):
+    with pytest.raises(RepositoryError) as caught:
+        repository(cloud, scope, local_stack).store_flows([typed_event(scope, **fields)])
+    assert caught.value.category == "validation"
+
+
+def test_a_normal_prediction_cannot_carry_a_type(cloud, scope, local_stack):
+    payload = typed_event(scope)
+    payload["prediction"]["predicted_label"] = "Normal"
+    payload["alert"] = None
+    with pytest.raises(RepositoryError) as caught:
+        repository(cloud, scope, local_stack).store_flows([payload])
+    assert caught.value.category == "validation"

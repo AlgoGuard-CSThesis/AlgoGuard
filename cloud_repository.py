@@ -110,6 +110,7 @@ FILTERS = {
     "predicted_label",
     "is_active",
     "dataset_source",
+    "attack_type",  # release 0.7: the Alerts page's type filter
 }
 ID_FILTERS = {
     "profile_id",
@@ -378,6 +379,21 @@ class CloudRepository:
         try:
             self._request("GET", "/rest/v1/prediction",
                           params={"select": "attack_probability", "limit": 0})
+        except RepositoryError as error:
+            if error.category == "validation":
+                return False
+            raise
+        return True
+
+    def attack_types_supported(self) -> bool:
+        """Whether the database stores attack types (the release 0.7 migration is applied).
+
+        A database without the columns refuses the select. It would also refuse an upload that
+        carries types, permanently, so the client leaves them out instead.
+        """
+        try:
+            self._request("GET", "/rest/v1/prediction",
+                          params={"select": "attack_type", "limit": 0})
         except RepositoryError as error:
             if error.category == "validation":
                 return False

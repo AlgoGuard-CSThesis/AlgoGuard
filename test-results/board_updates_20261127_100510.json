@@ -1,0 +1,54 @@
+{
+  "applied": "2026-11-27 10:05",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C3-DOC-01",
+      "action": "fields set on the card created earlier"
+    },
+    {
+      "card": "C3-ENV-01",
+      "action": "create card; Status To Do, Priority High, Phase M3, Test Type Environment, Owner Arella Biacea B. Mirasol"
+    },
+    {
+      "card": "C3-UNT-01",
+      "action": "create card; Status To Do, Priority High, Phase M3, Test Type Unit, Owner Cel Hendrix N. San Miguel"
+    },
+    {
+      "card": "C3-INT-01",
+      "action": "create card; Status To Do, Priority High, Phase M4, Test Type Integration, Owner Afel Anthonielle V. Quirao"
+    },
+    {
+      "card": "C3-SYS-01",
+      "action": "create card; Status To Do, Priority Critical, Phase M4, Test Type System, Owner Victor Alexander A. Ong"
+    },
+    {
+      "card": "C3-SYS-02",
+      "action": "create card; Status To Do, Priority High, Phase M4, Test Type System, Owner John Brian A. Tiopes"
+    },
+    {
+      "card": "C3-SEC-01",
+      "action": "create card; Status To Do, Priority Critical, Phase M4, Test Type Security, Owner Arella Biacea B. Mirasol"
+    },
+    {
+      "card": "C3-PRF-01",
+      "action": "create card; Status To Do, Priority Medium, Phase M4, Test Type Performance, Owner Afel Anthonielle V. Quirao"
+    },
+    {
+      "card": "C3-USE-01",
+      "action": "create card; Status To Do, Priority Medium, Phase M4, Test Type Usability, Owner Brynt M. Timtiman"
+    },
+    {
+      "card": "C3-REG-01",
+      "action": "create card; Status To Do, Priority High, Phase M5, Test Type Regression, Owner Cel Hendrix N. San Miguel"
+    },
+    {
+      "card": "C3-LOG-01",
+      "action": "create card; Status To Do, Priority High, Phase Ongoing, Test Type Reporting, Owner Jan Leigh Augustine A. Munoz"
+    },
+    {
+      "card": "C3-DOC-02",
+      "action": "create card; Status To Do, Priority Critical, Phase M7, Test Type Reporting, Owner Chate Mae N. Caluba"
+    }
+  ]
+}

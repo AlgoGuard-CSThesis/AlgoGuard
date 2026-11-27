@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% from "_attack_score.html" import attack_score, attack_score_note %}
+{% from "_attack_type.html" import attack_type_label %}
 {% from "_node_scope.html" import node_select, received, scope_label %}
+{% from "_response_guide.html" import response_guide %}
 
 {% block title %}Alerts | AlgoGuard{% endblock %}
 
@@ -14,11 +16,12 @@
 
 {% if config.CLOUD_MODE %}
 <form class="panel filter-panel" method="get">
-    <div class="filter-grid">
+    <div class="filter-grid filter-grid-alerts">
         {{ node_select(scope) }}
         <div><label class="form-label" for="date_from">From (UTC)</label><input class="form-control" type="date" id="date_from" name="date_from" value="{{ dates.date_from }}"></div>
         <div><label class="form-label" for="date_to">To (UTC)</label><input class="form-control" type="date" id="date_to" name="date_to" value="{{ dates.date_to }}"></div>
         <div><label class="form-label" for="alert_status">Status</label><select class="form-select" id="alert_status" name="alert_status"><option value="">All statuses</option>{% for option in alert_statuses %}<option value="{{ option }}"{% if alert_status == option %} selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
+        <div><label class="form-label" for="attack_type">Type</label><select class="form-select" id="attack_type" name="attack_type"><option value="">All types</option>{% for option in attack_type_options %}<option value="{{ option }}"{% if attack_type == option %} selected{% endif %}>{{ 'Type unclear' if option == 'Unclear' else option }}</option>{% endfor %}</select></div>
         <div class="filter-actions"><button class="btn btn-accent" type="submit"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Apply</button><a class="btn btn-outline-light" href="{{ url_for('alert_history') }}">Clear</a></div>
     </div>
 </form>
@@ -45,13 +48,14 @@
                     {# Every alert is an Attack verdict, so the cell names the model that made it. #}
                     <td>#{{ alert.prediction_id }}<small>{{ alert.model_name or 'Legacy model' }}</small></td>
                     <td>{{ '%.2f%%'|format(alert.confidence_score) if alert.confidence_score is not none else 'N/A' }}</td>
-                    <td>{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}</td>
+                    {# Release 0.7: the type and the guide sit under the score, so the table keeps its width (DEF-34). #}
+                    <td class="score-cell">{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}{% if config.CLOUD_MODE %}<div class="alert-type">{{ attack_type_label(alert) }}</div>{% if alert.guide %}{{ response_guide(alert.guide) }}{% endif %}{% endif %}</td>
                     <td><span class="status-badge review-{{ (alert.alert_status or 'unknown')|lower }}">{{ alert.alert_status }}</span></td>
                     <td>
                         {% if config.CLOUD_MODE and not alert.writable %}<span class="text-muted-soft" title="Review this alert on the computer that recorded it">View only</span>{% else %}
                         <form class="inline-form" method="post" action="{{ url_for('update_alert', alert_id=alert.alert_id) }}">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-                            {% if config.CLOUD_MODE %}<input type="hidden" name="offset" value="{{ offset }}"><input type="hidden" name="filter" value="{{ alert_status }}"><input type="hidden" name="node" value="{{ scope.value }}"><input type="hidden" name="date_from" value="{{ dates.date_from }}"><input type="hidden" name="date_to" value="{{ dates.date_to }}">{% endif %}
+                            {% if config.CLOUD_MODE %}<input type="hidden" name="offset" value="{{ offset }}"><input type="hidden" name="filter" value="{{ alert_status }}"><input type="hidden" name="node" value="{{ scope.value }}"><input type="hidden" name="date_from" value="{{ dates.date_from }}"><input type="hidden" name="date_to" value="{{ dates.date_to }}"><input type="hidden" name="attack_type" value="{{ attack_type }}">{% endif %}
                             {% if not reviewed %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Acknowledged" aria-label="Acknowledge alert {{ alert.alert_id }}">Acknowledge</button>{% endif %}
                             {% if alert.alert_status != 'Resolved' %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Resolved" aria-label="Resolve alert {{ alert.alert_id }}">Resolve</button>{% else %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Open" aria-label="Reopen alert {{ alert.alert_id }}">Reopen</button>{% endif %}
                         </form>
@@ -68,8 +72,8 @@
     {% if config.CLOUD_MODE %}
     <div class="pagination-bar">
         <button class="btn btn-accent btn-sm" type="submit" form="reportForm"{% if not alerts %} disabled{% endif %}><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> Create report from selected</button>
-        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=[offset - page_size, 0]|max, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Newer</a>{% endif %}
-        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=next_offset, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none) }}">Older <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=[offset - page_size, 0]|max, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Newer</a>{% endif %}
+        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=next_offset, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}">Older <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
     </div>
     {% endif %}
 </section>

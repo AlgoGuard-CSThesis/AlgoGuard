@@ -416,3 +416,70 @@ python test-results\model_run13\final_eval_run13.py --run <id>
 The official UNSW-NB15 files are downloaded into `research/dataset/processed/official_unsw/`
 and stay out of git; the dataset page is <https://research.unsw.edu.au/projects/unsw-nb15-dataset>
 and academic work should cite its publications.
+
+## 11. Attack-type model (release 0.7)
+
+A DICT respondent asked AlgoGuard to say what kind of attack it found. Release 0.7 adds a second
+model that runs only on flows the detector calls Attack and names one of UNSW-NB15's nine attack
+types, or says "Type unclear". The detector (run 13) is not changed: the type model travels in
+the same bundle, and the Normal/Attack verdicts and scores stay identical. The design and the
+protocol's choices are summarised below; the evidence is in `test-results/`.
+
+**Feasibility check (training rows only)** [`test-results/attack_types_check_20261127/`]:
+- 22.0% of the attack rows have an identical twin (the same 16 measurements) labelled with
+  another type, so no model can name more than 87.7% of them correctly. Most Backdoor (77%),
+  DoS (69%) and Analysis (68%) rows have such twins.
+- All 42 UNSW-NB15 columns instead of the 16 name about 1 point more: the twins are identical in
+  every column. The 16 measurements stay, and AlgoGuard stays lightweight.
+
+**Protocol** [`test-results/attack_types_v1/protocol.md`, committed before training]:
+- Data: the 79,616 attack rows of run 13's training file, with their types.
+- Model: run 13's Gradient Boosting member settings with the app's preprocessing.
+- Choices out of fold (5 grouped folds, seed 13): the class weighting that names more attacks,
+  and a line per type, the lowest at which that type is right at least 85% of the time with at
+  least 30 rows named.
+- Ship rule, on the attacks run 13 catches in its one-time test file: right when named at least
+  80% of the time and at least half named.
+
+**Results** [`choice.json`, `train.json`, `final.json`, `final_summary.md`]:
+- **Choices:** no weighting named more (73.8% named, 91.8% right out of fold; balanced: 70.3%,
+  93.0%). Lines: Fuzzers, Generic and Reconnaissance 0.30; Exploits 0.52; DoS 0.59; Analysis
+  0.88. Backdoor, Shellcode and Worms are never named.
+- **Type model:** 424 KB, fitted in 6 seconds.
+- **One-time test:** run 13's verdicts reproduced its recorded test exactly. Of the 16,094
+  attacks it catches, **67.7% are named and 87.7% of the names are right**: the ship rule is met.
+
+| Type | Caught attacks | Named right | Named wrong | Unclear |
+|---|---|---|---|---|
+| Exploits | 7,859 | 67.3% | 3.9% | 28.8% |
+| Fuzzers | 3,287 | 88.0% | 2.8% | 9.1% |
+| DoS | 2,119 | 1.9% | 26.1% | 72.0% |
+| Reconnaissance | 1,807 | 70.8% | 8.4% | 20.8% |
+| Shellcode | 271 | 0.0% | 26.2% | 73.8% |
+| Backdoor | 268 | 0.0% | 7.5% | 92.5% |
+| Generic | 228 | 20.6% | 44.3% | 35.1% |
+| Analysis | 219 | 4.1% | 10.5% | 85.4% |
+| Worms | 36 | 0.0% | 58.3% | 41.7% |
+
+**What the results mean:**
+- **Common types are named, rare and look-alike ones are not.** Fuzzers, Reconnaissance and
+  Exploits are named well. DoS, Analysis and Backdoor mostly show as unclear because of the
+  twins.
+- **The test's Generic rows differ from training.** There are only 228 of them, against 19,159
+  in training, and the model names just 20.6% correctly.
+- **False alarms get types too.** Run 13's 1,060 false alarms on the test file were typed
+  Fuzzers (826), Exploits (155), unclear (61) and others (18). Its false alarms on PC A's fresh
+  browsing were mostly typed Exploits (41 of 48), which is response level 2.
+- **Same-file test.** The test rows come from the file the type model also trained on (other
+  rows).
+- **Live traffic.** Types on real attacks in live traffic are untested.
+
+Reproduce (about 3 minutes; `final_test.py` refuses a second run while `final.json` exists):
+
+```powershell
+python test-results\attack_types_v1\common.py
+python test-results\attack_types_v1\choose.py
+python test-results\attack_types_v1\train.py
+python test-results\attack_types_v1\final_test.py --dry-run <stand-in csv> <scratch folder>
+python test-results\attack_types_v1\final_test.py
+```

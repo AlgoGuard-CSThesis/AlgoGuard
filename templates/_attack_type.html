@@ -1,0 +1,11 @@
+{# Release 0.7: the attack type of an Attack, "Type unclear" with its two closest guesses, or a
+   dash when the record has no type (recorded before types existed or by a model without them). #}
+{% macro attack_type_label(item) -%}
+{%- if item.attack_type == 'Unclear' -%}
+<span class="status-badge type-unclear" title="Closest: {{ item.attack_type_guess_1 }} or {{ item.attack_type_guess_2 }}">Type unclear</span>
+{%- elif item.attack_type -%}
+<span class="status-badge type-named">{{ item.attack_type }} &middot; {{ '%.0f'|format((item.attack_type_p1 or 0) * 100) }}%</span>
+{%- else -%}
+<span class="text-muted-soft">&mdash;</span>
+{%- endif -%}
+{%- endmacro %}

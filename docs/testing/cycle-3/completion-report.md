@@ -1,0 +1,79 @@
+# AlgoGuard test cycle 3: Test Completion Report (release 0.7)
+
+Version 1.0 draft · 2026-11-27 · Status: **awaiting the Lead Architect's acceptance** · Plan:
+`test-plan.md` · Log: `test-log.md` · Defects: `defects.md` · Board: Testing Kanban, cards C3-*,
+DEF-34, DEF-35, DEF-36
+
+## 1. Verdict
+
+Release 0.7 (attack types and the response guide) passed its cycle on the final commit 863dce9
+of `feature/attack-types`. Two defects were found and fixed. Two test cases wait, by design, for
+the evaluation of 0.6.1 to end: the live browsing capture (TC3-27) and the switch-on smoke on the
+hosted pilot (TC3-28). Recommendation: switch on after the last respondent, in the order of
+`docs/MAINTAINER_GUIDE.md` section 5.
+
+DEF-36 came later, from the evaluation of 0.6.1: a respondent could not get a Python that AlgoGuard
+accepted, because it needed exactly 3.14.6. It was fixed on main (ed28879: Python 3.14.6 or any
+later 3.14, and `ALGOGUARD.cmd` installs 3.14.10) and merged into 0.7 (cc14a64), where the offline
+checks passed again on Python 3.14.6 and 3.14.10. One check is still to do: the install on a
+Windows account without Python (Test Log row 40).
+
+## 2. Results by card
+
+| Card | Test cases | Result |
+|---|---|---|
+| C3-DOC-01 Test plan | plan v1.0 | Done |
+| C3-ENV-01 Environment | TC3-01, TC3-02 | Pass |
+| C3-UNT-01 Unit, lint, type check | TC3-03 to TC3-06 | Pass on 863dce9: 846 passed, ruff clean, pyright 0, node 11; again on cc14a64 with DEF-36 merged: 872 passed on Python 3.14.6, 858 on 3.14.10 |
+| C3-INT-01 Integration | TC3-07, TC3-08 | Pass on 863dce9: 108 passed, 5 skipped |
+| C3-SYS-01 Type model quality | TC3-09 to TC3-11 | Pass: protocol before training; ship rule met (67.7% named, 87.7% right) |
+| C3-SYS-02 Types on the pages | TC3-12 to TC3-17 | Pass after DEF-35 |
+| C3-SEC-01 Response guide safety | TC3-18 to TC3-20 | Pass |
+| C3-PRF-01 Performance | TC3-21 | Pass: type step median 5-6 ms |
+| C3-USE-01 Usability | TC3-22 | Pass after DEF-34; DEF-36 fixed, waiting for the install check on an account without Python |
+| C3-REG-01 Regression and compatibility | TC3-23 to TC3-26 | Pass: identical scores; 0.6.1 loads the bundle; clean install 0.7.0+863dce9; bundle tool refusals |
+| (deferred) | TC3-27, TC3-28 | Not executed |
+
+## 3. Defects
+
+| ID | Severity | Found by | Fixed in | Re-test |
+|---|---|---|---|---|
+| DEF-34 Type column made the feed and the Alerts table too wide at 1366 px | Medium | TC3-22 | d77f4d3 | Pass (10:17, 10:35) |
+| DEF-35 Guide mentioned "the command below" with no command shown | Low | TC3-15 | 4156584 | Pass (10:43) |
+| DEF-36 AlgoGuard accepted only Python 3.14.6, and python.org now points to 3.14.10 | High | A respondent (0.6.1 evaluation) | ed28879 on main, merged in cc14a64 | Pass on PC A; the install on a computer without Python is still to do |
+
+Found during the build, before the cycle, and fixed then (not counted as cycle defects): the
+legacy monitor and the 6A latency harness read the live scorer's old reply (5818d60), a shared
+test-record leak (9a04c30) and 13 type-checker findings (a4da8ae).
+
+**Observation, not a 0.7 defect:** with the browser walk's very long test computer names, the
+Alerts table needs sideways scrolling for Status, Review and Description at 1366 px. A baseline
+walk on 0.6.1 (498d7f0) shows the same, so it is older than this release. Real computer names are
+usually shorter; whether to shorten the Computer column is the Lead Architect's call.
+
+## 4. Limits and risks carried into switch-on
+
+- **Types on live attacks are untested,** like attack detection itself.
+- **False alarms get types too.** On PC A's ordinary browsing most false alarms were typed
+  Exploits, so their guide says "block the address, then check this PC". The guide warns about
+  false alarms first.
+- **Rare and look-alike types:** DoS, Analysis and Backdoor are mostly "Type unclear"; Shellcode,
+  Worms and Backdoor are never named; the test's 228 Generic rows were named correctly only 20.6%
+  of the time.
+- **Switch-on order matters:** cloud migration first, then the bundle, then the computers. A
+  computer on 0.6.1 ignores the types; PC B still needs updating.
+
+## 5. Evidence
+
+- `test-results/attack_types_check_20261127/`, `test-results/attack_types_v1/` (model work)
+- `test-results/release_0_7/`: `bundle_checks.json`, `old_client_check.txt`,
+  `ui_walk_cb125d9.json`, `ui_walk_863dce9.json`, `ui_walk_baseline_498d7f0.json`,
+  `clean_install_863dce9.json`
+- `test-results/python_3_14_10/` (DEF-36: Python 3.14.10 checks, identical model scores, the
+  download dry runs, both suites)
+- `test-results/board_updates_20261127_*.json` (board changes)
+
+## 6. Acceptance
+
+Accepted by the Lead Architect: pending. On acceptance the records are tagged
+`test-cycle-3-v1.0`.

@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 
 from services.alert_policy import attack_probability, attack_score_fields
+from services.attack_types import name_attack_frame
 from services.deployment_service import DeploymentError, load_active_artifact
 
 
@@ -168,8 +169,13 @@ def run_simulation(payload):
     }
 
 
-def predict_with_artifact(artifact, payload):
-    """Classify one manual record with an already verified artifact."""
+def predict_with_artifact(artifact, payload, types=None):
+    """Classify one manual record with an already verified artifact.
+
+    ``types`` is the artifact's attack-type part (release 0.7): an Attack then also gets the
+    six type fields. A failing type step leaves the record untyped and says why in
+    ``type_error``; it never costs the verdict.
+    """
     frame, flow_data = _build_input_frame(payload, artifact)
     pipeline = artifact.get("pipeline")
     if pipeline is None:
@@ -186,12 +192,20 @@ def predict_with_artifact(artifact, payload):
         score = attack_score_fields(attack_probability(probabilities, classes))
     except Exception as error:
         raise SimulationServiceError(f"Prediction failed: {error}") from error
+    type_fields, type_error = {}, None
+    if types is not None and predicted_value == 1:
+        try:
+            type_fields = name_attack_frame(types, frame)[0]
+        except Exception as error:  # a type never costs the verdict
+            type_error = f"{type(error).__name__}: {error}"
     latency_ms = (time.perf_counter() - start) * 1000
 
     return {
         "prediction": "Attack" if predicted_value == 1 else "Normal",
         "confidence": round(confidence * 100, 2),
         **score,
+        **type_fields,
+        "type_error": type_error,
         "latency_ms": round(latency_ms, 3),
         "flow_data": flow_data,
     }
