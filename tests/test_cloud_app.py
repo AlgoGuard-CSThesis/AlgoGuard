@@ -798,3 +798,26 @@ def test_a_typed_event_carries_the_six_fields_only_when_asked():
     untyped = flow_event(deployment, {**result, "attack_type": None}, {"dur": 1.0},
                          "simulation", None, include_types=True)
     assert not set(TYPE_FIELDS) & set(untyped["prediction"])
+
+
+def test_the_live_monitor_feed_names_attack_types(typed_cloud):
+    client = signed_in(typed_cloud.app)
+    post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
+    data = monitor_until(client, lambda data: any(
+        event["prediction"] == "Attack" for event in data["events"]))
+    attacks = [event for event in data["events"] if event["prediction"] == "Attack"]
+    normals = [event for event in data["events"] if event["prediction"] == "Normal"]
+    assert attacks and all(event["attack_type"] == "Exploits" for event in attacks)
+    assert all(event["attack_type_guess_2"] == "DoS" for event in attacks)
+    assert all(event.get("attack_type") is None for event in normals)
+    assert data["session"]["types_note"] is None
+    post_json(client, "/monitor/stop")
+
+
+def test_without_a_type_part_the_monitor_says_types_are_unavailable(cloud):
+    client = signed_in(cloud.app)
+    post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
+    data = monitor_until(client, lambda data: data["events"])
+    assert data["session"]["types_note"] == "Attack types are not available with this model."
+    assert all(event.get("attack_type") is None for event in data["events"])
+    post_json(client, "/monitor/stop")

@@ -161,12 +161,13 @@
                         <th>Verdict</th>
                         <th>Confidence</th>
                         <th>Attack score</th>
+                        {% if config.CLOUD_MODE %}<th>Type</th>{% endif %}
                         <th>Actual</th>
                         {% if config.CLOUD_MODE %}<th>Saved</th>{% endif %}
                     </tr>
                 </thead>
                 <tbody id="feedBody">
-                    <tr class="feed-empty-row"><td colspan="{{ 9 if config.CLOUD_MODE else 8 }}">Start a session to see classified traffic.</td></tr>
+                    <tr class="feed-empty-row"><td colspan="{{ 10 if config.CLOUD_MODE else 8 }}">Start a session to see classified traffic.</td></tr>
                 </tbody>
             </table>
         </div>
@@ -189,6 +190,7 @@
             <div><dt>Source run</dt><dd>{{ '#' ~ deployment.run_id if deployment.run_id else 'N/A' }}</dd></div>
             {% if config.CLOUD_MODE %}
             <div><dt>Pinned deployment</dt><dd id="statDeployment">#{{ deployment.deployment_id }} (next capture)</dd></div>
+            <div><dt>Attack types</dt><dd id="statTypes">Shown when the capture starts</dd></div>
             {% endif %}
             <div><dt>Label mismatches</dt><dd id="statMismatches">0</dd></div>
             <div><dt>{{ 'Queued for upload' if config.CLOUD_MODE else 'Stored flows' }}</dt><dd id="statPersisted">0</dd></div>
@@ -376,6 +378,9 @@
         if (session.deployment && session.deployment.deployment_id) {
             document.getElementById("statDeployment").textContent =
                 "#" + session.deployment.deployment_id + " (pinned for this capture)";
+            // Release 0.7: types come with the model; a model without them says so.
+            document.getElementById("statTypes").textContent =
+                session.types_note ? String(session.types_note) : "Named for each Attack";
         }
     }
 
@@ -454,6 +459,26 @@
             }
             scoreCell.appendChild(scoreBadge);
             row.appendChild(scoreCell);
+
+            // The attack type arrives with the event (release 0.7, cloud mode): a name,
+            // "Unclear" or none.
+            if (CLOUD_MODE) {
+                const typeCell = document.createElement("td");
+                if (event.attack_type === "Unclear") {
+                    typeCell.textContent = "Type unclear";
+                    if (event.attack_type_guess_1) {
+                        typeCell.title = "Closest: " + event.attack_type_guess_1 + " or "
+                            + event.attack_type_guess_2;
+                    }
+                } else if (event.attack_type) {
+                    const typeProbability = Number(event.attack_type_p1);
+                    typeCell.textContent = event.attack_type + (Number.isFinite(typeProbability)
+                        ? " · " + (typeProbability * 100).toFixed(0) + "%" : "");
+                } else {
+                    typeCell.textContent = verdict === "Attack" ? "—" : "";
+                }
+                row.appendChild(typeCell);
+            }
 
             const actualCell = document.createElement("td");
             if (event.actual === null || event.actual === undefined) {
@@ -544,7 +569,7 @@
         const row = document.createElement("tr");
         row.className = "feed-empty-row";
         const cell = document.createElement("td");
-        cell.colSpan = CLOUD_MODE ? 9 : 8;
+        cell.colSpan = CLOUD_MODE ? 10 : 8;
         cell.textContent = "Waiting for classified traffic…";
         row.appendChild(cell);
         feedBody.replaceChildren(row);
