@@ -1,0 +1,230 @@
+{
+  "protocol": "test-results/attack_types_v1/protocol.md",
+  "dry_run": false,
+  "data": {
+    "file": "research/dataset/processed/run11/final_test.csv",
+    "sha256": "6f7b41880163e424eeb5a1e39a807091e46d7045c4476a127799f6f10645b7da",
+    "rows": 32610
+  },
+  "type_model_sha256": "710ecb3fce2e9dc2552e89cc4ad2386040edb783fb900fc3544bca727ad01a7d",
+  "classes": [
+    "Analysis",
+    "Backdoor",
+    "DoS",
+    "Exploits",
+    "Fuzzers",
+    "Generic",
+    "Reconnaissance",
+    "Shellcode",
+    "Worms"
+  ],
+  "lines": {
+    "Analysis": 0.88,
+    "DoS": 0.59,
+    "Exploits": 0.52,
+    "Fuzzers": 0.3,
+    "Generic": 0.3,
+    "Reconnaissance": 0.3
+  },
+  "run13_confusion": {
+    "true_normal": 14211,
+    "false_alarms": 1060,
+    "missed": 1245,
+    "caught": 16094
+  },
+  "run13_reproduced": true,
+  "all_attacks": {
+    "rows": 17339,
+    "share_named": 0.6944,
+    "right_when_named": 0.8838,
+    "by_type": {
+      "Analysis": {
+        "rows": 341,
+        "named_right": 0.132,
+        "named_wrong": 0.1202,
+        "unclear": 0.7478
+      },
+      "Backdoor": {
+        "rows": 268,
+        "named_right": 0.0,
+        "named_wrong": 0.0746,
+        "unclear": 0.9254
+      },
+      "DoS": {
+        "rows": 2129,
+        "named_right": 0.0193,
+        "named_wrong": 0.2635,
+        "unclear": 0.7172
+      },
+      "Exploits": {
+        "rows": 7926,
+        "named_right": 0.6721,
+        "named_wrong": 0.0399,
+        "unclear": 0.288
+      },
+      "Fuzzers": {
+        "rows": 4319,
+        "named_right": 0.9032,
+        "named_wrong": 0.025,
+        "unclear": 0.0718
+      },
+      "Generic": {
+        "rows": 231,
+        "named_right": 0.2035,
+        "named_wrong": 0.4416,
+        "unclear": 0.355
+      },
+      "Reconnaissance": {
+        "rows": 1811,
+        "named_right": 0.7073,
+        "named_wrong": 0.0845,
+        "unclear": 0.2082
+      },
+      "Shellcode": {
+        "rows": 278,
+        "named_right": 0.0,
+        "named_wrong": 0.277,
+        "unclear": 0.723
+      },
+      "Worms": {
+        "rows": 36,
+        "named_right": 0.0,
+        "named_wrong": 0.5833,
+        "unclear": 0.4167
+      }
+    }
+  },
+  "caught_attacks": {
+    "rows": 16094,
+    "share_named": 0.6773,
+    "right_when_named": 0.8772,
+    "by_type": {
+      "Analysis": {
+        "rows": 219,
+        "named_right": 0.0411,
+        "named_wrong": 0.105,
+        "unclear": 0.8539
+      },
+      "Backdoor": {
+        "rows": 268,
+        "named_right": 0.0,
+        "named_wrong": 0.0746,
+        "unclear": 0.9254
+      },
+      "DoS": {
+        "rows": 2119,
+        "named_right": 0.0193,
+        "named_wrong": 0.261,
+        "unclear": 0.7197
+      },
+      "Exploits": {
+        "rows": 7859,
+        "named_right": 0.6732,
+        "named_wrong": 0.0389,
+        "unclear": 0.2878
+      },
+      "Fuzzers": {
+        "rows": 3287,
+        "named_right": 0.8804,
+        "named_wrong": 0.0283,
+        "unclear": 0.0913
+      },
+      "Generic": {
+        "rows": 228,
+        "named_right": 0.2061,
+        "named_wrong": 0.443,
+        "unclear": 0.3509
+      },
+      "Reconnaissance": {
+        "rows": 1807,
+        "named_right": 0.7084,
+        "named_wrong": 0.0836,
+        "unclear": 0.2081
+      },
+      "Shellcode": {
+        "rows": 271,
+        "named_right": 0.0,
+        "named_wrong": 0.262,
+        "unclear": 0.738
+      },
+      "Worms": {
+        "rows": 36,
+        "named_right": 0.0,
+        "named_wrong": 0.5833,
+        "unclear": 0.4167
+      }
+    }
+  },
+  "false_alarms": {
+    "rows": 1060,
+    "types_given": {
+      "Fuzzers": {
+        "count": 826,
+        "level": 1
+      },
+      "Exploits": {
+        "count": 155,
+        "level": 2
+      },
+      "Unclear": {
+        "count": 61,
+        "level": 2
+      },
+      "Reconnaissance": {
+        "count": 16,
+        "level": 1
+      },
+      "Generic": {
+        "count": 1,
+        "level": 1
+      },
+      "Analysis": {
+        "count": 1,
+        "level": 1
+      }
+    }
+  },
+  "fresh_recordings": {
+    "fresh_generator.pcap": {
+      "flows": 482,
+      "flagged": 21,
+      "share": 0.0436,
+      "matches_record": true,
+      "types_given": {
+        "Exploits": {
+          "count": 15,
+          "level": 2
+        },
+        "Fuzzers": {
+          "count": 3,
+          "level": 1
+        },
+        "Unclear": {
+          "count": 3,
+          "level": 2
+        }
+      }
+    },
+    "fresh_unseen.pcap": {
+      "flows": 655,
+      "flagged": 27,
+      "share": 0.0412,
+      "matches_record": true,
+      "types_given": {
+        "Exploits": {
+          "count": 26,
+          "level": 2
+        },
+        "Unclear": {
+          "count": 1,
+          "level": 2
+        }
+      }
+    }
+  },
+  "ship_rule": {
+    "right_when_named_at_least": 0.8,
+    "share_named_at_least": 0.5
+  },
+  "ship": true
+}
