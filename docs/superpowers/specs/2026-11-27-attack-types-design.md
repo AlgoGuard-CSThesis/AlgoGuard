@@ -1,7 +1,7 @@
 # Attack types and response guidance (release 0.7): design
 
-Date: 2026-11-27 · Status: design agreed with Alec in discussion on 2026-11-27; written spec awaiting
-Alec's review · Build target: release 0.7.0, switched on after the evaluation of 0.6.1
+Date: 2026-11-27 · Status: approved by Alec on 2026-11-27 · Build target: release 0.7.0, switched
+on after the evaluation of 0.6.1
 
 ## 1. Intent
 
