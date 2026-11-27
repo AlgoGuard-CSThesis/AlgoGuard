@@ -56,13 +56,18 @@ def test_the_bundle_is_recorded_as_a_new_local_model(trained_bundle, tmp_path):
             (trained_bundle["run_id"], "Stacking Ensemble")).fetchone()[0]
     path = tmp_path / "bundle.joblib"
     new_id = tool.record_bundle(model_id, path)
-    original, copy = get_model_result(model_id), get_model_result(new_id)
-    assert original is not None and copy is not None
-    assert new_id != model_id and copy["artifact_path"] == str(path)
-    for key in ("run_id", "model_name", "version", "accuracy", "f1_score", "roc_auc",
-                "evaluation_status"):
-        assert copy[key] == original[key], key
-    assert copy["is_deployed"] == 0 and copy["is_recommended"] == 0
+    try:
+        original, copy = get_model_result(model_id), get_model_result(new_id)
+        assert original is not None and copy is not None
+        assert new_id != model_id and copy["artifact_path"] == str(path)
+        for key in ("run_id", "model_name", "version", "accuracy", "f1_score", "roc_auc",
+                    "evaluation_status"):
+            assert copy[key] == original[key], key
+        assert copy["is_deployed"] == 0 and copy["is_recommended"] == 0
+    finally:
+        # The training records are shared by the session's tests (one run, six models).
+        with get_connection() as connection:
+            connection.execute("DELETE FROM detection_model WHERE model_id = ?", (new_id,))
 
 
 def test_an_unknown_model_cannot_be_recorded(trained_bundle, tmp_path):
