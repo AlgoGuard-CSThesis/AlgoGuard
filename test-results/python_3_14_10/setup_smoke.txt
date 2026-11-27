@@ -1,0 +1,28 @@
+SETUP_ALGOGUARD.cmd on a freshly unpacked copy of dist\AlgoGuard-analyst-0.6.1.zip (build
+0.6.1+e1d2e58), 2026-11-27, PC A. The .env held placeholder cloud settings so the settings check
+passes without Notepad. %SCRATCH% is a scratch folder outside the repository. Lines about
+single packages are left out.
+
+build: 0.6.1+e1d2e58
+===== 1. fresh folder, the computer's Python
+[1/3] Creating the Python environment in the venv folder...
+[2/3] Installing AlgoGuard's Python packages (a few minutes the first time)...
+[3/3] Checking the settings file .env...
+Settings OK. Cloud project: https://placeholder.supabase.co. AlgoGuard will open at http://127.0.0.1:5000
+Setup finished. Start AlgoGuard with START_ALGOGUARD.cmd.
+exit code 0; venv Python: 3.14.6; 193 s
+===== 2. again, existing venv
+[2/3] Installing AlgoGuard's Python packages (a few minutes the first time)...
+[3/3] Checking the settings file .env...
+Settings OK. Cloud project: https://placeholder.supabase.co. AlgoGuard will open at http://127.0.0.1:5000
+Setup finished. Start AlgoGuard with START_ALGOGUARD.cmd.
+exit code 0; venv Python: 3.14.6; 3 s
+===== 3. venv made from Python 3.14.10
+[2/3] Installing AlgoGuard's Python packages (a few minutes the first time)...
+[3/3] Checking the settings file .env...
+Settings OK. Cloud project: https://placeholder.supabase.co. AlgoGuard will open at http://127.0.0.1:5000
+Setup finished. Start AlgoGuard with START_ALGOGUARD.cmd.
+exit code 0; venv Python: 3.14.10; 181 s
+
+Case 3 removed the venv and made a new one with Python 3.14.10 (python.org's NuGet copy) before
+running SETUP_ALGOGUARD.cmd, which then accepted it (its venv check uses PYTHON_MINIMUM).

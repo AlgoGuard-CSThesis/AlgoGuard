@@ -28,6 +28,7 @@ stands for that scratch folder, outside the repository; set it in the scripts to
 | `find_python.cmd`, only a 3.14 it cannot use | No `PYTHON`; `OTHER_VERSION=3.14.10` for the NuGet copy, which has no Tcl/Tk | `find_python_other.txt` |
 | `ALGOGUARD.cmd` dry runs | Real download and SHA-256 check, nothing installed. No Python 3.14: file checked, per-account install (`/passive InstallAllUsers=0 Include_launcher=0 PrependPath=0`), window opens to set up. Only 3.14.3: named, file checked, python.org's installer window opens. Wrong SHA-256: file deleted, nothing installed. The installer never stays in `%TEMP%` | `dryrun.txt`, `dryrun_algoguard_cmd.ps1` |
 | Offline checks | ruff clean; pyright 0 errors; node 11 pass. Python 3.14.6: 813 passed, 1 skipped (the intermittent Tcl/Tk skip). Python 3.14.10: 784 passed, 37 skipped (15 window tests need Tcl/Tk, which the NuGet copy lacks; 22 maintainer tests, which then passed with requirements-maintainer.txt installed: 122 passed, 14 Tcl/Tk skips) | `suites.txt` |
+| Setup from the new zip (0.6.1+e1d2e58, 78 files) | `SETUP_ALGOGUARD.cmd` on a freshly unpacked copy: new venv with PC A's Python 3.14.6, packages installed, settings checked (193 s); again on that venv (3 s); on a venv made from Python 3.14.10, accepted and set up (181 s) | `setup_smoke.txt` |
 
 **Not covered here:** running `ALGOGUARD.cmd` for real on a Windows account without Python (the
 installer itself, as TC-17.W2 in test cycle 2). It waits for the Lead Architect or the
