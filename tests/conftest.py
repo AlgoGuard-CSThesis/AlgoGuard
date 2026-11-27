@@ -231,3 +231,39 @@ def cloud(tmp_path, stacking_artifact_bytes, fast_replay):
     yield environment
     environment.services.close()
     environment.fake.stop()
+
+
+# -- Release 0.7: a published model with an attack-type part -------------------------
+
+
+@pytest.fixture(scope="session")
+def typed_artifact_bytes(stacking_artifact_bytes):
+    from tests.cloud_support import typed_artifact
+
+    return typed_artifact(stacking_artifact_bytes)
+
+
+@pytest.fixture
+def typed_cloud(tmp_path, typed_artifact_bytes, fast_replay):
+    from tests.cloud_support import make_cloud
+
+    environment = make_cloud(tmp_path, typed_artifact_bytes)
+    yield environment
+    environment.services.close()
+    environment.fake.stop()
+
+
+@pytest.fixture(scope="session")
+def stacking_for_types(typed_artifact_bytes):
+    import io
+
+    import joblib
+
+    from tests.cloud_support import attack_rows
+
+    artifact = joblib.load(io.BytesIO(typed_artifact_bytes))
+    columns = artifact["feature_columns"]
+    numeric = set(artifact.get("numeric_columns") or [])
+    rows = [[float(row[column]) if column in numeric else row[column] for column in columns]
+            for row in attack_rows(30)]
+    return artifact["pipeline"], columns, rows, artifact["attack_types"]

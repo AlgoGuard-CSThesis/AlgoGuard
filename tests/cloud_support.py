@@ -111,3 +111,31 @@ def attack_rows(limit=40):
     with path.open(newline="", encoding="utf-8") as handle:
         rows = [row for row in csv.DictReader(handle) if row["label"] == "Attack"]
     return [{key: value for key, value in row.items() if key != "label"} for row in rows[:limit]]
+
+
+def typed_artifact(artifact_bytes, lines=None):
+    """The test Stacking artifact plus a prior-only attack-type part (release 0.7).
+
+    Every Attack flow gets Exploits 0.51 and DoS 0.20 as its two closest types, so a line of
+    0.40 for Exploits names it and a line above 0.51 leaves it unclear.
+    """
+    import io
+
+    import joblib
+    from sklearn.dummy import DummyClassifier
+    from sklearn.pipeline import Pipeline
+
+    from services.attack_types import ATTACK_TYPES, TYPE_PART_VERSION
+
+    artifact = joblib.load(io.BytesIO(artifact_bytes))
+    counts = {"Exploits": 50, "DoS": 20}
+    labels = [name for name in ATTACK_TYPES for _ in range(counts.get(name, 4))]
+    frame = pd.DataFrame({column: [0] * len(labels) for column in artifact["feature_columns"]})
+    pipeline = Pipeline([("classifier", DummyClassifier(strategy="prior"))]).fit(frame, labels)
+    artifact["attack_types"] = {
+        "version": TYPE_PART_VERSION, "pipeline": pipeline, "classes": list(ATTACK_TYPES),
+        "lines": lines if lines is not None else {"Exploits": 0.40, "Fuzzers": 0.30},
+    }
+    buffer = io.BytesIO()
+    joblib.dump(artifact, buffer)
+    return buffer.getvalue()
