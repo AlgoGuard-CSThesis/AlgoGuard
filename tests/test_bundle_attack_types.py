@@ -73,3 +73,26 @@ def test_the_bundle_is_recorded_as_a_new_local_model(trained_bundle, tmp_path):
 def test_an_unknown_model_cannot_be_recorded(trained_bundle, tmp_path):
     with pytest.raises(SystemExit, match="not in the local training store"):
         tool.record_bundle(999_999, tmp_path / "bundle.joblib")
+
+
+def test_an_oversized_bundle_is_refused_and_removed(tmp_path, parts, monkeypatch):
+    """TC3-26: nothing over the cloud's file limit is written or recorded."""
+    detector, part = parts
+    detector_path, model_path = tmp_path / "detector.joblib", tmp_path / "type_model.joblib"
+    joblib.dump(detector, detector_path)
+    joblib.dump(part, model_path)
+    evidence = tmp_path / "evidence"
+    evidence.mkdir()
+    (evidence / "train.json").write_text(json.dumps({"sha256": tool.sha256(model_path)}))
+    (evidence / "final.json").write_text(json.dumps({
+        "ship": True, "caught_attacks": {"share_named": 0.677, "right_when_named": 0.877}}))
+    monkeypatch.setattr(tool, "EVIDENCE", evidence)
+    monkeypatch.setattr(tool, "TYPE_MODEL", model_path)
+    monkeypatch.setattr(tool, "MAX_BUNDLE_BYTES", 1024)
+    monkeypatch.setattr(tool, "get_model_result",
+                        lambda model_id: {"artifact_path": str(detector_path)})
+    recorded = []
+    monkeypatch.setattr(tool, "record_bundle", lambda *args: recorded.append(args))
+    with pytest.raises(SystemExit, match="larger than 50 MiB"):
+        tool.main(["--model-id", "72"])
+    assert not (tmp_path / "bundle_model_72.joblib").exists() and not recorded
