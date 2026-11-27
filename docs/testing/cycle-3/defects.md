@@ -93,9 +93,9 @@ and reads the same model files: model 72 gives identical scores on 3.14.6 and 3.
 | Severity / Priority | Low (test only) / Medium (CI on main was red) |
 | Build | cccca78 (main, release 0.7.0) |
 | Environment | GitHub Actions, windows-latest: the Python 3.14.6 job of CI run 46052779003 (first symptom) and the Python 3.14.10 job of run 46055066639 (second symptom); the other job of each run passed |
-| Status | Fixed; waiting for CI on the fix |
-| Fixed in commit | 2362249: the test waits for the outbox writer (the suite's `drained()` helper) before reading the event table; 2931b11: it tries a 503 answer again, twice at most |
-| Re-test | 2026-11-28 on PC A: with the writer slowed past the 1 s wait, the old test fails with CI's KeyError and the fixed one passes 3 of 3; with injected 503s from the fake cloud, the old logic gets CI's 503s and the fixed test passes (Test Log rows 42 and 44) |
+| Status | Closed |
+| Fixed in commit | 2362249: the test waits for the outbox writer (the suite's `drained()` helper) before reading the event table; 2931b11: it tries a 503 answer again, twice at most; d81fe9a: that retry loop rewritten after CI's type check (Test Log row 45) |
+| Re-test | 2026-11-28 on PC A: with the writer slowed past the 1 s wait, the old test fails with CI's KeyError and the fixed one passes 3 of 3; with injected 503s from the fake cloud, the old logic gets CI's 503s and the fixed test passes (Test Log rows 42 and 44). CI run 46058944786 on d81fe9a: Pass on Python 3.14.6 and 3.14.10 (row 46) |
 
 **Steps:** run `tests/test_cloud_app.py::test_concurrent_bearer_requests_never_swap_identities`
 on a computer whose disk takes more than a second to commit a group of outbox writes (CI runner),
