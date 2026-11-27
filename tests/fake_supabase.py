@@ -42,8 +42,26 @@ NODE_SCOPED = {
     "system_log", "ingest_event", "alert_detail", "node_health",
 }
 SCORE_KEYS = ("attack_probability", "attack_score_band", "score_band_policy")
+TYPE_KEYS = ("attack_type", "attack_type_guess_1", "attack_type_p1", "attack_type_guess_2",
+             "attack_type_p2", "attack_type_policy")
+TYPE_NAMES = {"Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic",
+              "Reconnaissance", "Shellcode", "Worms"}
 PREDICTION_KEYS = {"predicted_label", "confidence_score", "latency_ms", "model_name",
-                   "input_payload", *SCORE_KEYS}
+                   "input_payload", *SCORE_KEYS, *TYPE_KEYS}
+
+
+def _type_matches_policy(prediction):
+    """The database's check (20261127010000): no type, or a complete v1 type on an Attack."""
+    values = [prediction.get(key) for key in TYPE_KEYS]
+    if all(value is None for value in values):
+        return True
+    shown, guess_1, p1, guess_2, p2, policy = values
+    numbers = all(isinstance(value, (int, float)) and not isinstance(value, bool)
+                  for value in (p1, p2))
+    return (None not in values and prediction.get("predicted_label") == "Attack"
+            and policy == "attack-types-v1" and guess_1 in TYPE_NAMES and guess_2 in TYPE_NAMES
+            and guess_1 != guess_2 and numbers and 0 <= p2 <= p1 <= 1
+            and shown in (guess_1, "Unclear"))
 
 
 def _score_matches_policy(prediction):
@@ -160,6 +178,8 @@ class FakeSupabase:
         self.offline = False
         # False imitates a database without the Stage 6A.3 migration.
         self.attack_scores = True
+        # False imitates a database without the release 0.7 attack-type migration.
+        self.attack_types = True
         self.access_ttl = 3600
         self.calls = []
         self.logouts = []
@@ -382,7 +402,8 @@ class FakeSupabase:
                              "model_name": prediction["model_name"],
                              "source_ip": traffic["source_ip"],
                              "destination_ip": traffic["destination_ip"],
-                             **{key: prediction.get(key) for key in SCORE_KEYS}})
+                             **{key: prediction.get(key) for key in SCORE_KEYS},
+                             **{key: prediction.get(key) for key in TYPE_KEYS}})
         else:
             rows = list(self.tables[table])
         if table in NODE_SCOPED:
@@ -409,6 +430,9 @@ class FakeSupabase:
     def _select(self, table, query, profile):
         if table == "prediction" and not self.attack_scores and any(
                 name == "select" and "attack_" in value for name, value in query):
+            raise Refusal(400, "column does not exist")
+        if table == "prediction" and not self.attack_types and any(
+                name == "select" and "attack_type" in value for name, value in query):
             raise Refusal(400, "column does not exist")
         rows = self._visible(table, profile)
         for name, value in query:
@@ -534,10 +558,15 @@ class FakeSupabase:
             if not isinstance(event, dict) or set(event) - allowed or event.get(
                     "prediction", {}).get("predicted_label") not in ("Normal", "Attack"):
                 raise Refusal(400, "invalid flow")
-            known = PREDICTION_KEYS if self.attack_scores else PREDICTION_KEYS - set(SCORE_KEYS)
+            known = set(PREDICTION_KEYS)
+            if not self.attack_scores:
+                known -= set(SCORE_KEYS)
+            if not self.attack_types:
+                known -= set(TYPE_KEYS)
             if set(event["prediction"]) - known:
                 raise Refusal(400, "invalid flow")
-            if not _score_matches_policy(event["prediction"]):
+            if not _score_matches_policy(event["prediction"]) or not _type_matches_policy(
+                    event["prediction"]):
                 raise Refusal(400, "invalid flow reference or value")
             if event.get("capture_id") is not None:
                 capture = next((row for row in self.tables["capture_session"]

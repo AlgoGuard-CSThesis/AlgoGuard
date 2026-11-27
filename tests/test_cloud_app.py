@@ -769,3 +769,32 @@ def test_app_entry_point_serves_the_cloud_app_without_touching_sqlite(tmp_path):
     assert result.stdout.split() == ["True", "False"]
     assert not database.exists() and not database.parent.joinpath("database").exists()
     assert (tmp_path / "state" / "node-id").exists()
+
+
+# -- Release 0.7: attack types ---------------------------------------------------------
+
+TYPED_FIELDS = {"attack_type": "Exploits", "attack_type_guess_1": "Exploits",
+                "attack_type_p1": 0.6, "attack_type_guess_2": "DoS", "attack_type_p2": 0.2,
+                "attack_type_policy": "attack-types-v1"}
+
+
+def test_a_typed_event_carries_the_six_fields_only_when_asked():
+    from services.attack_types import TYPE_FIELDS
+    from tests.fake_supabase import _type_matches_policy
+
+    deployment = {"model_id": 1, "deployment_id": 1, "model_name": "Stacking Ensemble"}
+    result = {"prediction": "Attack", "confidence": 97.0, "latency_ms": 1.0, **TYPED_FIELDS}
+    plain = flow_event(deployment, result, {"dur": 1.0}, "simulation", None)
+    assert not set(TYPE_FIELDS) & set(plain["prediction"])
+    typed = flow_event(deployment, result, {"dur": 1.0}, "simulation", None,
+                       include_types=True)
+    assert {key: typed["prediction"][key] for key in TYPE_FIELDS} == TYPED_FIELDS
+    assert _type_matches_policy(typed["prediction"])
+    assert _type_matches_policy({"predicted_label": "Normal"})
+    for change in ({"attack_type": "DoS"}, {"attack_type_p2": 0.9},
+                   {"predicted_label": "Normal"}, {"attack_type_policy": None},
+                   {"attack_type_guess_2": "Exploits"}, {"attack_type_p1": True}):
+        assert not _type_matches_policy({**typed["prediction"], **change}), change
+    untyped = flow_event(deployment, {**result, "attack_type": None}, {"dur": 1.0},
+                         "simulation", None, include_types=True)
+    assert not set(TYPE_FIELDS) & set(untyped["prediction"])
