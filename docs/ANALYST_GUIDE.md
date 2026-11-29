@@ -7,8 +7,10 @@ administrator gives you an account and two public settings, and the maintainer p
 model.
 
 AlgoGuard watches traffic and classifies each connection ("flow") as Normal or Attack. It never
-blocks traffic and never stores the contents of packets, only facts about each flow such as its
-addresses, ports, sizes and timing. **Capture only on networks you are allowed to monitor.**
+blocks traffic by itself: from release 0.8 it blocks an address in Windows Firewall only when you
+press **Block** (section 8). It never stores the contents of packets, only facts about each flow
+such as its addresses, ports, sizes and timing. **Capture only on networks you are allowed to
+monitor.**
 
 ## 1. What you need
 
@@ -132,6 +134,13 @@ control the session; reloading the page reconnects to a session that is still ru
 one session runs at a time. AlgoGuard leaves its own connections (the browser page and its
 uploads to the cloud) out of live capture.
 
+From release 0.8 each feed row also says **which way** the flow went, seen from this computer
+(section 8), and shows your name for the other side if you gave it one. The sample files carry
+no addresses, so a sample replay plays a small made-up network: every flow goes to a simulated
+PC (192.168.50.10) from one of twelve made-up devices, eight on its network (192.168.50.20 to
+.27) and four outside (203.0.113.x, a range no real device uses). Which device sends a row is
+chosen at random, never from its label. AlgoGuard never blocks these addresses.
+
 **How much is saved:**
 
 - **Session only**: nothing is stored; you only see the feed.
@@ -240,11 +249,13 @@ Each alert has a **What to do** guide, by level:
 | 2. Block, then check this PC | Exploits, Shellcode, and every Type unclear | Block the address, install updates, run a full scan, look for unknown programs or accounts |
 | 3. Isolate this PC | Backdoor, Worms | Disconnect the PC, tell your administrator, scan it, change passwords from another device |
 
-- **AlgoGuard never blocks anything itself.** When the flow has exactly one public address, the
-  guide shows a Windows Firewall command that blocks it on this PC, and the command that removes
-  the block. Run them yourself in PowerShell opened as administrator. No command is offered for
-  addresses inside your network, for the sample replay's made-up addresses, for manual entries,
-  or for the cloud project's own addresses.
+- **AlgoGuard never blocks anything by itself.** From release 0.8 the guide of a live alert on
+  this computer has a **Block** button for the other side of the flow (section 8), with the
+  Windows Firewall command it runs underneath. Alerts recorded before 0.8 keep the 0.7 guide: when
+  the flow has exactly one public address it shows the command, which you run yourself in
+  PowerShell opened as administrator. Nothing is offered for the sample replay's made-up
+  addresses, for manual entries, for the cloud project's own addresses, or for addresses Block
+  refuses (this PC, your router and DNS servers).
 - **Check for a false alarm first.** About 4 in 100 normal browsing flows are flagged. If the
   address is a site you were using, mark the alert Resolved instead of blocking.
 - **Record what you did** with the alert's status: Acknowledged while you work on it, Resolved
@@ -253,10 +264,69 @@ Each alert has a **What to do** guide, by level:
 If the active model has no attack types, the Live Monitor and Manual Prediction say so, and
 everything else works as before.
 
-## 8. Other pages
+## 8. Who is connecting (release 0.8)
 
-- **Alerts**: every attack verdict that was stored, with its score and addresses. Mark alerts
-  Acknowledged or Resolved, or reopen them; every change is logged. Alerts from another computer
+Release 0.8 answers three questions: who is connecting to this computer, what have they done, and
+how do I shut them out. Its pages need the cloud's 0.8 update; until your administrator applies
+it, they say so and AlgoGuard works as 0.7 did.
+
+**Which way.** Every flow is seen from this computer:
+
+| Shown as | Meaning |
+|---|---|
+| **Incoming** | Another device started it towards this computer, or sent it to every device on the network. |
+| **Outgoing** | This computer started it, for example opening a website. |
+| **Between other devices** | Two other devices; rare on home and office networks. |
+
+The other side is either on **your network** (a private address such as 192.168.1.40) or on
+**the internet**. Most home and office routers refuse connections from the internet that nobody
+asked for, so most incoming connections come from devices on your own network: a laptop on the
+Wi-Fi probing this computer shows as *Incoming · your network*.
+
+**Alerts open on Incoming.** Normal browsing is outgoing, and it is where most false alarms come
+from: on four recordings of this team's own browsing (about ten minutes), 115 alerts were raised,
+all false alarms, and only 12 were incoming. **Outgoing** is one click away and still matters: an
+infected computer talking to a bad server shows up there. **All** includes alerts recorded before
+0.8 and Manual Prediction results, which have no direction.
+
+**Grouped by address.** By default the Alerts page shows one row per address and direction: its
+alerts belong together until it is quiet for more than ten minutes. A row shows when it started
+and ended, how many alerts are open, their types and the ports it touched; 20 or more ports is
+what a port scan looks like. **Acknowledge all** or **Resolve all** reviews the whole group at once,
+**Show alerts** lists them one by one (the **Each alert** view, which also filters by an address).
+
+**Addresses.** The **Addresses** page lists every address that connected to this computer, or that
+it connected to, over the last 24 hours, 7 or 30 days: connections in and out, attacks, open
+alerts, types, ports touched, first and last seen, most attacks first. Open an address to see all
+of this, its recent alerts, and to:
+
+- **Name it** ("Router", "Printer", "Reception PC") and mark it **trusted** if you know the device.
+  Names are kept on this computer only, because addresses on your network only mean something
+  there. A trusted mark never hides an alert: a known device can still be infected, and its
+  alerts say so.
+- **Block it** on this computer.
+
+**Block.** Block adds two Windows Firewall rules (inbound and outbound) named "AlgoGuard block"
+and the address. AlgoGuard never blocks by itself: each block is a person pressing Block, and
+Windows asks for administrator permission first (unless AlgoGuard already runs as
+administrator). Block refuses, with the reason: this computer's own addresses; your router
+(the default gateway) and DNS servers, because blocking them would cut this computer off; the
+cloud project, because AlgoGuard would stop working; broadcast and multicast addresses; the
+sample replay's made-up addresses; and any address not seen in live capture. An outgoing alert's
+Block warns that it is probably a site you were using. The **Blocked** page lists every block
+with when and by whom, and **Unblock** removes it. Blocks stay until you unblock them, even if
+AlgoGuard is removed (section 11).
+
+## 9. Other pages
+
+From release 0.8 the menu is on the left, grouped by task: **Overview** (Dashboard), **Watch**
+(Live Monitor, Predict), **Investigate** (Alerts, Addresses, Logs), **Respond** (Blocked),
+**Cloud** (Reports, Nodes, and Computers for administrators) and **Admin** (Retention, Accounts).
+On a narrow window it opens from the menu button at the top.
+
+- **Alerts**: every attack verdict that was stored, with its score and addresses, grouped by
+  address and opened on Incoming (section 8). Mark alerts Acknowledged or Resolved, or reopen
+  them, one by one or a whole group at once; every change is logged. Alerts from another computer
   are **View only**: review them on the computer that recorded them.
 - **Reports**: select alerts on the Alerts page (up to 250) to create a report; open it later
   on the Reports page.
@@ -277,7 +347,7 @@ Administrators also see:
   30 days for flows, alerts and logs and 90 days for reports. Nothing is removed until an
   administrator runs a cleanup.
 
-## 9. Troubleshooting
+## 10. Troubleshooting
 
 | What you see | What to do |
 |---|---|
@@ -294,7 +364,7 @@ Administrators also see:
 | **Model not available**: `No model is published for this project yet.` | Tell your administrator; the maintainer publishes models. |
 | `Model download failed.` | Check the internet connection and reload the page. |
 | `The model copy saved on this computer is corrupt.` | Close AlgoGuard, delete the folder named in the message, and start again; the model downloads afresh. |
-| `The published model does not match this version of AlgoGuard.` | Ask your administrator for the current AlgoGuard package (section 10). |
+| `The published model does not match this version of AlgoGuard.` | Ask your administrator for the current AlgoGuard package (section 11). |
 | `The published model file is unavailable.` or another model message ending "tell your administrator" | Tell your administrator; this is fixed in the cloud, not on your computer. |
 | Live capture is listed as unavailable | Install Npcap with the window's **Install Npcap** button (the message says if it is missing), then press **Stop** and **Start**. Or press **Stop**, then **Restart as administrator** in the AlgoGuard window and start again, then reload the Live Monitor. |
 | A live session shows no rows | Pick the network card that carries your traffic. Rows appear when flows end, not on their first packet. |
@@ -302,11 +372,16 @@ Administrators also see:
 | Upload status **Blocked** | Uploads were refused: this installation is not approved for you, or your access was revoked. Once the administrator approves or restores it, uploads resume by themselves within a minute; **Retry uploads** on the Dashboard resumes them at once. |
 | Rows shown as **Not stored** | Expected after 300 records in a session. Otherwise the Dashboard names the cause: a full queue (wait for uploads) or a disk problem (free disk space; saving resumes by itself). |
 | Records shown as **Rejected** | Use **Export pending records** and give the file to your administrator. |
-| Older records have disappeared from Alerts or Logs | An administrator may have run a retention cleanup (section 8). |
+| Older records have disappeared from Alerts or Logs | An administrator may have run a retention cleanup (section 9). |
+| Alerts or Addresses say they need the cloud's 0.8 update | Your administrator has not applied it yet. Until then the Alerts page lists every alert as in 0.7. |
+| The Incoming tab is empty but alerts exist | They are outgoing, or were recorded before 0.8: look under **Outgoing** or **All**. |
+| Pressing **Block** opens a Windows question | Expected: changing the firewall needs administrator rights. Press **Yes** (or enter an administrator's password). |
+| `Windows did not get permission, so nothing was blocked` | Someone pressed **No**, or the question timed out. Press Block again. |
+| `AlgoGuard did not block ...` | The message gives the reason: the address is this computer, your router or a DNS server, the cloud, a made-up replay address, or was never seen in live capture. |
 | The browser did not open AlgoGuard after **Start** | Open your browser yourself and go to `http://127.0.0.1:5000`; the window's AlgoGuard line shows the address. A Windows account whose browser has never been used may open nothing until the browser is set up once. |
 | `Address already in use` / port 5000 busy | Another AlgoGuard is already running; close it. Or set `ALGOGUARD_PORT=5001` in `.env` and open `http://127.0.0.1:5001`. |
 
-## 10. Updating and removing AlgoGuard
+## 11. Updating and removing AlgoGuard
 
 **Update:** close AlgoGuard, unzip the new package over the same folder (replace files when
 asked), then double-click `ALGOGUARD.cmd` and press **Set up** again (or run
@@ -314,8 +389,10 @@ asked), then double-click `ALGOGUARD.cmd` and press **Set up** again (or run
 are kept, so the computer stays approved.
 
 **Remove:** first make sure the Dashboard shows nothing pending, or use **Export pending
-records**. Then close AlgoGuard and delete its folder. Ask your administrator to revoke the
-installation on the Nodes page.
+records**, and unblock anything on the **Blocked** page you no longer want blocked: blocks are
+Windows Firewall rules and stay after AlgoGuard is deleted (they can also be removed in Windows
+Defender Firewall, group "AlgoGuard"). Then close AlgoGuard and delete its folder. Ask your
+administrator to revoke the installation on the Nodes page.
 
 ## About the sample data
 

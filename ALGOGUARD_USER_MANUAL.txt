@@ -113,7 +113,9 @@ Live capture reads real packets from the selected network card, groups them
 into flows, and classifies each flow when it ends. It needs the Npcap driver
 and an Administrator terminal on Windows (see section 4). Without them the
 two replay sources still work, so a demo never depends on the driver.
-AlgoGuard only observes traffic: it never blocks anything and stores flow
+AlgoGuard observes traffic and never blocks anything by itself: from release
+0.8 it blocks an address in Windows Firewall only when a person presses
+Block, and Windows asks for administrator permission first. It stores flow
 metadata only, never packet contents. Capture only on networks you are
 authorized to monitor.
 
@@ -176,6 +178,10 @@ http://127.0.0.1:5001.
 3. WEBSITE PAGES
 ----------------
 
+From release 0.8 the menu is on the left, grouped by task: Overview, Watch,
+Investigate, Respond, Cloud and Admin. On a narrow window it opens from the
+menu button at the top.
+
 Login
     Sign in with your e-mail address and password before using any page.
 
@@ -193,8 +199,16 @@ Predict
     Attack.
 
 Alerts
-    Lists every stored flow that was classified as an attack. Select alerts
-    here to create a report.
+    Lists every stored flow that was classified as an attack. From 0.8 it
+    opens on Incoming alerts, grouped by address, with Outgoing and All one
+    click away. Select alerts here to create a report.
+
+Addresses (0.8)
+    Every address that connected to this computer, or that it connected to,
+    with what it did. Open one to name it, mark it trusted or block it.
+
+Blocked (0.8)
+    The addresses blocked in Windows Firewall on this computer, with Unblock.
 
 Logs
     The filterable audit trail of every action the system took.
@@ -425,6 +439,17 @@ them yourself in PowerShell as administrator. AlgoGuard never blocks anything
 on its own. Each guide starts with a reminder that about 4 in 100 normal
 browsing flows are flagged, so check for a false alarm before blocking.
 
+From release 0.8 each alert also says which way its flow went: Incoming
+(another device connected to this computer) or Outgoing (this computer
+connected out, as when browsing), and whether the other side is on your
+network or the internet. The guide then names that address, gives a device on
+your own network its own advice (find it in the router's list of connected
+devices, disconnect it, scan it), and offers a Block button for live alerts on
+this computer. Block refuses this computer, the router, DNS servers, the cloud
+and made-up replay addresses, and Windows asks for permission before it adds
+the rule. The Alerts page opens on Incoming alerts grouped by address:
+Resolve all reviews a whole group at once.
+
 Every alert starts Open. Press Acknowledge when you start looking into it and
 Resolve when it is handled; Reopen puts it back. The dashboard's Open Alerts
 count only includes alerts still Open, and each change is written to the logs.
@@ -616,7 +641,10 @@ Before presenting:
    narrate the feed as attacks appear; point out the Actual column.
 9. Optionally switch to Live interface capture and browse a website on the
    same machine; verdicts appear as connections close.
-10. Show the Alerts page filling up from that session.
+10. Show the Alerts page filling up from that session: one row per made-up
+    device, Incoming first; open Each alert to see them one by one.
+    Open Addresses, name one device and mark it trusted, and show that its
+    alerts still appear.
 11. Try a Predict normal input.
 12. Try a Predict anomaly input.
 13. Show the Logs page to prove every step was audited.
@@ -633,12 +661,17 @@ Possible future features:
    the model can be retrained on traffic from the network it protects
    (train.py already accepts such a file).
 4. Add retraining from reviewed prediction records.
-5. Add per-attack-category classification instead of binary Normal/Attack.
+5. Add per-attack-category classification instead of binary Normal/Attack
+   (done in release 0.7 as a second, type model).
 6. Choose the decision line (now 50%) on validation data rather than using
    the default, and measure the result once on untouched data (DEF-24).
 7. Train on the official UNSW-NB15 training partition under a rule that
    keeps false alarms on live traffic within target (training run 12 raised
    recall but failed that rule).
+8. Watch a whole network from one place (a mirror port or the router),
+   not only this computer (release 0.8 watches this computer only).
+9. Keep the history of chosen addresses longer than the general retention
+   limit (a respondent suggestion).
 
 
 ==============================================================================
