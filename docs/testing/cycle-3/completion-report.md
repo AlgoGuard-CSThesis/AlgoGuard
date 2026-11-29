@@ -1,6 +1,6 @@
 # AlgoGuard test cycle 3: Test Completion Report (release 0.7)
 
-Version 1.0 draft · 2026-11-27 · Status: **awaiting the Lead Architect's acceptance** · Plan:
+Version 1.0 · 2026-11-30 (drafted 2026-11-27) · Status: **accepted by the Lead Architect** · Plan:
 `test-plan.md` · Log: `test-log.md` · Defects: `defects.md` · Board: Testing Kanban, cards C3-*,
 DEF-34 to DEF-38
 
@@ -103,9 +103,12 @@ usually shorter; whether to shorten the Computer column is the Lead Architect's 
   `def38_reproduction.txt`, `def38_retest.txt`, `setup_smoke_aba3004.txt`
 - `test-results/python_3_14_10/` (DEF-36: Python 3.14.10 checks, identical model scores, the
   download dry runs, both suites)
-- `test-results/board_updates_20261127_*.json` (board changes)
+- `test-results/board_updates_20261127_*.json` to `board_updates_20261130_*.json` (board
+  changes)
 
 ## 6. Acceptance
 
-Accepted by the Lead Architect: pending. On acceptance the records are tagged
-`test-cycle-3-v1.0`.
+Accepted by the Lead Architect on 2026-11-30 ("accept"). Two items stay open and are carried
+forward: TC3-27, the live browsing capture with 0.7 (an administrator terminal on PC A), and
+TC3-28's in-app part on PC A (a type on the pages and a typed prediction in the cloud). Their
+results go into version 1.1 of these records. The records are tagged `test-cycle-3-v1.0`.
