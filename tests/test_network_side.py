@@ -1,0 +1,126 @@
+"""Which way a flow goes, seen from this PC (release 0.8, spec 2026-11-30 section 4.1)."""
+
+import socket
+from types import SimpleNamespace
+
+import pytest
+
+from services import network_side
+from services.network_side import (
+    REPLAY_DEVICES,
+    REPLAY_PC,
+    direction,
+    is_made_up,
+    place,
+    remote_address,
+    this_pc_addresses,
+)
+
+LOCAL = frozenset({"192.168.1.23", "192.168.1.255", "fe80::1", "127.0.0.1"})
+
+
+@pytest.mark.parametrize(("source", "destination", "expected"), [
+    ("192.168.1.23", "142.250.66.78", "outgoing"),       # this PC opened a website
+    ("192.168.1.23", "192.168.1.1", "outgoing"),         # this PC asked the router
+    ("203.0.113.9", "192.168.1.23", "incoming"),         # someone outside connected in
+    ("192.168.1.40", "192.168.1.23", "incoming"),        # a device on the network connected in
+    ("192.168.1.40", "192.168.1.255", "incoming"),       # the network's broadcast reaches this PC
+    ("192.168.1.40", "255.255.255.255", "incoming"),     # the limited broadcast too
+    ("192.168.1.40", "239.255.255.250", "incoming"),     # multicast (SSDP) too
+    ("fe80::9", "fe80::1", "incoming"),                  # IPv6
+    ("192.168.1.40", "192.168.1.50", "passing"),         # two other devices
+    ("192.168.1.23", "192.168.1.23", "outgoing"),        # this PC to itself
+])
+def test_direction_is_seen_from_this_pc(source, destination, expected):
+    assert direction(source, destination, LOCAL) == expected
+
+
+@pytest.mark.parametrize(("source", "destination"), [
+    (None, "192.168.1.23"), ("192.168.1.23", None), ("manual", "192.168.1.23"), ("", ""),
+    ("not an address", "192.168.1.23"),
+])
+def test_a_flow_without_two_addresses_has_no_direction(source, destination):
+    assert direction(source, destination, LOCAL) is None
+
+
+def test_ipv6_scope_ids_and_spellings_are_compared_as_addresses():
+    assert direction("FE80:0:0:0:0:0:0:1%12", "2001:4860:4860::8888", LOCAL) == "outgoing"
+
+
+def test_the_remote_address_is_the_other_side():
+    assert remote_address("incoming", "203.0.113.9", "192.168.1.23") == "203.0.113.9"
+    assert remote_address("outgoing", "192.168.1.23", "8.8.8.8") == "8.8.8.8"
+    assert remote_address("passing", "192.168.1.40", "192.168.1.50") is None
+    assert remote_address(None, "192.168.1.40", "192.168.1.50") is None
+
+
+@pytest.mark.parametrize(("address", "expected"), [
+    ("8.8.8.8", "internet"), ("2001:4860:4860::8888", "internet"),
+    ("203.0.113.5", "internet"),   # the replay's made-up outside devices (documentation range)
+    ("198.51.100.7", "internet"), ("192.0.2.1", "internet"),
+    ("192.168.1.1", "network"), ("10.0.0.8", "network"), ("172.16.4.4", "network"),
+    ("169.254.10.10", "network"), ("127.0.0.1", "network"), ("fe80::1", "network"),
+    ("fd00::5", "network"), ("224.0.0.251", "network"),
+    (None, None), ("manual", None),
+])
+def test_place_says_whether_an_address_is_on_your_network_or_the_internet(address, expected):
+    assert place(address) == expected
+
+
+def test_made_up_addresses_are_the_documentation_ranges():
+    assert is_made_up("203.0.113.42") and is_made_up("198.51.100.1") and is_made_up("192.0.2.9")
+    assert is_made_up("2001:db8::1")
+    assert not is_made_up("8.8.8.8") and not is_made_up("192.168.50.20") and not is_made_up(None)
+
+
+def test_the_replay_network_is_a_simulated_pc_and_twelve_devices():
+    assert REPLAY_PC == "192.168.50.10" and len(REPLAY_DEVICES) == 12
+    assert len(set(REPLAY_DEVICES)) == 12 and REPLAY_PC not in REPLAY_DEVICES
+    assert sum(place(device) == "network" for device in REPLAY_DEVICES) == 8
+    assert all(is_made_up(device) for device in REPLAY_DEVICES if place(device) == "internet")
+    assert all(direction(device, REPLAY_PC, frozenset({REPLAY_PC})) == "incoming"
+               for device in REPLAY_DEVICES)
+
+
+def _entry(family, address, broadcast=None):
+    return SimpleNamespace(family=family, address=address, netmask=None, broadcast=broadcast,
+                           ptp=None)
+
+
+def test_this_pc_addresses_come_from_every_adapter_with_their_broadcasts():
+    network_side.reset_cache()
+    adapters = {
+        "Wi-Fi": [_entry(socket.AF_INET, "192.168.1.23", "192.168.1.255"),
+                  _entry(socket.AF_INET6, "fe80::1c2b:3a4d:5e6f:7081%12"),
+                  _entry(-1, "AA-BB-CC-DD-EE-FF")],  # a hardware address is not an IP address
+        "Loopback Pseudo-Interface 1": [_entry(socket.AF_INET, "127.0.0.1")],
+    }
+    found = this_pc_addresses(read=lambda: adapters)
+    assert found == frozenset({"192.168.1.23", "192.168.1.255", "fe80::1c2b:3a4d:5e6f:7081",
+                               "127.0.0.1"})
+
+
+def test_this_pc_addresses_are_read_again_only_after_a_minute():
+    network_side.reset_cache()
+    clock = [100.0]
+    reads = []
+
+    def read():
+        reads.append(clock[0])
+        return {"Wi-Fi": [_entry(socket.AF_INET, f"192.168.1.{len(reads)}")]}
+
+    assert this_pc_addresses(read=read, now=lambda: clock[0]) == frozenset({"192.168.1.1"})
+    clock[0] += 59
+    assert this_pc_addresses(read=read, now=lambda: clock[0]) == frozenset({"192.168.1.1"})
+    clock[0] += 2
+    assert this_pc_addresses(read=read, now=lambda: clock[0]) == frozenset({"192.168.1.2"})
+    assert len(reads) == 2
+
+
+def test_an_unreadable_adapter_list_leaves_this_pc_without_addresses():
+    network_side.reset_cache()
+
+    def broken():
+        raise OSError("no adapters")
+
+    assert this_pc_addresses(read=broken) == frozenset()

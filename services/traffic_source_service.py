@@ -32,6 +32,7 @@ from config import get_config
 from maintenance_connections import SharedConnections
 from services.capture_worker import CaptureWorker, CaptureWorkerError
 from services.flow_tracker_service import FLOW_FEATURE_COLUMNS, FlowTracker, packet_info_from_scapy
+from services.network_side import REPLAY_DEVICES, REPLAY_PC
 from services.preprocessing_service import encode_binary_target
 
 
@@ -135,9 +136,11 @@ def _flow_event(flow, actual=None):
 class CsvReplaySource(TrafficSource):
     """Replay labelled flow rows from a CSV — the original Live Monitor input.
 
-    Rows already are flows, so no tracker is involved. Endpoints are synthetic
-    private-range addresses, kept purely so stored replay flows stay readable;
-    packet-based sources carry their real 5-tuple instead.
+    Rows already are flows, so no tracker is involved, and the sample files carry no addresses.
+    Every replayed flow goes to a simulated PC from one of twelve made-up devices (release 0.8,
+    services/network_side.py), chosen at random and never from the row's label, so the address
+    page and incidents mean something in a replay; packet-based sources carry their real 5-tuple
+    instead.
     """
 
     def __init__(self, path, order="sequential"):
@@ -168,10 +171,7 @@ class CsvReplaySource(TrafficSource):
         self.row_total = len(self._records)
 
     def _synthetic_endpoints(self):
-        rng = self._rng
-        source = f"10.{rng.randint(0, 40)}.{rng.randint(0, 255)}.{rng.randint(2, 254)}"
-        destination = f"192.168.{rng.randint(0, 20)}.{rng.randint(2, 254)}"
-        return source, destination
+        return self._rng.choice(REPLAY_DEVICES), REPLAY_PC
 
     def next_event(self, timeout=0.2):
         if self._index >= len(self._records):
