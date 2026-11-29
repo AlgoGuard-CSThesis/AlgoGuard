@@ -10,10 +10,10 @@
                 {% for item in incidents %}
                 <tr>
                     <td>{{ address_label(item.address, item.name, item.trusted, node=none if item.writable else item.node_id) }}<small>{{ direction_badge(item.direction, item.place) }}</small></td>
-                    <td>{{ item.computer or 'Unknown computer' }}<small><code>{{ item.node_id[:8] }}</code>{% if item.writable %} &middot; this computer{% endif %}</small></td>
+                    <td class="computer-cell">{{ item.computer or 'Unknown computer' }}<small><code>{{ item.node_id[:8] }}</code>{% if item.writable %} &middot; this computer{% endif %}</small></td>
                     <td class="text-nowrap">{{ item.first_at }}{% if item.last_at != item.first_at %}<small>to {{ item.last_at }}</small>{% endif %}</td>
                     <td><strong>{{ item.alerts }}</strong><small>{{ item.open_alerts }} open{% if item.acknowledged_alerts %} &middot; {{ item.acknowledged_alerts }} acknowledged{% endif %}</small></td>
-                    <td>{% if item.types %}{{ item.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">No type</span>{% endif %}</td>
+                    <td class="types-cell">{% if item.types %}{{ item.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">No type</span>{% endif %}</td>
                     <td>{% if item.port_count %}{{ item.port_count }} port{{ '' if item.port_count == 1 else 's' }}<small class="mono">{{ item.ports[:5]|join(', ') }}{% if item.port_count > 5 %}, ...{% endif %}</small>{% if item.scan %}<small class="scan-note">A port scan looks like this</small>{% endif %}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
                     <td>
                         {% if item.writable %}

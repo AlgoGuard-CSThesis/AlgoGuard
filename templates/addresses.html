@@ -26,11 +26,11 @@
                 {% for row in rows %}
                 <tr>
                     <td>{{ address_label(row.address, row.name, row.trusted, node=none if row.writable else row.node_id) }}<small>{{ 'Your network' if row.place == 'network' else 'Internet' }}{% if row.writable and row.address in blocked %} &middot; <span class="status-badge danger">Blocked</span>{% endif %}{% if not row.live %} &middot; replay only{% endif %}</small></td>
-                    <td>{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}</small></td>
+                    <td class="computer-cell">{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}</small></td>
                     <td>{{ row.flows }}<small>{{ row.incoming }} in &middot; {{ row.outgoing }} out</small></td>
                     <td>{% if row.attacks %}<strong>{{ row.attacks }}</strong>{% else %}0{% endif %}</td>
                     <td>{{ row.open_alerts }}<small>of {{ row.alerts }}</small></td>
-                    <td>{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                    <td class="types-cell">{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
                     <td>{% if row.port_count %}{{ row.port_count }}<small class="mono">{{ row.ports[:5]|join(', ') }}{% if row.port_count > 5 %}, ...{% endif %}</small>{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
                     <td class="text-nowrap">{{ row.first_seen }}</td>
                     <td class="text-nowrap">{{ row.last_seen }}</td>

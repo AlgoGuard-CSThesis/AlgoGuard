@@ -1275,6 +1275,31 @@ code {
     }
 }
 
+/* DEF-39: long computer names wrap, and an alert's addresses break at the arrow, instead of
+   widening the tables (every table cell is otherwise kept on one line). */
+.data-table td.computer-cell {
+    min-width: 8rem;
+    max-width: 12rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.alert-table td.feed-endpoints {
+    min-width: 11rem;
+    max-width: 15rem;
+    white-space: normal;
+}
+
+.alert-table td.feed-endpoints .endpoint {
+    white-space: nowrap;
+}
+
+.data-table td.types-cell {
+    min-width: 8rem;
+    max-width: 13rem;
+    white-space: normal;
+}
+
 /* Release 0.8: directions, addresses, grouped alerts and Block. */
 .mono {
     font-family: Consolas, "Cascadia Mono", "Courier New", monospace;

@@ -21,11 +21,11 @@
                 <tbody>
                     {% for row in summary %}
                     <tr>
-                        <td>{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}{% if not row.live %} &middot; replay only{% endif %}</small></td>
+                        <td class="computer-cell">{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}{% if not row.live %} &middot; replay only{% endif %}</small></td>
                         <td>{{ row.flows }}<small>{{ row.incoming }} in &middot; {{ row.outgoing }} out</small></td>
                         <td>{{ row.attacks }}</td>
                         <td>{{ row.open_alerts }}<small>of {{ row.alerts }}</small></td>
-                        <td>{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                        <td class="types-cell">{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
                         <td>{% if row.port_count %}{{ row.port_count }}<small class="mono">{{ row.ports|join(', ') }}{% if row.port_count > row.ports|length %}, ...{% endif %}</small>{% if row.port_count >= scan_ports %}<small class="scan-note">A port scan looks like this</small>{% endif %}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
                         <td class="text-nowrap">{{ row.first_seen }}<small>to {{ row.last_seen }}</small></td>
                     </tr>
@@ -75,7 +75,7 @@
                 {% for alert in alerts %}
                 <tr>
                     <td><strong>#{{ alert.alert_id }}</strong></td>
-                    <td>{{ alert.computer or 'Unknown computer' }}<small><code>{{ alert.node_id[:8] }}</code>{% if alert.writable %} &middot; this computer{% endif %}</small></td>
+                    <td class="computer-cell">{{ alert.computer or 'Unknown computer' }}<small><code>{{ alert.node_id[:8] }}</code>{% if alert.writable %} &middot; this computer{% endif %}</small></td>
                     <td class="text-nowrap">{{ alert.detected_at }}</td>
                     <td>{% if alert.direction %}{{ direction_badge(alert.direction, alert.place) }}{% else %}<span class="text-muted-soft" title="Recorded before 0.8">-</span>{% endif %}<small class="mono">{{ alert.source_ip }}{% if alert.source_port %}:{{ alert.source_port }}{% endif %} &rarr; {{ alert.destination_ip }}{% if alert.destination_port %}:{{ alert.destination_port }}{% endif %}</small></td>
                     <td class="score-cell">{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}<div class="alert-type">{{ attack_type_label(alert) }}</div>{% if alert.guide %}{{ response_guide(alert.guide) }}{% endif %}</td>
