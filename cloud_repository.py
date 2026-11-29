@@ -17,6 +17,7 @@ from typing import Any
 from uuid import UUID
 
 from cloud_connections import owned_opener
+from services.network_side import parse as parse_address
 
 TIMEOUT_SECONDS = 10
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
@@ -111,7 +112,10 @@ FILTERS = {
     "is_active",
     "dataset_source",
     "attack_type",  # release 0.7: the Alerts page's type filter
+    "direction",  # release 0.8: the Alerts page's Incoming / Outgoing tabs
 }
+DIRECTIONS = ("incoming", "outgoing", "passing")
+ADDRESS_ORDERS = ("attacks", "recent")
 ID_FILTERS = {
     "profile_id",
     "run_id",
@@ -225,6 +229,7 @@ class CloudRepository:
         between: tuple[str | None, str | None] | None = None,
         search: str | None = None,
         node_id: UUID | None = None,
+        address: str | None = None,
     ) -> Page:
         """Offset pagination ordered by immutable keys; concurrent inserts may shift pages.
 
@@ -232,7 +237,8 @@ class CloudRepository:
         node instead of this installation's. RLS still limits analysts to assigned nodes and
         permits Administrator observation, whatever the filter says.
         ``between`` bounds the resource's canonical UTC text column inclusively;
-        ``search`` is a case-insensitive substring over fixed text columns.
+        ``search`` is a case-insensitive substring over fixed text columns;
+        ``address`` (alert_detail only, release 0.8) keeps rows with that address at either end.
         """
         if (
             resource not in RESOURCES
@@ -290,6 +296,12 @@ class CloudRepository:
             # PostgREST quoted value: only backslash and double quote need escaping.
             quoted = '"*' + search.replace("\\", "\\\\").replace('"', '\\"') + '*"'
             params["or"] = "(" + ",".join(f"{column}.ilike.{quoted}" for column in columns) + ")"
+        if address is not None:
+            parsed = parse_address(address)
+            if resource != "alert_detail" or parsed is None or "or" in params:
+                raise RepositoryError("validation")
+            # Quoted: IPv6 colons are reserved inside PostgREST logic trees.
+            params["or"] = f'(source_ip.eq."{parsed}",destination_ip.eq."{parsed}")'
         rows = self._request("GET", "/rest/v1/" + resource, params=params)
         if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
             raise RepositoryError("protocol")
@@ -399,6 +411,83 @@ class CloudRepository:
                 return False
             raise
         return True
+
+    def directions_supported(self) -> bool:
+        """Whether the database stores each flow's direction (the release 0.8 migration).
+
+        A database without the column refuses the select, and would refuse an upload carrying a
+        direction permanently, so the client leaves it out and the 0.8 pages say so instead.
+        """
+        try:
+            self._request("GET", "/rest/v1/network_traffic",
+                          params={"select": "direction", "limit": 0})
+        except RepositoryError as error:
+            if error.category == "validation":
+                return False
+            raise
+        return True
+
+    @staticmethod
+    def _rows(data) -> list[dict]:
+        if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):
+            raise RepositoryError("protocol")
+        return data
+
+    def address_summary(self, node_id: UUID | None, since: str | None = None,
+                        address: str | None = None, order="attacks", limit=50, offset=0):
+        """What each remote address did, per computer (release 0.8); ``node_id`` None = all."""
+        parsed = None if address is None else parse_address(address)
+        if (
+            (node_id is not None and not isinstance(node_id, UUID))
+            or (since is not None and not _TIMESTAMP.fullmatch(str(since)))
+            or (address is not None and parsed is None)
+            or order not in ADDRESS_ORDERS
+            or type(limit) is not int or not 1 <= limit <= 100
+            or type(offset) is not int or not 0 <= offset <= 1_000_000
+        ):
+            raise RepositoryError("validation")
+        return self._rows(self.rpc("address_summary", {
+            "p_node_id": None if node_id is None else str(node_id), "p_since": since,
+            "p_address": None if parsed is None else str(parsed), "p_order": order,
+            "p_limit": limit, "p_offset": offset}))
+
+    def alert_incidents(self, node_id: UUID | None, date_from=None, date_to=None, status=None,
+                        attack_type=None, direction=None, limit=50, offset=0):
+        """Alerts grouped per address into incidents split by quiet gaps (release 0.8)."""
+        if (
+            (node_id is not None and not isinstance(node_id, UUID))
+            or any(value is not None and not _TIMESTAMP.fullmatch(str(value))
+                   for value in (date_from, date_to))
+            or (status is not None and not isinstance(status, str))
+            or (attack_type is not None and (not isinstance(attack_type, str)
+                                             or len(attack_type) > 40))
+            or direction not in (None, "incoming", "outgoing")
+            or type(limit) is not int or not 1 <= limit <= 100
+            or type(offset) is not int or not 0 <= offset <= 1_000_000
+        ):
+            raise RepositoryError("validation")
+        return self._rows(self.rpc("alert_incidents", {
+            "p_node_id": None if node_id is None else str(node_id), "p_from": date_from,
+            "p_to": date_to, "p_status": status, "p_type": attack_type,
+            "p_direction": direction, "p_limit": limit, "p_offset": offset}))
+
+    def set_incident_status(self, address: str, direction: str, first: str, last: str,
+                            status: str) -> int:
+        """Review every alert of one incident on this installation; how many changed."""
+        parsed = parse_address(address)
+        if (
+            parsed is None or direction not in ("incoming", "outgoing")
+            or not all(isinstance(value, str) and _TIMESTAMP.fullmatch(value)
+                       for value in (first, last))
+            or first > last or not isinstance(status, str)
+        ):
+            raise RepositoryError("validation")
+        changed = self.rpc("set_incident_status", {
+            "p_node_id": str(self.context.node_id), "p_address": str(parsed),
+            "p_direction": direction, "p_first": first, "p_last": last, "p_status": status})
+        if type(changed) is not int or changed < 0:
+            raise RepositoryError("protocol")
+        return changed
 
     def report_node_health(self, health: dict):
         """Report this installation's health; the server records its own receipt time (6B.2)."""
