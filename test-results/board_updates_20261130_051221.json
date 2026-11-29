@@ -1,0 +1,50 @@
+{
+  "applied": "2026-11-30 05:12",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C4-DOC-01",
+      "action": "create card; Status To Do, Priority High, Phase M1, Test Type Planning, Owner Chate Mae N. Caluba"
+    },
+    {
+      "card": "C4-ENV-01",
+      "action": "create card; Status To Do, Priority High, Phase M3, Test Type Environment, Owner Arella Biacea B. Mirasol"
+    },
+    {
+      "card": "C4-UNT-01",
+      "action": "create card; Status To Do, Priority High, Phase M3, Test Type Unit, Owner Cel Hendrix N. San Miguel"
+    },
+    {
+      "card": "C4-INT-01",
+      "action": "create card; Status To Do, Priority High, Phase M4, Test Type Integration, Owner Afel Anthonielle V. Quirao"
+    },
+    {
+      "card": "C4-SYS-01",
+      "action": "create card; Status To Do, Priority Critical, Phase M4, Test Type System, Owner Victor Alexander A. Ong"
+    },
+    {
+      "card": "C4-SYS-02",
+      "action": "create card; Status To Do, Priority High, Phase M4, Test Type System, Owner John Brian A. Tiopes"
+    },
+    {
+      "card": "C4-SEC-01",
+      "action": "create card; Status To Do, Priority Critical, Phase M4, Test Type Security, Owner Arella Biacea B. Mirasol"
+    },
+    {
+      "card": "C4-USE-01",
+      "action": "create card; Status To Do, Priority Medium, Phase M4, Test Type Usability, Owner Brynt M. Timtiman"
+    },
+    {
+      "card": "C4-REG-01",
+      "action": "create card; Status To Do, Priority High, Phase M5, Test Type Regression, Owner Cel Hendrix N. San Miguel"
+    },
+    {
+      "card": "C4-LOG-01",
+      "action": "create card; Status To Do, Priority High, Phase Ongoing, Test Type Reporting, Owner Jan Leigh Augustine A. Munoz"
+    },
+    {
+      "card": "C4-DOC-02",
+      "action": "create card; Status To Do, Priority Critical, Phase M7, Test Type Reporting, Owner Chate Mae N. Caluba"
+    }
+  ]
+}
