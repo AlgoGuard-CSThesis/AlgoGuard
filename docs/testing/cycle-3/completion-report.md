@@ -20,7 +20,10 @@ set up 0.7 from GitHub (row 54), but that computer already had Python 3.14.6. Th
 then ran on a family member's computer without Python (row 55): Python 3.14.10 from python.org's
 current page was accepted, so DEF-36 is closed, but `ALGOGUARD.cmd`'s own install of Python
 finished without AlgoGuard finding that Python, and the Lead Architect had to install it by hand
-from the page it opened. That is DEF-38, still open: its cause is being investigated.
+from the page it opened. That was DEF-38: AlgoGuard had not been unzipped, so `ALGOGUARD.cmd`
+ran without `find_python.cmd` beside it (row 56). Since aba3004 the start files say "extract the
+zip first" before they download anything (rows 57 and 58); the analyst package is now
+0.7.0+aba3004.
 
 **Decision, 2026-11-28:** the Lead Architect chose to put 0.7 on main during the evaluation,
 instead of after the last respondent. `feature/attack-types` was merged into main as cccca78
@@ -49,7 +52,7 @@ Only the test was wrong; it now waits for the writer and tries a 503 again.
 | C3-SYS-02 Types on the pages | TC3-12 to TC3-17 | Pass after DEF-35 |
 | C3-SEC-01 Response guide safety | TC3-18 to TC3-20 | Pass |
 | C3-PRF-01 Performance | TC3-21 | Pass: type step median 5-6 ms |
-| C3-USE-01 Usability | TC3-22 | Pass after DEF-34, and again on main (65 pages, 0 problems, 0 overflow); setup of 0.7 from GitHub on a friend's computer (Python 3.14.6 already there); on a computer without Python, AlgoGuard accepted Python 3.14.10 (DEF-36 closed) but its own install of Python failed (DEF-38, open) |
+| C3-USE-01 Usability | TC3-22 | Pass after DEF-34, and again on main (65 pages, 0 problems, 0 overflow); setup of 0.7 from GitHub on a friend's computer (Python 3.14.6 already there); on a computer without Python, AlgoGuard accepted Python 3.14.10 (DEF-36 closed); opened inside its zip it could not find Python (DEF-38), fixed in aba3004 |
 | C3-REG-01 Regression and compatibility | TC3-23 to TC3-26 | Pass: identical scores; 0.6.1 loads the bundle; clean install 0.7.0+863dce9 and again on main (0.7.0+d81fe9a); bundle tool refusals; the real switch-on bundle (local model 97): identical scores, the publish checks pass |
 | (switch-on) | TC3-28 | Cloud part Pass (rows 51 to 53): migration applied, bundle active as deployment 5, accepted by the 0.7 manifest check, the same compatibility fields as deployment 4; in-app part on PC A still to do |
 | (deferred) | TC3-27 | Not executed |
@@ -62,7 +65,7 @@ Only the test was wrong; it now waits for the writer and tries a 503 again.
 | DEF-35 Guide mentioned "the command below" with no command shown | Low | TC3-15 | 4156584 | Pass (10:43) |
 | DEF-36 AlgoGuard accepted only Python 3.14.6, and python.org now points to 3.14.10 | High | A respondent (0.6.1 evaluation) | ed28879 on main, merged in cc14a64 | Pass on PC A, and on a family member's computer without Python (row 55) |
 | DEF-37 A cloud test read the outbox too early, then failed on one 503 from the fake cloud (test only) | Low | CI on cccca78 and 9c6db0d | 2362249, 2931b11, d81fe9a | Pass: on PC A (slowed writer, injected 503s) and CI on d81fe9a, both Pythons (28 Nov 03:56) |
-| DEF-38 `ALGOGUARD.cmd` installs Python, then says it finds no Python it can use | Medium | DEF-36's install check (row 55) | - | Open: cause being investigated |
+| DEF-38 `ALGOGUARD.cmd` installs Python, then says it finds no Python it can use | Medium | DEF-36's install check (row 55) | aba3004 | Pass: on PC A and on the zip 0.7.0+aba3004 (rows 57, 58) |
 
 Found during the build, before the cycle, and fixed then (not counted as cycle defects): the
 legacy monitor and the 6A latency harness read the live scorer's old reply (5818d60), a shared
@@ -96,7 +99,8 @@ usually shorter; whether to shorten the Computer column is the Lead Architect's 
   switch-on preparation: `check_real_bundle.py`, `real_bundle_model_97.json`,
   `pilot_dry_run_20261128.txt`; switch-on: `switch_on_20261128.txt`, `publication_state.py`,
   `publish_with_timings.py`, `pilot_switchon_check.py`, `pilot_switchon_check.json`; a
-  friend's setup: `friend_setup_20261129.jpg`
+  friend's setup: `friend_setup_20261129.jpg`; DEF-38: `def38_not_unzipped.ps1`,
+  `def38_reproduction.txt`, `def38_retest.txt`, `setup_smoke_aba3004.txt`
 - `test-results/python_3_14_10/` (DEF-36: Python 3.14.10 checks, identical model scores, the
   download dry runs, both suites)
 - `test-results/board_updates_20261127_*.json` (board changes)

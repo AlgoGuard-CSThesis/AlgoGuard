@@ -1,0 +1,12 @@
+﻿DEF-38 re-test, 2026-11-30 00:28 (Asia/Manila), PC A, the fixed ALGOGUARD.cmd (uncommitted on main after a136003).
+The same script as def38_reproduction.txt: ALGOGUARD.cmd copied alone into an empty folder.
+Expected: only the 'extract the zip' message, exit code 1, nothing downloaded or installed.
+
+Folder contents: ALGOGUARD.cmd
+AlgoGuard is still inside its zip file, or some of its files are missing, so it cannot
+start from here. Close this window. Right-click the AlgoGuard zip file and choose
+"Extract All...". Then open the extracted AlgoGuard folder and double-click ALGOGUARD.cmd
+there.
+exit code 1
+
+Installer left in %TEMP%: none (nothing was downloaded)

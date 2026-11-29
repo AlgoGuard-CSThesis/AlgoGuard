@@ -1,0 +1,14 @@
+{
+  "applied": "2026-11-30 00:19",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "DEF-38",
+      "action": "cause found: run from inside the zip (2026-11-30 00:19); status In Progress"
+    },
+    {
+      "card": "C3-LOG-01",
+      "action": "Test Log rows 1-56 (2026-11-30 00:19); status Done"
+    }
+  ]
+}

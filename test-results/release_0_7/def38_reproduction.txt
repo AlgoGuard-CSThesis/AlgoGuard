@@ -1,0 +1,25 @@
+﻿DEF-38 reproduction, 2026-11-30 00:18 (Asia/Manila), PC A, main a136003.
+ALGOGUARD.cmd copied ALONE into an empty folder, as Windows does when the file is double-clicked
+inside the zip. PC A has a usable Python 3.14.6, yet the copy says the computer has none.
+Command: powershell -File test-results\release_0_7\def38_not_unzipped.ps1 -Source ALGOGUARD.cmd -Base %SCRATCH%\not_unzipped
+
+Folder contents: ALGOGUARD.cmd
+'"%SCRATCH%\not_unzipped\Temp1_AlgoGuard-analyst.zip\AlgoGuard\find_python.cmd"' is not recognized as an internal or external command,
+operable program or batch file.
+AlgoGuard needs Python  or a later 3.14 release (64-bit), and this
+computer has none yet. This window can download Python  from python.org
+(about 32 MB), check that it is the genuine file, and install it for your Windows
+account only. If Windows asks you to allow the installer, allow it.
+CHOICE: Y
+Downloading Python  from python.org...
+Checked: this is the file python.org publishes for Python .
+Installing Python  for your Windows account (a minute or two)...
+WOULD RUN PASSIVE INSTALL OF "%TEMP%\AlgoGuard-python--amd64.exe" (pretend it succeeded)
+'"%SCRATCH%\not_unzipped\Temp1_AlgoGuard-analyst.zip\AlgoGuard\find_python.cmd"' is not recognized as an internal or external command,
+operable program or batch file.
+The installer finished, but AlgoGuard still finds no Python it can use: Python
+ or a later 3.14 release, 64-bit, with Tcl/Tk. Install Python
+ from the page that opens now with the default options, then double-click
+this file again.
+WOULD OPEN PAGE: https://www.python.org/downloads/release/python-31410/
+exit code 1

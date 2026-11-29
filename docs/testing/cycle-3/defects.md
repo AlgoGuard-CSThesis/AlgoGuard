@@ -126,26 +126,29 @@ slow case before.
 | Severity / Priority | Medium / High |
 | Build | 0.7.0; `ALGOGUARD.cmd` and `find_python.cmd` as on main since ed28879 (the same in the 0.7.0+cccca78 zip) |
 | Environment | A family member's Windows computer with no Python before (Windows edition and account type not reported yet) |
-| Status | In Progress: cause being investigated |
-| Fixed in commit | - |
-| Re-test | - |
+| Status | Closed |
+| Fixed in commit | aba3004: `ALGOGUARD.cmd`, `SETUP_ALGOGUARD.cmd` and `START_ALGOGUARD.cmd` first check that the files they need are beside them; if not, they only say to extract the zip ("Extract All...") and stop, before any download or install. Tests, analyst guide (step 1 and a troubleshooting row), user manual and README |
+| Re-test | 2026-11-30 on PC A: the row 56 script gives only the new message (row 57); on the analyst zip 0.7.0+aba3004, `ALGOGUARD.cmd` opened as from inside the zip gives only the message and the extracted zip sets up (row 58): Pass |
 
-**Steps:** on a computer with no Python 3.14, double-click `ALGOGUARD.cmd` and answer Y to
-"Install Python 3.14.10 and set up AlgoGuard now?".
+**Steps:** open the AlgoGuard zip without extracting it, double-click `ALGOGUARD.cmd` inside it,
+and answer Y to "Install Python and set up AlgoGuard now?".
 
 **Expected:** Python 3.14.10 is installed for the person's Windows account, and the AlgoGuard
 window opens and sets AlgoGuard up.
 
 **Actual:** the installer ran and finished, then `ALGOGUARD.cmd` said "The installer finished,
-but AlgoGuard still finds no Python it can use: Python 3.14.6 or a later 3.14 release, 64-bit,
-with Tcl/Tk. Install Python 3.14.10 from the page that opens now with the default options, then
-double-click this file again." After the Lead Architect installed Python from that page by hand,
-AlgoGuard set up with no further problem.
+but AlgoGuard still finds no Python it can use: Python or a later 3.14 release, 64-bit, with
+Tcl/Tk. Install Python from the page that opens now with the default options, then double-click
+this file again." (the version numbers were blank) and opened python.org's 3.14.10 page. After
+the Lead Architect installed Python from that page by hand, AlgoGuard set up with no further
+problem.
 
-**Cause:** not known yet. The installer reported success (result 0 or 3010; any other result
-gives a different message), yet `find_python.cmd` found no usable Python 3.14 in the three places
-it looks: the Python launcher (`py -3.14`, which this install leaves out), the folder
-`%LocalAppData%\Programs\Python\Python314`, and the registry. A suspect to check: on a standard
-(non-administrator) account, Windows asks for an administrator's password when the installer
-asks to be allowed (as in DEF-30), and the installer then runs, and installs "for the current
-user", as that administrator.
+**Cause (found 2026-11-30, Test Log row 56):** the Lead Architect had not unzipped AlgoGuard.
+When a file inside a zip is double-clicked, Windows copies only that file to a temporary folder
+and runs it there, so `find_python.cmd` was not next to `ALGOGUARD.cmd`. Without it,
+`ALGOGUARD.cmd` finds no Python at all, even on a computer that has a usable one, and the
+versions in its messages are blank, because `find_python.cmd` sets them: the Lead Architect's
+report read "no Python it can use: Python or a later 3.14 release". The installer itself worked.
+A copy of `ALGOGUARD.cmd` alone in an empty folder on PC A, which has a usable Python 3.14.6,
+gives the same messages (`test-results/release_0_7/def38_reproduction.txt`). So `ALGOGUARD.cmd`
+starts a download and an install of Python where it should first say "extract the zip".

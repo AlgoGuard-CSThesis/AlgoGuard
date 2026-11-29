@@ -1,0 +1,31 @@
+﻿DEF-38 re-test on the new analyst zip 0.7.0+aba3004 (82 files, SHA-256 726AD202...1995), 2026-11-30 00:45 (Asia/Manila), PC A.
+Script: setup_smoke_def38.ps1 (session scratch folder). 1. ALGOGUARD.cmd taken out of the zip alone, as Windows runs it
+when it is opened inside the zip; 2. the zip extracted, SETUP_ALGOGUARD.cmd with this computer's Python and placeholder
+cloud settings (so no Notepad). The test folder is deleted at the end.
+
+===== 1. ALGOGUARD.cmd opened inside the zip (taken out alone)
+exit code 1
+AlgoGuard is still inside its zip file, or some of its files are missing, so it cannot
+start from here. Close this window. Right-click the AlgoGuard zip file and choose
+"Extract All...". Then open the extracted AlgoGuard folder and double-click ALGOGUARD.cmd
+there.
+Press any key to continue . . . 
+installer downloaded: False
+===== 2. the zip extracted, SETUP_ALGOGUARD.cmd
+build: 0.7.0+aba3004
+[1/3] Creating the Python environment in the venv folder...
+[2/3] Installing AlgoGuard's Python packages (a few minutes the first time)...
+Collecting numpy==2.5.1 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 3))
+Collecting scipy==1.18.0 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 4))
+Collecting pandas==3.0.3 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 5))
+Collecting scikit-learn==1.9.0 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 6))
+Collecting joblib==1.5.3 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 7))
+Collecting threadpoolctl==3.6.0 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 8))
+Collecting python-dateutil==2.9.0.post0 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 9))
+Collecting tzdata==2026.2 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 10))
+Collecting six==1.17.0 (from -r %SCRATCH%\setup_smoke_def38\extracted\AlgoGuard\requirements-model.lock (line 11))
+[3/3] Checking the settings file .env...
+Settings OK. Cloud project: https://placeholder.supabase.co. AlgoGuard will open at http://127.0.0.1:5000
+Setup finished. Start AlgoGuard with START_ALGOGUARD.cmd.
+exit code 0; venv Python: 3.14.6; 245 s
+test folder removed: True
