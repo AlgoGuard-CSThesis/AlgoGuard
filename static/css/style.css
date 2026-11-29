@@ -1238,6 +1238,43 @@ code {
     }
 }
 
+/* On laptop widths (992-1439 px) the menu is a strip of icons, so the Alerts table keeps the
+   width it had in 0.7 (DEF-34); it opens over the page on hover or keyboard focus. */
+@media (min-width: 992px) and (max-width: 1439.98px) {
+    :root {
+        --sidebar-width: 4.25rem;
+    }
+
+    .app-nav {
+        overflow: hidden;
+        transition: width 0.15s ease;
+    }
+
+    .app-nav:hover,
+    .app-nav:focus-within {
+        width: 14rem;
+        box-shadow: 10px 0 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-nav:not(:hover):not(:focus-within) .nav-label,
+    .app-nav:not(:hover):not(:focus-within) .sidebar-brand .navbar-brand > span,
+    .app-nav:not(:hover):not(:focus-within) .nav-admin-text {
+        display: none;
+    }
+
+    .app-nav:not(:hover):not(:focus-within) .nav-group-title {
+        height: 0;
+        margin: 0.55rem 0.75rem;
+        overflow: hidden;
+        border-top: 1px solid var(--line);
+    }
+
+    .app-nav .nav-groups .nav-link,
+    .sidebar-footer .nav-logout-button {
+        white-space: nowrap;
+    }
+}
+
 /* Release 0.8: directions, addresses, grouped alerts and Block. */
 .mono {
     font-family: Consolas, "Cascadia Mono", "Courier New", monospace;

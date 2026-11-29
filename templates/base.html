@@ -14,7 +14,7 @@
     {# Release 0.8: a left menu grouped by task (spec 2026-11-30 section 3). From 992 px it stays
        beside the page; narrower screens open it from the menu button in the slim top bar. #}
     {% macro nav_link(current, endpoints, target, icon, label) -%}
-        <li class="nav-item"><a class="nav-link{% if current in endpoints %} active{% endif %}" href="{{ url_for(target) }}"{% if current in endpoints %} aria-current="page"{% endif %}><i class="bi {{ icon }}" aria-hidden="true"></i> {{ label }}</a></li>
+        <li class="nav-item"><a class="nav-link{% if current in endpoints %} active{% endif %}" href="{{ url_for(target) }}"{% if current in endpoints %} aria-current="page"{% endif %} title="{{ label }}"><i class="bi {{ icon }}" aria-hidden="true"></i> <span class="nav-label">{{ label }}</span></a></li>
     {%- endmacro %}
     {% macro brand() -%}
         <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dashboard') }}">
@@ -74,9 +74,9 @@
                     {% endif %}
                 </div>
                 <div class="sidebar-footer">
-                    <p class="nav-admin"><i class="bi bi-person-badge" aria-hidden="true"></i> <span class="nav-admin-name" title="{{ session.get("admin_username", "Admin") }}">{{ session.get("admin_username", "Admin") }}</span>{% if config.CLOUD_MODE %} <span class="status-badge cloud-badge" title="Cloud pilot mode: records are uploaded to the shared project">Cloud</span>{% endif %}</p>
-                    <button class="nav-link nav-logout-button" type="button" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal" aria-haspopup="dialog">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> Logout
+                    <p class="nav-admin" title="{{ session.get("admin_username", "Admin") }}"><i class="bi bi-person-badge" aria-hidden="true"></i> <span class="nav-admin-text"><span class="nav-admin-name" title="{{ session.get("admin_username", "Admin") }}">{{ session.get("admin_username", "Admin") }}</span>{% if config.CLOUD_MODE %} <span class="status-badge cloud-badge" title="Cloud pilot mode: records are uploaded to the shared project">Cloud</span>{% endif %}</span></p>
+                    <button class="nav-link nav-logout-button" type="button" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal" aria-haspopup="dialog" title="Logout">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> <span class="nav-label">Logout</span>
                     </button>
                 </div>
             </div>
