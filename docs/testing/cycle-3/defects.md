@@ -2,7 +2,8 @@
 
 Numbering continues from cycle 2 (DEF-20 to DEF-33). Each defect also has a card on the Testing
 Kanban. DEF-36 came from the evaluation of release 0.6.1, not from a cycle 3 test case: it was
-fixed on main and merged into 0.7. DEF-37 was found by CI after 0.7 went onto main.
+fixed on main and merged into 0.7. DEF-37 was found by CI after 0.7 went onto main. DEF-38 was
+found by DEF-36's install check on a family member's computer.
 
 ## DEF-34 New Type column makes the Live Monitor feed and the Alerts table too wide at 1366 px
 
@@ -61,9 +62,9 @@ do manual entries or flows without a single public address.
 | Severity / Priority | High / High |
 | Build | 0.6.1+498d7f0, the analyst package of the evaluation (main eb5cf0f has the same code) |
 | Environment | A respondent's Windows computer (details not reported). Reproduced on PC A with Python 3.14.10 from python.org's NuGet package in a scratch folder, so PC A's own Python was not changed |
-| Status | Fixed; waiting for a check on a computer without Python |
+| Status | Closed |
 | Fixed in commit | ed28879 on main: AlgoGuard accepts Python 3.14.6 or any later 3.14 release; `ALGOGUARD.cmd` installs Python 3.14.10 when there is no 3.14, and downloads, checks and opens the same installer when only an older 3.14 is there. Checks in e1d2e58; merged into feature/attack-types in cc14a64 |
-| Re-test | 2026-11-27 on PC A: Pass (Test Log rows 35 to 39). Still to do: `ALGOGUARD.cmd` on a Windows account without Python, as TC-17.W2 in cycle 2, or the respondent's own computer (row 40) |
+| Re-test | 2026-11-27 on PC A: Pass (Test Log rows 35 to 39). 2026-11-29 on a family member's computer without Python (row 55): Python 3.14.10, installed from the python.org page that `ALGOGUARD.cmd` opens, was accepted and AlgoGuard set up: Pass. `ALGOGUARD.cmd`'s own install of Python did not work there; that is DEF-38. (Row 54, a friend's computer, already had Python 3.14.6 and did not test this case) |
 
 **Steps:** on a computer that has Python 3.14.10 (python.org's current 3.14) and no 3.14.6, unzip
 `AlgoGuard-analyst-0.6.1+498d7f0.zip` and double-click `ALGOGUARD.cmd`. By hand: open python.org's
@@ -115,3 +116,36 @@ table as soon as the answers came back. And a 503 under eight requests at once o
 is the app's honest answer, not an identity problem, which is what the test checks. The
 application behaves as designed in both cases; only the test was wrong. The test is unchanged since 2026-11-11 and is not part of the 0.7 work: CI had not hit the
 slow case before.
+
+## DEF-38 `ALGOGUARD.cmd` installs Python, then says it finds no Python it can use
+
+| Field | Value |
+|---|---|
+| Found by | DEF-36's install check (Test Log row 55), by the Lead Architect (area of C3-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-11-29 |
+| Severity / Priority | Medium / High |
+| Build | 0.7.0; `ALGOGUARD.cmd` and `find_python.cmd` as on main since ed28879 (the same in the 0.7.0+cccca78 zip) |
+| Environment | A family member's Windows computer with no Python before (Windows edition and account type not reported yet) |
+| Status | In Progress: cause being investigated |
+| Fixed in commit | - |
+| Re-test | - |
+
+**Steps:** on a computer with no Python 3.14, double-click `ALGOGUARD.cmd` and answer Y to
+"Install Python 3.14.10 and set up AlgoGuard now?".
+
+**Expected:** Python 3.14.10 is installed for the person's Windows account, and the AlgoGuard
+window opens and sets AlgoGuard up.
+
+**Actual:** the installer ran and finished, then `ALGOGUARD.cmd` said "The installer finished,
+but AlgoGuard still finds no Python it can use: Python 3.14.6 or a later 3.14 release, 64-bit,
+with Tcl/Tk. Install Python 3.14.10 from the page that opens now with the default options, then
+double-click this file again." After the Lead Architect installed Python from that page by hand,
+AlgoGuard set up with no further problem.
+
+**Cause:** not known yet. The installer reported success (result 0 or 3010; any other result
+gives a different message), yet `find_python.cmd` found no usable Python 3.14 in the three places
+it looks: the Python launcher (`py -3.14`, which this install leaves out), the folder
+`%LocalAppData%\Programs\Python\Python314`, and the registry. A suspect to check: on a standard
+(non-administrator) account, Windows asks for an administrator's password when the installer
+asks to be allowed (as in DEF-30), and the installer then runs, and installs "for the current
+user", as that administrator.

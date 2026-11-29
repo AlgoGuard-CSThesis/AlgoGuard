@@ -1,0 +1,22 @@
+{
+  "applied": "2026-11-30 00:08",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "DEF-36",
+      "action": "re-test on a computer without Python passed (2026-11-30 00:08); status Done"
+    },
+    {
+      "card": "DEF-38",
+      "action": "create card; Status In Progress, Priority High, Phase M4, Test Type Defect, Owner Brynt M. Timtiman"
+    },
+    {
+      "card": "C3-USE-01",
+      "action": "install check added, DEF-38 (2026-11-30 00:08); status In Progress"
+    },
+    {
+      "card": "C3-LOG-01",
+      "action": "Test Log rows 1-55 (2026-11-30 00:08); status Done"
+    }
+  ]
+}
