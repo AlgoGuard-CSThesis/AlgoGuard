@@ -78,6 +78,18 @@ def test_the_package_holds_the_analyst_application_only(built):
         assert b"\r\n" in content and b"\n" not in content.replace(b"\r\n", b"")
 
 
+@pytest.mark.parametrize("starter", ["ALGOGUARD.cmd", "SETUP_ALGOGUARD.cmd",
+                                     "START_ALGOGUARD.cmd"])
+def test_the_package_holds_every_file_a_start_file_checks_for(built, starter):
+    """DEF-38: a start file stops when these files are not beside it (opened inside the zip), so
+    a correctly unzipped package must hold every one of them."""
+    from tests.test_launcher import needed_beside
+
+    folder, names = built
+    needed = needed_beside((folder / starter).read_text(encoding="ascii"))
+    assert needed and set(needed) <= names, sorted(set(needed) - names)
+
+
 def test_the_launcher_needs_nothing_but_the_standard_library(built):
     folder, names = built
     project = {name for name in names if name.endswith(".py")} - {"launcher_core.py"}

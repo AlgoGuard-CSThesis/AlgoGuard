@@ -681,3 +681,73 @@ def test_find_python_asks_the_python_launcher_first():
     if probe.returncode != 0 or not _usable(probe.stdout.strip()):
         pytest.skip(f"the Python launcher has no Python {core.PYTHON_MINIMUM} or later 3.14")
     assert _find_python().get("PYTHON") == probe.stdout.strip()
+
+
+# DEF-38: a start file double-clicked inside the zip runs alone from a temporary folder, so it
+# must say "extract the zip" before it downloads, installs or calls anything.
+STARTERS = ("ALGOGUARD.cmd", "SETUP_ALGOGUARD.cmd", "START_ALGOGUARD.cmd")
+NOT_UNZIPPED = "AlgoGuard is still inside its zip file"
+# Stands in for find_python.cmd: shows that the start file went on, then ends the whole run, so
+# the tests never look for, download or install a Python, nor open a window or a page.
+FIND_PYTHON_STUB = "@echo FIND_PYTHON_REACHED\r\n@exit 7\r\n"
+
+
+def needed_beside(text):
+    """The files a start file checks for beside it before it does anything else."""
+    match = re.search(r'^for %%f in \(([^)]+)\) do if not exist "%%f" goto not_unzipped\r?$',
+                      text, re.MULTILINE)
+    return match.group(1).split() if match else []
+
+
+def _zip_folder(tmp_path, starter, files):
+    """A folder like the one Windows runs a file from when it is opened inside the zip."""
+    folder = tmp_path / "Temp1_AlgoGuard-analyst.zip" / "AlgoGuard"
+    folder.mkdir(parents=True)
+    for name in (starter, *files):
+        if name == "find_python.cmd":
+            (folder / name).write_bytes(FIND_PYTHON_STUB.encode("ascii"))
+        else:
+            shutil.copy2(ROOT / name, folder / name)
+    return folder
+
+
+def _run(folder, starter):
+    return subprocess.run(["cmd", "/d", "/c", str(folder / starter)], stdin=subprocess.DEVNULL,
+                          capture_output=True, text=True, timeout=120)
+
+
+@pytest.mark.parametrize("starter", STARTERS)
+def test_each_start_file_first_checks_that_it_was_unzipped(starter):
+    needed = needed_beside((ROOT / starter).read_text(encoding="ascii"))
+    assert needed, f"{starter} does not check that it was unzipped"
+    assert all((ROOT / name).exists() for name in needed), needed
+    assert ("find_python.cmd" in needed) == (starter != "START_ALGOGUARD.cmd")
+    assert needed[-1] != "find_python.cmd"  # the "one file missing" test leaves the last out
+
+
+@windows_only
+@pytest.mark.parametrize("starter", STARTERS)
+@pytest.mark.parametrize("beside", ["nothing", "all but one"])
+def test_a_start_file_opened_inside_the_zip_says_to_extract_it(tmp_path, starter, beside):
+    needed = needed_beside((ROOT / starter).read_text(encoding="ascii"))
+    assert needed, f"{starter} does not check that it was unzipped"
+    folder = _zip_folder(tmp_path, starter, [] if beside == "nothing" else needed[:-1])
+    result = _run(folder, starter)
+    assert NOT_UNZIPPED in result.stdout, result.stdout + result.stderr
+    assert "Extract All" in result.stdout
+    assert result.returncode == 1
+    assert "FIND_PYTHON_REACHED" not in result.stdout
+    assert "Downloading" not in result.stdout and "is not recognized" not in result.stderr
+
+
+@windows_only
+@pytest.mark.parametrize("starter", STARTERS)
+def test_an_unzipped_start_file_goes_on(tmp_path, starter):
+    needed = needed_beside((ROOT / starter).read_text(encoding="ascii"))
+    assert needed, f"{starter} does not check that it was unzipped"
+    result = _run(_zip_folder(tmp_path, starter, needed), starter)
+    assert NOT_UNZIPPED not in result.stdout
+    if "find_python.cmd" in needed:
+        assert "FIND_PYTHON_REACHED" in result.stdout and result.returncode == 7
+    else:
+        assert "AlgoGuard is not set up yet" in result.stdout and result.returncode == 1

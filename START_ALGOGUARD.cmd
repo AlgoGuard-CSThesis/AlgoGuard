@@ -8,6 +8,8 @@ REM ---------------------------------------------------------------------
 setlocal
 cd /d "%~dp0"
 title AlgoGuard (close this window to stop AlgoGuard)
+REM Opened inside the zip, this file runs alone from a temporary folder (DEF-38).
+for %%f in (app.py config.py) do if not exist "%%f" goto not_unzipped
 
 if not exist "venv\Scripts\python.exe" (
     echo AlgoGuard is not set up yet. Run SETUP_ALGOGUARD.cmd first.
@@ -28,3 +30,12 @@ if errorlevel 1 (
 echo Starting AlgoGuard. Open the address above in your browser once "Running on" appears.
 venv\Scripts\python.exe app.py
 pause
+exit /b
+
+:not_unzipped
+echo AlgoGuard is still inside its zip file, or some of its files are missing, so it cannot
+echo start from here. Close this window. Right-click the AlgoGuard zip file and choose
+echo "Extract All...". Then open the extracted AlgoGuard folder and double-click ALGOGUARD.cmd
+echo there.
+pause
+exit /b 1

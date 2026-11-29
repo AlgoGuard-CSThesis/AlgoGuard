@@ -16,6 +16,8 @@ REM ---------------------------------------------------------------------
 setlocal
 cd /d "%~dp0"
 title AlgoGuard
+REM Opened inside the zip, this file runs alone from a temporary folder (DEF-38).
+for %%f in (find_python.cmd algoguard_launcher.pyw launcher_core.py requirements.txt app.py) do if not exist "%%f" goto not_unzipped
 set "PYTHON_URL=https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe"
 set "PYTHON_SHA256=92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965"
 set "PYTHON_PAGE=https://www.python.org/downloads/release/python-31410/"
@@ -122,5 +124,13 @@ echo %PYTHON_MINIMUM% or a later 3.14 release, 64-bit, with Tcl/Tk. Install Pyth
 echo %PYTHON_INSTALL% from the page that opens now with the default options, then double-click
 echo this file again.
 start "" "%PYTHON_PAGE%"
+pause
+exit /b 1
+
+:not_unzipped
+echo AlgoGuard is still inside its zip file, or some of its files are missing, so it cannot
+echo start from here. Close this window. Right-click the AlgoGuard zip file and choose
+echo "Extract All...". Then open the extracted AlgoGuard folder and double-click ALGOGUARD.cmd
+echo there.
 pause
 exit /b 1

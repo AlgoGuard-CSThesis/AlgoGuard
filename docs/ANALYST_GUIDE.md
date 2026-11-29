@@ -26,9 +26,10 @@ addresses, ports, sizes and timing. **Capture only on networks you are allowed t
 
 ## 2. Install (once per computer)
 
-1. Unzip the AlgoGuard package to a folder you own, for example `C:\AlgoGuard`. Do not run it
-   from a USB stick or a network drive. The zip holds one folder named `AlgoGuard`; the files
-   named below are inside it.
+1. Unzip the AlgoGuard package to a folder you own, for example `C:\AlgoGuard`: right-click the
+   zip file and choose **Extract All...**. Do not run it from a USB stick or a network drive,
+   nor from inside the zip: opened there, `ALGOGUARD.cmd` only says to extract the zip first.
+   The zip holds one folder named `AlgoGuard`; the files named below are inside it.
 2. Double-click **`ALGOGUARD.cmd`**. If the computer has a Python it can use (3.14.6 or a later
    3.14), the AlgoGuard window opens at once. If there is no Python 3.14, it asks
    `Install Python 3.14.10 and set up AlgoGuard now? [Y/N]`. Press **Y**:
@@ -280,6 +281,7 @@ Administrators also see:
 
 | What you see | What to do |
 |---|---|
+| `AlgoGuard is still inside its zip file, or some of its files are missing` | You opened `ALGOGUARD.cmd` inside the zip. Close the window, right-click the zip file, choose **Extract All...**, then double-click `ALGOGUARD.cmd` in the extracted `AlgoGuard` folder. If the folder was already extracted, extract the zip again: a file is missing. |
 | `AlgoGuard cannot start. This installation is not set up yet.` | Double-click `ALGOGUARD.cmd`, press **Set up**, then **Settings**, and enter the two values. |
 | `Settings problem: ...` | Press **Settings** in the AlgoGuard window and correct the value; the message names it. Common causes: the URL is not `https://`, or the key is not a `sb_publishable_` key. A wrong `ALGOGUARD_HOST` (it must be `127.0.0.1`) is fixed in the `.env` file itself. |
 | `AlgoGuard needs Python 3.14.6 or a later 3.14` or `Models need Python 3.14.6 or a later 3.14` | Delete the `venv` folder, then double-click `ALGOGUARD.cmd`: it offers to install Python 3.14.10 if no usable Python is found, and the window sets AlgoGuard up again (or run `SETUP_ALGOGUARD.cmd`). |

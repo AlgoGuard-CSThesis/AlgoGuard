@@ -10,6 +10,8 @@ REM ---------------------------------------------------------------------
 setlocal
 cd /d "%~dp0"
 title AlgoGuard setup
+REM Opened inside the zip, this file runs alone from a temporary folder (DEF-38).
+for %%f in (find_python.cmd requirements.txt requirements-model.lock config.py .env.example) do if not exist "%%f" goto not_unzipped
 call "%~dp0find_python.cmd"
 REM Usable: Python PYTHON_MINIMUM or a later release of the same series (3.14), as find_python.cmd.
 set "CHECK_VERSION=import sys; low = tuple(map(int, sys.argv[1].split('.'))); sys.exit(sys.version_info[:2] != low[:2] or sys.version_info[:3] < low)"
@@ -71,5 +73,13 @@ exit /b 0
 :failed
 echo.
 echo Setup did not finish.
+pause
+exit /b 1
+
+:not_unzipped
+echo AlgoGuard is still inside its zip file, or some of its files are missing, so it cannot
+echo be set up from here. Close this window. Right-click the AlgoGuard zip file and choose
+echo "Extract All...". Then open the extracted AlgoGuard folder and double-click ALGOGUARD.cmd
+echo there.
 pause
 exit /b 1

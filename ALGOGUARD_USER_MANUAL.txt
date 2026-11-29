@@ -123,8 +123,9 @@ authorized to monitor.
 
 The full steps are in docs/ANALYST_GUIDE.md. In short, on each computer:
 
-1. Unzip the package. It holds one folder named AlgoGuard. Double-click
-   ALGOGUARD.cmd inside it. AlgoGuard runs on Python 3.14.6 or a later 3.14
+1. Unzip the package first (right-click it, Extract All...); opened inside
+   the zip, ALGOGUARD.cmd only says to extract it. The package holds one
+   folder named AlgoGuard. Double-click ALGOGUARD.cmd inside it. AlgoGuard runs on Python 3.14.6 or a later 3.14
    release. If there is none, it offers to install Python 3.14.10: press Y,
    and it downloads the official installer from python.org, checks it is the
    genuine file and installs Python for your Windows account only (a Python
