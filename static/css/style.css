@@ -1101,3 +1101,359 @@ code {
         grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(125px, 0.75fr)) auto;
     }
 }
+
+/* Release 0.8: a left menu grouped by task (spec 2026-11-30 section 3), same colours. From
+   992 px it stays beside the page; narrower screens open it from the slim top bar. */
+:root {
+    --sidebar-width: 14rem;
+}
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid var(--line);
+    background: rgba(7, 16, 21, 0.94);
+    backdrop-filter: blur(14px);
+}
+
+.app-topbar .navbar-toggler {
+    padding: 0.2rem 0.55rem;
+    border-color: var(--line);
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.app-sidebar {
+    --bs-offcanvas-width: 17rem;
+    --bs-offcanvas-bg: var(--bg);
+    --bs-offcanvas-color: var(--text);
+    --bs-offcanvas-border-color: var(--line);
+}
+
+.app-sidebar .offcanvas-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.sidebar-brand {
+    display: none;
+}
+
+.nav-groups {
+    flex: 1 1 auto;
+}
+
+.nav-group-title {
+    margin: 0.9rem 0 0.2rem;
+    padding: 0 0.75rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nav-group-title:first-child {
+    margin-top: 0;
+}
+
+.app-nav .nav-groups .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.92rem;
+}
+
+.app-nav .nav-groups .nav-link.active {
+    color: var(--text);
+    background: rgba(34, 211, 238, 0.08);
+    box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.sidebar-footer {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+}
+
+.sidebar-footer .nav-admin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.35rem;
+    padding: 0 0.75rem;
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.sidebar-footer .nav-logout-button {
+    padding: 0.4rem 0.75rem;
+    color: var(--muted);
+}
+
+@media (min-width: 992px) {
+    .app-topbar {
+        display: none;
+    }
+
+    .app-nav {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1030;
+        width: var(--sidebar-width);
+        border-right: 1px solid var(--line);
+        background: rgba(7, 16, 21, 0.96);
+    }
+
+    .app-sidebar {
+        height: 100%;
+    }
+
+    .app-sidebar .offcanvas-body {
+        flex-grow: 1;
+        height: 100%;
+        padding: 1rem 0.75rem;
+        overflow-y: auto;
+    }
+
+    .sidebar-brand {
+        display: block;
+        padding: 0 0.5rem 0.25rem;
+    }
+
+    .page-shell {
+        min-height: 100vh;
+        margin-left: var(--sidebar-width);
+    }
+}
+
+/* Release 0.8: directions, addresses, grouped alerts and Block. */
+.mono {
+    font-family: Consolas, "Cascadia Mono", "Courier New", monospace;
+    font-size: 0.9em;
+}
+
+.status-badge.way-in {
+    border-color: rgba(242, 184, 75, 0.45);
+    color: var(--amber);
+    background: rgba(242, 184, 75, 0.08);
+}
+
+.status-badge.way-out {
+    border-color: rgba(34, 211, 238, 0.4);
+    color: var(--cyan);
+    background: rgba(34, 211, 238, 0.07);
+}
+
+.status-badge.trusted-badge {
+    border-color: rgba(15, 158, 144, 0.55);
+    color: #5fd3c6;
+    background: rgba(15, 158, 144, 0.12);
+}
+
+.address-link {
+    color: var(--text);
+    text-decoration: underline dotted rgba(141, 164, 174, 0.6);
+    text-underline-offset: 3px;
+}
+
+.address-link:hover,
+.address-link:focus {
+    color: var(--cyan);
+}
+
+.address-name {
+    color: var(--green);
+    font-weight: 600;
+}
+
+.address-title-name {
+    color: var(--green);
+    font-size: 0.65em;
+    font-weight: 600;
+}
+
+.endpoint-side,
+.scan-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.3rem;
+}
+
+.scan-note {
+    color: var(--amber);
+}
+
+.view-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.segmented {
+    display: inline-flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.segmented a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.8rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.segmented a + a {
+    border-left: 1px solid var(--line);
+}
+
+.segmented a:hover,
+.segmented a:focus {
+    color: var(--text);
+    background: rgba(34, 211, 238, 0.05);
+}
+
+.segmented a.active {
+    color: var(--text);
+    background: rgba(34, 211, 238, 0.1);
+    box-shadow: inset 0 -2px 0 var(--cyan);
+}
+
+.view-note {
+    margin-bottom: 0.75rem;
+}
+
+.filter-chip {
+    margin-bottom: 0.75rem;
+}
+
+.incident-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.filter-grid.filter-grid-addresses {
+    grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(150px, 0.8fr)) auto;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.panel-title {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.panel-heading-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.panel-heading-row .panel-title {
+    margin: 0;
+}
+
+.guide-block {
+    margin: 0.5rem 0;
+}
+
+.guide-what > summary {
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 1199px) {
+    .address-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .filter-grid.filter-grid-addresses {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Release 0.8 tidy-up (spec section 8): the same colours, quieter and denser. The page keeps its
+   corner glow without the grid lines; panels lose their heavy shadow; headings and table heads are
+   smaller, as on a console. */
+body {
+    background:
+        radial-gradient(circle at top left, rgba(34, 211, 238, 0.08), transparent 32rem),
+        var(--bg);
+}
+
+.page-heading {
+    align-items: center;
+    margin-bottom: 0.85rem;
+    padding: 0.25rem 0 0.85rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.page-heading h1 {
+    font-size: clamp(1.45rem, 2vw, 1.85rem);
+    font-weight: 700;
+}
+
+.page-heading .eyebrow {
+    margin-bottom: 0.2rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+}
+
+.page-heading .page-meta {
+    font-size: 0.9rem;
+}
+
+.panel,
+.upload-panel,
+.signal-panel {
+    box-shadow: none;
+}
+
+.filter-panel {
+    padding: 0.85rem 1rem;
+}
+
+.data-table > :not(caption) > * > * {
+    padding: 0.5rem 0.65rem;
+}
+
+.data-table thead th {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}

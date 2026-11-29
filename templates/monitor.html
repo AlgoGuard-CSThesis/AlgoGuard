@@ -244,6 +244,11 @@
     const canvas = document.getElementById("monitorChart");
     const CLOUD_MODE = {{ (config.CLOUD_MODE or False)|tojson }};
     // Short labels keep the feed within its panel; the title carries the meaning.
+    const DIRECTION_LABELS = {
+        incoming: ["Incoming", "way-in"],
+        outgoing: ["Outgoing", "way-out"],
+        passing: ["Between other devices", "score-none"],
+    };
     const PERSISTENCE_LABELS = {
         session_only: ["Session", "Classified only; not selected for storage"],
         in_memory: ["Memory", "In memory only - not yet saved"],
@@ -429,7 +434,26 @@
             const timeOnly = fullTimestamp.match(/^\d{4}-\d{2}-\d{2}[ T](\d{2}:\d{2}:\d{2})/);
             const timeCell = appendTextCell(timeOnly ? timeOnly[1] : fullTimestamp);
             if (timeOnly) { timeCell.title = fullTimestamp; }
-            appendTextCell(sourceLabel + " → " + destinationLabel, "feed-endpoints");
+            const endpointCell = appendTextCell(sourceLabel + " → " + destinationLabel,
+                "feed-endpoints mono");
+            // Release 0.8: which way the flow went, and this PC's name for the other side.
+            if (event.direction && DIRECTION_LABELS[event.direction]) {
+                const side = document.createElement("small");
+                side.className = "endpoint-side";
+                const badge = document.createElement("span");
+                const label = DIRECTION_LABELS[event.direction];
+                badge.className = "status-badge " + label[1];
+                badge.textContent = label[0] + (event.place ? " · "
+                    + (event.place === "network" ? "your network" : "internet") : "");
+                side.appendChild(badge);
+                if (event.remote_name) {
+                    const name = document.createElement("span");
+                    name.className = "address-name";
+                    name.textContent = String(event.remote_name);
+                    side.appendChild(name);
+                }
+                endpointCell.appendChild(side);
+            }
             appendTextCell(event.proto || "-");
             appendTextCell(event.service || "-");
 

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_direction.html" import address_label %}
+{% from "_node_scope.html" import node_select, scope_label %}
+
+{% block title %}Addresses | AlgoGuard{% endblock %}
+
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">Who Connected</p><h1>Addresses</h1><p class="page-meta">Every address that connected to {{ scope_label(scope) }}, or that it connected to, with what it did. Open an address to name it (Router, Printer, Reception PC), mark it trusted or block it. A trusted mark never hides an alert.</p></div></header>
+
+{% if not supported %}
+<section class="panel"><div class="empty-state"><i class="bi bi-cloud-arrow-up" aria-hidden="true"></i><h2>Needs the cloud's 0.8 update</h2><p>This page is built from the direction of each connection, which the cloud stores from release 0.8. Your administrator applies the update.</p></div></section>
+{% else %}
+<form class="panel filter-panel" method="get">
+    <div class="filter-grid filter-grid-addresses">
+        {{ node_select(scope) }}
+        <div><label class="form-label" for="period">Period</label><select class="form-select" id="period" name="period">{% for value, days in periods.items() %}<option value="{{ value }}"{% if period == value %} selected{% endif %}>{{ 'Last 24 hours' if days == 1 else 'Last %d days'|format(days) }}</option>{% endfor %}</select></div>
+        <div><label class="form-label" for="order">Order</label><select class="form-select" id="order" name="order"><option value="attacks"{% if order == 'attacks' %} selected{% endif %}>Most attacks first</option><option value="recent"{% if order == 'recent' %} selected{% endif %}>Most recent first</option></select></div>
+        <div class="filter-actions"><button class="btn btn-accent" type="submit"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Apply</button><a class="btn btn-outline-light" href="{{ url_for('addresses') }}">Clear</a></div>
+    </div>
+</form>
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table data-table align-middle mb-0 address-table">
+            <thead><tr><th>Address</th><th>Computer</th><th>Connections</th><th>Attacks</th><th>Open alerts</th><th>Types</th><th>Ports touched</th><th>First seen (UTC)</th><th>Last seen (UTC)</th></tr></thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ address_label(row.address, row.name, row.trusted, node=none if row.writable else row.node_id) }}<small>{{ 'Your network' if row.place == 'network' else 'Internet' }}{% if row.writable and row.address in blocked %} &middot; <span class="status-badge danger">Blocked</span>{% endif %}{% if not row.live %} &middot; replay only{% endif %}</small></td>
+                    <td>{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}</small></td>
+                    <td>{{ row.flows }}<small>{{ row.incoming }} in &middot; {{ row.outgoing }} out</small></td>
+                    <td>{% if row.attacks %}<strong>{{ row.attacks }}</strong>{% else %}0{% endif %}</td>
+                    <td>{{ row.open_alerts }}<small>of {{ row.alerts }}</small></td>
+                    <td>{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                    <td>{% if row.port_count %}{{ row.port_count }}<small class="mono">{{ row.ports[:5]|join(', ') }}{% if row.port_count > 5 %}, ...{% endif %}</small>{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                    <td class="text-nowrap">{{ row.first_seen }}</td>
+                    <td class="text-nowrap">{{ row.last_seen }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="9"><div class="empty-state"><i class="bi bi-geo-alt" aria-hidden="true"></i><h2>No addresses in this period</h2><p>Addresses appear here once flows recorded by 0.8, which know their direction, reach the cloud.</p></div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-bar">
+        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('addresses', offset=[offset - page_size, 0]|max, period=period, order=order, node=scope.value or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Previous</a>{% endif %}
+        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('addresses', offset=next_offset, period=period, order=order, node=scope.value or none) }}">Next <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% from "_attack_score.html" import attack_score %}
+{% from "_attack_type.html" import attack_type_label %}
+{% from "_direction.html" import block_button, direction_badge, unblock_button %}
+{% from "_response_guide.html" import response_guide %}
+
+{% block title %}{{ address }} | AlgoGuard{% endblock %}
+
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">Address</p><h1><span class="mono">{{ address }}</span>{% if entry.name %} <span class="address-title-name">{{ entry.name }}</span>{% endif %}</h1><p class="page-meta">{{ 'On your network' if place == 'network' else 'On the internet' }}{% if entry.trusted %} &middot; <span class="status-badge trusted-badge">Trusted</span>{% endif %}{% if blocked %} &middot; <span class="status-badge danger">Blocked on this PC</span>{% endif %}</p></div><a class="btn btn-outline-light" href="{{ url_for('addresses') }}"><i class="bi bi-arrow-left" aria-hidden="true"></i> Addresses</a></header>
+
+<div class="address-grid">
+    <section class="panel address-summary">
+        <h2 class="panel-title">What it did</h2>
+        {% if not supported %}
+        <p class="text-muted-soft">The cloud's 0.8 update is needed to count what an address did. Its alerts are listed below.</p>
+        {% elif summary %}
+        <div class="table-responsive">
+            <table class="table data-table align-middle mb-0">
+                <thead><tr><th>Computer</th><th>Connections</th><th>Attacks</th><th>Open alerts</th><th>Types</th><th>Ports touched</th><th>Seen (UTC)</th></tr></thead>
+                <tbody>
+                    {% for row in summary %}
+                    <tr>
+                        <td>{{ row.computer or 'Unknown computer' }}<small><code>{{ row.node_id[:8] }}</code>{% if row.writable %} &middot; this computer{% endif %}{% if not row.live %} &middot; replay only{% endif %}</small></td>
+                        <td>{{ row.flows }}<small>{{ row.incoming }} in &middot; {{ row.outgoing }} out</small></td>
+                        <td>{{ row.attacks }}</td>
+                        <td>{{ row.open_alerts }}<small>of {{ row.alerts }}</small></td>
+                        <td>{% if row.types %}{{ row.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                        <td>{% if row.port_count %}{{ row.port_count }}<small class="mono">{{ row.ports|join(', ') }}{% if row.port_count > row.ports|length %}, ...{% endif %}</small>{% if row.port_count >= scan_ports %}<small class="scan-note">A port scan looks like this</small>{% endif %}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                        <td class="text-nowrap">{{ row.first_seen }}<small>to {{ row.last_seen }}</small></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-muted-soft">No connection with a direction from or to this address has reached the cloud yet.</p>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Name it</h2>
+        <form class="address-name-form" method="post" action="{{ url_for('name_address', address=address) }}">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" type="text" id="name" name="name" maxlength="{{ name_length }}" value="{{ entry.name or '' }}" placeholder="For example Router, Printer or Reception PC">
+            <div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="trusted" name="trusted"{% if entry.trusted %} checked{% endif %}><label class="form-check-label" for="trusted">I know this device: mark it trusted</label></div>
+            <button class="btn btn-accent btn-sm mt-2" type="submit"><i class="bi bi-tag" aria-hidden="true"></i> Save</button>
+        </form>
+        <p class="page-meta mt-2">Names are kept on this PC only, because addresses on your network only mean something here. A trusted mark never hides an alert: a known device can still be infected.</p>
+    </section>
+
+    <section class="panel">
+        <h2 class="panel-title">Block on this PC</h2>
+        {% if not firewall_available %}
+        <p class="text-muted-soft">Blocking works on Windows only.</p>
+        {% elif blocked %}
+        <p>Blocked both ways in Windows Firewall on this PC.</p>
+        {{ unblock_button(address, small=false) }}
+        {% elif refusal %}
+        <p class="text-muted-soft">AlgoGuard will not block this address. {{ refusal }}</p>
+        {% else %}
+        {{ block_button(address, outgoing=local is not none and local.outgoing and not local.incoming, label='Block ' ~ address, small=false) }}
+        <p class="page-meta mt-2">AlgoGuard never blocks by itself. Windows asks for administrator permission, and you can undo it any time on the Blocked page.</p>
+        {% endif %}
+    </section>
+</div>
+
+<section class="panel">
+    <div class="panel-heading-row"><h2 class="panel-title">Recent alerts</h2><a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', view='list', direction='all', address=address, node=scope.value or none) }}"><i class="bi bi-list-ul" aria-hidden="true"></i> Review them on the Alerts page</a></div>
+    <div class="table-responsive">
+        <table class="table data-table align-middle mb-0">
+            <thead><tr><th>Alert</th><th>Computer</th><th>Detected (UTC)</th><th>Which way</th><th>Attack score</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for alert in alerts %}
+                <tr>
+                    <td><strong>#{{ alert.alert_id }}</strong></td>
+                    <td>{{ alert.computer or 'Unknown computer' }}<small><code>{{ alert.node_id[:8] }}</code>{% if alert.writable %} &middot; this computer{% endif %}</small></td>
+                    <td class="text-nowrap">{{ alert.detected_at }}</td>
+                    <td>{% if alert.direction %}{{ direction_badge(alert.direction, alert.place) }}{% else %}<span class="text-muted-soft" title="Recorded before 0.8">-</span>{% endif %}<small class="mono">{{ alert.source_ip }}{% if alert.source_port %}:{{ alert.source_port }}{% endif %} &rarr; {{ alert.destination_ip }}{% if alert.destination_port %}:{{ alert.destination_port }}{% endif %}</small></td>
+                    <td class="score-cell">{{ attack_score(alert.attack_probability, alert.attack_score_band, alert.severity_level) }}<div class="alert-type">{{ attack_type_label(alert) }}</div>{% if alert.guide %}{{ response_guide(alert.guide) }}{% endif %}</td>
+                    <td><span class="status-badge review-{{ (alert.alert_status or 'unknown')|lower }}">{{ alert.alert_status }}</span></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts for this address</h2></div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

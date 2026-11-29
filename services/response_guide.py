@@ -142,13 +142,15 @@ def _first_step(direction, where, remote, command) -> str:
 
 
 def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_ip=None,
-          cloud: frozenset | None = frozenset(), direction=None, live=None, book_entry=None):
+          cloud: frozenset | None = frozenset(), direction=None, live=None, book_entry=None,
+          blockable=True):
     """The response guide for one Attack.
 
     ``cloud`` is ``cloud_addresses(...)``: an address in it never gets a command, and ``None``
     (unknown) means no command at all. Release 0.8: with an ``incoming`` or ``outgoing``
     ``direction`` the remote address is the one to act on; ``live`` False (a replay or a manual
-    entry) never gets a command; ``book_entry`` is this PC's name and trusted mark for it.
+    entry) never gets a command; ``book_entry`` is this PC's name and trusted mark for it;
+    ``blockable`` False (Block refuses it, or the alert is another computer's) offers no Block.
     """
     typed = attack_type in LEVEL_OF
     level = LEVEL_OF[attack_type] if typed else 2
@@ -160,8 +162,8 @@ def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_i
     where = place(remote) if remote else None
     command = None
     if remote:
-        if (level < 3 and live is not False and _device_address(remote) and cloud is not None
-                and remote not in cloud):
+        if (level < 3 and blockable and live is not False and _device_address(remote)
+                and cloud is not None and remote not in cloud):
             block, unblock = firewall_commands(remote)
             command = {"address": remote, "block": block, "unblock": unblock}
         if level < 3:

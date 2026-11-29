@@ -155,6 +155,10 @@ def _matches(row, column, operator, value):
     if operator == "in":
         options = {_unquote(item) for item in _split_top(value.strip("()"))}
         return actual is not None and str(actual) in options
+    if operator == "is":
+        if value != "null":
+            raise Refusal(400, "unsupported operator")
+        return actual is None
     if operator in ("gte", "lte"):
         if actual is None:
             return False

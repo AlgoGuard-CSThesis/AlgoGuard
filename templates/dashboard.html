@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% from "_attack_type.html" import attack_type_label %}
+{% from "_direction.html" import direction_badge %}
 
 {% block title %}AlgoGuard Dashboard{% endblock %}
 {% block body_class %}dashboard-body{% endblock %}
@@ -189,7 +190,7 @@
                         <span class="event-mark danger" aria-hidden="true"><i class="bi bi-exclamation-triangle-fill"></i></span>
                         <div>
                             <strong>{% if alert.attack_score_band and alert.attack_probability is not none %}{{ alert.attack_score_band }} attack score &middot; {{ '%.1f'|format(alert.attack_probability * 100) }}%{% else %}Not scored &middot; legacy {{ alert.severity_level }} severity{% endif %}{% if config.CLOUD_MODE %} {{ attack_type_label(alert) }}{% endif %}</strong>
-                            <small>{{ alert.detected_at }} UTC &middot; {% if alert.source_ip and alert.source_ip != 'manual' %}{{ alert.source_ip }} &rarr; {{ alert.destination_ip or '-' }}{% else %}{{ alert.model_name or 'Unknown model' }}{% endif %}</small>
+                            <small>{{ alert.detected_at }} UTC &middot; {% if alert.source_ip and alert.source_ip != 'manual' %}<span class="mono">{{ alert.source_ip }} &rarr; {{ alert.destination_ip or '-' }}</span>{% if alert.direction %} {{ direction_badge(alert.direction) }}{% endif %}{% else %}{{ alert.model_name or 'Unknown model' }}{% endif %}</small>
                         </div>
                         <span class="status-badge review-{{ (alert.alert_status or 'unknown')|lower }}">{{ alert.alert_status }}</span>
                     </div>

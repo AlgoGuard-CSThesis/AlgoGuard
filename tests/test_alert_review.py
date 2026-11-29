@@ -152,7 +152,8 @@ def test_cloud_alert_severity_and_review_go_through_row_level_security(cloud):
     alert, result = synced_attack(cloud, client)
     assert alert["severity_level"] == severity_for_confidence(result["confidence"])
 
-    page = client.get("/alerts").get_data(as_text=True)
+    # Release 0.8: a manual prediction has no direction, so it is listed under Each alert, All.
+    page = client.get("/alerts?view=list&direction=all").get_data(as_text=True)
     assert f'action="/alerts/{alert["alert_id"]}/status"' in page
     assert 'form="reportForm"' in page and 'id="reportForm"' in page
 
@@ -168,9 +169,11 @@ def test_cloud_alert_severity_and_review_go_through_row_level_security(cloud):
                       if row.get("action") == "alert_status_changed"])
 
     row_form = f'action="/alerts/{alert["alert_id"]}/status"'
-    listed = client.get("/alerts?alert_status=Resolved").get_data(as_text=True)
+    listed = client.get("/alerts?alert_status=Resolved&view=list&direction=all").get_data(
+        as_text=True)
     assert row_form in listed and "review-resolved" in listed
-    assert row_form not in client.get("/alerts?alert_status=Open").get_data(as_text=True)
+    assert row_form not in client.get("/alerts?alert_status=Open&view=list&direction=all"
+                                      ).get_data(as_text=True)
 
 
 def test_cloud_alert_review_refuses_hidden_alerts_and_unknown_states(cloud):

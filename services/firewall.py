@@ -101,6 +101,12 @@ class Firewall:
 
     # -- reading -------------------------------------------------------------------------------
 
+    def warm(self):
+        """Read the rules and the protected addresses once, so the first page is quick."""
+        if self.available:
+            self.blocked()
+            self._protected_addresses()
+
     def blocked(self) -> list[dict]:
         """AlgoGuard's block rules, one entry per address, read at most every 30 seconds."""
         if not self.available:

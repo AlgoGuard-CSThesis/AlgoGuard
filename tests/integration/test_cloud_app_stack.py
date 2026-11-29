@@ -148,8 +148,11 @@ def test_cloud_app_end_to_end_on_the_local_stack(cloud, local_stack, local_http,
                    (attack["event_uuid"],))[0][0]
     assert synced["alert_id"] == str(alert_id)
 
-    # Alerts, reports, logs, nodes, and accounts pages through the Data API.
-    page = client.get("/alerts").get_data(as_text=True)
+    # Alerts, reports, logs, nodes, and accounts pages through the Data API. A manual prediction
+    # has no direction (release 0.8), so it is listed one by one under All, and the default
+    # grouped view says alerts without a direction exist.
+    assert "alerts without a direction" in client.get("/alerts").get_data(as_text=True)
+    page = client.get("/alerts?view=list&direction=all").get_data(as_text=True)
     assert f'value="{alert_id}"' in page
     request_id = page.split('name="request_id" value="', 1)[1].split('"', 1)[0]
     created = client.post("/reports", data={"_csrf_token": client.csrf, "request_id": request_id,

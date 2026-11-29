@@ -257,6 +257,9 @@ class CloudRepository:
         for name, value in (filters or {}).items():
             if name not in FILTERS:
                 raise RepositoryError("validation")
+            if value is None and name == "direction":
+                params[name] = "is.null"  # release 0.8: alerts recorded without a direction
+                continue
             if isinstance(value, (list, tuple)):
                 if (
                     name not in ID_FILTERS

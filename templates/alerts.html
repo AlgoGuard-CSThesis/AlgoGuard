@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_attack_score.html" import attack_score, attack_score_note %}
 {% from "_attack_type.html" import attack_type_label %}
+{% from "_direction.html" import address_label, direction_badge %}
 {% from "_node_scope.html" import node_select, received, scope_label %}
 {% from "_response_guide.html" import response_guide %}
 
@@ -11,18 +12,47 @@
     {{ ip or '-' }}{% if port is defined and port %}:{{ port }}{% endif %}
 {%- endmacro %}
 
+{# The same Alerts page with one choice changed; every other choice is kept. #}
+{% macro alerts_url(view_=none, direction_=none, address_=false) -%}
+{{ url_for('alert_history', view=view_ or view, direction=direction_ or direction, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none, address=(address if address_ is false else address_) or none) }}
+{%- endmacro %}
+
+{# The choices a review form carries back, so the page returns as it was. #}
+{% macro kept_fields() -%}
+<input type="hidden" name="offset" value="{{ offset }}"><input type="hidden" name="filter" value="{{ alert_status }}"><input type="hidden" name="node" value="{{ scope.value }}"><input type="hidden" name="date_from" value="{{ dates.date_from }}"><input type="hidden" name="date_to" value="{{ dates.date_to }}"><input type="hidden" name="attack_type" value="{{ attack_type }}"><input type="hidden" name="view" value="{{ view }}"><input type="hidden" name="direction" value="{{ direction }}"><input type="hidden" name="address" value="{{ address }}">
+{%- endmacro %}
+
 {% block content %}
-<header class="page-heading"><div><p class="eyebrow">Anomaly Records</p><h1>Alert History</h1><p class="page-meta">{% if config.CLOUD_MODE %}{{ alerts|length }} alert{{ '' if alerts|length == 1 else 's' }} on this page, newest first, from {{ scope_label(scope) }}{% else %}{{ alerts|length }} most recent alert{{ '' if alerts|length == 1 else 's' }}{% endif %} &middot; acknowledge an alert when you start looking into it, resolve it when it is handled</p><p class="page-meta">{{ attack_score_note() }}</p></div><a class="btn btn-outline-light" href="{{ url_for('simulation_demo') }}"><i class="bi bi-activity" aria-hidden="true"></i> Prediction</a></header>
+<header class="page-heading"><div><p class="eyebrow">Anomaly Records</p><h1>Alert History</h1><p class="page-meta">{% if config.CLOUD_MODE %}{% if view == 'grouped' %}{{ incidents|length }} group{{ '' if incidents|length == 1 else 's' }} of alerts on this page, newest first, from {{ scope_label(scope) }}{% else %}{{ alerts|length }} alert{{ '' if alerts|length == 1 else 's' }} on this page, newest first, from {{ scope_label(scope) }}{% endif %}{% else %}{{ alerts|length }} most recent alert{{ '' if alerts|length == 1 else 's' }}{% endif %} &middot; acknowledge an alert when you start looking into it, resolve it when it is handled</p><p class="page-meta">{{ attack_score_note() }}</p></div><a class="btn btn-outline-light" href="{{ url_for('simulation_demo') }}"><i class="bi bi-activity" aria-hidden="true"></i> Prediction</a></header>
 
 {% if config.CLOUD_MODE %}
+{% if directions_supported %}
+<div class="view-bar">
+    <nav class="segmented" aria-label="Which way">
+        <a class="{{ 'active' if direction == 'incoming' else '' }}" href="{{ alerts_url(direction_='incoming') }}"{% if direction == 'incoming' %} aria-current="true"{% endif %}><i class="bi bi-box-arrow-in-down-right" aria-hidden="true"></i> Incoming</a>
+        <a class="{{ 'active' if direction == 'outgoing' else '' }}" href="{{ alerts_url(direction_='outgoing') }}"{% if direction == 'outgoing' %} aria-current="true"{% endif %}><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Outgoing</a>
+        <a class="{{ 'active' if direction == 'all' else '' }}" href="{{ alerts_url(direction_='all') }}"{% if direction == 'all' %} aria-current="true"{% endif %}>All</a>
+    </nav>
+    <nav class="segmented" aria-label="How alerts are shown">
+        <a class="{{ 'active' if view == 'grouped' else '' }}" href="{{ alerts_url(view_='grouped', address_='') }}"{% if view == 'grouped' %} aria-current="true"{% endif %}><i class="bi bi-collection" aria-hidden="true"></i> Grouped by address</a>
+        <a class="{{ 'active' if view == 'list' else '' }}" href="{{ alerts_url(view_='list') }}"{% if view == 'list' %} aria-current="true"{% endif %}><i class="bi bi-list-ul" aria-hidden="true"></i> Each alert</a>
+    </nav>
+</div>
+{% if direction == 'incoming' %}<p class="page-meta view-note">Outgoing alerts (this PC connecting out, mostly normal browsing) are under Outgoing.</p>{% elif direction == 'outgoing' %}<p class="page-meta view-note">Most outgoing alerts are false alarms from normal browsing. Look at incoming alerts first.</p>{% endif %}
+{% if undirected %}<div class="alert alert-info undirected-note" role="status"><i class="bi bi-info-circle" aria-hidden="true"></i> There are also alerts without a direction: recorded before 0.8, or by Manual Prediction. This tab does not show them. <a href="{{ alerts_url(view_='list', direction_='all') }}">Show them under Each alert, All</a>.</div>{% endif %}
+{% else %}
+<p class="page-meta view-note">Incoming and outgoing tabs and grouping need the cloud's 0.8 update, so this list shows every alert. Your administrator applies it.</p>
+{% endif %}
+{% if address %}<p class="filter-chip">Showing alerts for {{ address_label(address) }} &middot; <a href="{{ alerts_url(address_='') }}">Show every address</a></p>{% endif %}
 <form class="panel filter-panel" method="get">
+    <input type="hidden" name="view" value="{{ view }}"><input type="hidden" name="direction" value="{{ direction }}">{% if address %}<input type="hidden" name="address" value="{{ address }}">{% endif %}
     <div class="filter-grid filter-grid-alerts">
         {{ node_select(scope) }}
         <div><label class="form-label" for="date_from">From (UTC)</label><input class="form-control" type="date" id="date_from" name="date_from" value="{{ dates.date_from }}"></div>
         <div><label class="form-label" for="date_to">To (UTC)</label><input class="form-control" type="date" id="date_to" name="date_to" value="{{ dates.date_to }}"></div>
         <div><label class="form-label" for="alert_status">Status</label><select class="form-select" id="alert_status" name="alert_status"><option value="">All statuses</option>{% for option in alert_statuses %}<option value="{{ option }}"{% if alert_status == option %} selected{% endif %}>{{ option }}</option>{% endfor %}</select></div>
         <div><label class="form-label" for="attack_type">Type</label><select class="form-select" id="attack_type" name="attack_type"><option value="">All types</option>{% for option in attack_type_options %}<option value="{{ option }}"{% if attack_type == option %} selected{% endif %}>{{ 'Type unclear' if option == 'Unclear' else option }}</option>{% endfor %}</select></div>
-        <div class="filter-actions"><button class="btn btn-accent" type="submit"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Apply</button><a class="btn btn-outline-light" href="{{ url_for('alert_history') }}">Clear</a></div>
+        <div class="filter-actions"><button class="btn btn-accent" type="submit"><i class="bi bi-funnel-fill" aria-hidden="true"></i> Apply</button><a class="btn btn-outline-light" href="{{ url_for('alert_history', view=view, direction=direction) }}">Clear</a></div>
     </div>
 </form>
 {# Report selection uses form= attributes, so each row can carry its own review form. #}
@@ -31,6 +61,9 @@
     <input type="hidden" name="request_id" value="{{ report_request_id }}">
 </form>
 {% endif %}
+{% if config.CLOUD_MODE and view == 'grouped' %}
+{% include "_incidents.html" %}
+{% else %}
 <section class="panel">
     <div class="table-responsive">
         <table class="table data-table align-middle mb-0 alert-table">
@@ -44,7 +77,7 @@
                     <td><strong>#{{ alert.alert_id }}</strong></td>
                     {% if config.CLOUD_MODE %}<td>{{ alert.computer or 'Unknown computer' }}<small><code>{{ alert.node_id[:8] }}</code>{% if alert.node_id == node_id %} &middot; this computer{% endif %}</small></td>{% endif %}
                     <td class="text-nowrap">{{ alert.detected_at }}{% if config.CLOUD_MODE %}{{ received(alert) }}{% endif %}</td>
-                    <td class="feed-endpoints">{% if alert.source_ip and alert.source_ip != 'manual' %}{{ endpoint(alert.source_ip, alert.source_port) }} &rarr; {{ endpoint(alert.destination_ip, alert.destination_port) }}{% else %}<span class="text-muted-soft" title="Manual predictions have no network endpoints">Manual entry</span>{% endif %}</td>
+                    <td class="feed-endpoints">{% if alert.source_ip and alert.source_ip != 'manual' %}<span class="mono">{{ endpoint(alert.source_ip, alert.source_port) }} &rarr; {{ endpoint(alert.destination_ip, alert.destination_port) }}</span>{% if alert.direction %}<small class="endpoint-side">{{ direction_badge(alert.direction, alert.place) }}{% if alert.remote %} {{ address_label(alert.remote, alert.name, alert.trusted, node=none if alert.writable else alert.node_id) }}{% endif %}</small>{% endif %}{% else %}<span class="text-muted-soft" title="Manual predictions have no network endpoints">Manual entry</span>{% endif %}</td>
                     {# Every alert is an Attack verdict, so the cell names the model that made it. #}
                     <td>#{{ alert.prediction_id }}<small>{{ alert.model_name or 'Legacy model' }}</small></td>
                     <td>{{ '%.2f%%'|format(alert.confidence_score) if alert.confidence_score is not none else 'N/A' }}</td>
@@ -55,7 +88,7 @@
                         {% if config.CLOUD_MODE and not alert.writable %}<span class="text-muted-soft" title="Review this alert on the computer that recorded it">View only</span>{% else %}
                         <form class="inline-form" method="post" action="{{ url_for('update_alert', alert_id=alert.alert_id) }}">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-                            {% if config.CLOUD_MODE %}<input type="hidden" name="offset" value="{{ offset }}"><input type="hidden" name="filter" value="{{ alert_status }}"><input type="hidden" name="node" value="{{ scope.value }}"><input type="hidden" name="date_from" value="{{ dates.date_from }}"><input type="hidden" name="date_to" value="{{ dates.date_to }}"><input type="hidden" name="attack_type" value="{{ attack_type }}">{% endif %}
+                            {% if config.CLOUD_MODE %}{{ kept_fields() }}{% endif %}
                             {% if not reviewed %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Acknowledged" aria-label="Acknowledge alert {{ alert.alert_id }}">Acknowledge</button>{% endif %}
                             {% if alert.alert_status != 'Resolved' %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Resolved" aria-label="Resolve alert {{ alert.alert_id }}">Resolve</button>{% else %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Open" aria-label="Reopen alert {{ alert.alert_id }}">Reopen</button>{% endif %}
                         </form>
@@ -64,7 +97,7 @@
                     <td class="description-cell">{{ alert.description }}</td>
                 </tr>
                 {% else %}
-                <tr><td colspan="{{ 11 if config.CLOUD_MODE else 9 }}"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2>{% if config.CLOUD_MODE %}<p>Alerts appear here after their records upload. Queued records are shown on the dashboard.</p>{% endif %}</div></td></tr>
+                <tr><td colspan="{{ 11 if config.CLOUD_MODE else 9 }}"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2>{% if config.CLOUD_MODE %}<p>{% if directions_supported and direction != 'all' %}No {{ direction }} alerts match. Other alerts may be under All.{% else %}Alerts appear here after their records upload. Queued records are shown on the dashboard.{% endif %}</p>{% endif %}</div></td></tr>
                 {% endfor %}
             </tbody>
         </table>
@@ -72,9 +105,10 @@
     {% if config.CLOUD_MODE %}
     <div class="pagination-bar">
         <button class="btn btn-accent btn-sm" type="submit" form="reportForm"{% if not alerts %} disabled{% endif %}><i class="bi bi-file-earmark-plus" aria-hidden="true"></i> Create report from selected</button>
-        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=[offset - page_size, 0]|max, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Newer</a>{% endif %}
-        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=next_offset, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}">Older <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=[offset - page_size, 0]|max, view=view, direction=direction, address=address or none, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Newer</a>{% endif %}
+        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=next_offset, view=view, direction=direction, address=address or none, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}">Older <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
     </div>
     {% endif %}
 </section>
+{% endif %}
 {% endblock %}
