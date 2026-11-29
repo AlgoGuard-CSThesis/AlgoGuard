@@ -32,6 +32,7 @@ from services import live_monitor_service as legacy
 from services.alert_policy import attack_score_fields, severity_for_confidence
 from services.attack_types import TYPE_FIELDS, UNAVAILABLE, load_type_part
 from services.inference_worker import LiveScorer
+from services.network_side import REPLAY_PC, direction, place, remote_address, this_pc_addresses
 from services.scoring_service import score_batch
 from services.traffic_source_service import (
     LiveCaptureSource,
@@ -49,6 +50,7 @@ TRACKED_UPDATES = 50
 SCORE_SUPPORT_RECHECK_SECONDS = 300.0
 _SCORE_SUPPORT = {}  # project URL -> (supported, monotonic time of the check)
 _TYPE_SUPPORT = {}  # the same for the release 0.7 attack-type columns
+_DIRECTION_SUPPORT = {}  # the same for the release 0.8 direction column
 
 
 def _utc_iso():
@@ -100,8 +102,23 @@ def attack_types_supported(repo):
     return supported
 
 
+def directions_supported(repo):
+    """Whether uploads may carry each flow's direction (release 0.8), cached like the type check."""
+    known = _DIRECTION_SUPPORT.get(repo.base_url)
+    now = time.monotonic()
+    if known and (known[0] or now - known[1] < SCORE_SUPPORT_RECHECK_SECONDS):
+        return known[0]
+    try:
+        supported = repo.directions_supported()
+    except RepositoryError:
+        return False
+    _DIRECTION_SUPPORT[repo.base_url] = (supported, now)
+    return supported
+
+
 def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=None,
-               include_scores=True, include_types=False):
+               include_scores=True, include_types=False, flow_direction=None,
+               include_directions=False):
     """One immutable store_flow_batch event; its UUID is fixed before any upload."""
     endpoints = endpoints or {}
     event_time = _utc_iso()
@@ -133,6 +150,8 @@ def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=
             "attack_probability", "attack_score_band", "score_band_policy")})
     if include_types and result.get("attack_type"):
         body["prediction"].update({key: result[key] for key in TYPE_FIELDS})
+    if include_directions and flow_direction:
+        body["traffic"]["direction"] = flow_direction
     if result["prediction"] == "Attack":
         body["alert"] = {
             "severity_level": severity_for_confidence(result["confidence"]),
@@ -192,6 +211,8 @@ class CloudMonitor:
         self.source = None
         self.context = None
         self.events = deque(maxlen=legacy.FEED_MAXLEN)
+        # Release 0.8: the name this PC's address book gives an address, for the feed.
+        self.address_name = lambda address: None
 
     # -- control -------------------------------------------------------------
 
@@ -514,6 +535,9 @@ class CloudMonitor:
         include_types = types is not None and attack_types_supported(repo)
         source_type = session["source_type"]
         source_tag = "live_capture" if source_type == "live" else "live_monitor"
+        # Release 0.8: directions are seen from this PC; a sample replay simulates one.
+        include_directions = directions_supported(repo)
+        session["replay_pc"] = REPLAY_PC if source_type == "csv" else None
 
         try:
             source = legacy._make_source(session, cancel_event=stop_event)
@@ -605,7 +629,7 @@ class CloudMonitor:
         return self._loop(session, stop_event, pause_event, repo.context, source, pipeline,
                           feature_columns, numeric_columns, defaults, deployment, source_tag,
                           include_scores=include_scores, scorer=scorer, types=types,
-                          include_types=include_types)
+                          include_types=include_types, include_directions=include_directions)
 
     def _check_authorization(self, session):
         identity = session["identity"]
@@ -634,8 +658,9 @@ class CloudMonitor:
 
     def _loop(self, session, stop_event, pause_event, context, source, pipeline, feature_columns,
               numeric_columns, defaults, deployment, source_tag, include_scores=True,
-              scorer=None, types=None, include_types=False):
+              scorer=None, types=None, include_types=False, include_directions=False):
         source_type = session["source_type"]
+        replay_pc = session.get("replay_pc")
         final_state = "completed"
         row_index = -1
         last_refresh = 0.0
@@ -695,9 +720,12 @@ class CloudMonitor:
                         **attack_score_fields(attack_score),
                         **(type_info or {}),
                     }
+                    local = frozenset({replay_pc}) if replay_pc else this_pc_addresses()
+                    way = direction(event_data.get("source_ip"),
+                                    event_data.get("destination_ip"), local)
                     event = flow_event(deployment, result, flow_row, source_tag,
                                        session["capture_id"], event_data, include_scores,
-                                       include_types)
+                                       include_types, way, include_directions)
                     if stop_event.is_set():
                         return "stopped"  # Never add work after the capture closed.
                     if legacy._should_persist(session["persist"], prediction):
@@ -706,7 +734,7 @@ class CloudMonitor:
                         outcome = {"event_uuid": event["event_uuid"],
                                    "persistence": "session_only"}
                     self._record(session, event, event_data, record, row_index, result, actual,
-                                 lag_ms, outcome, source)
+                                 lag_ms, outcome, source, way)
                 if source_ended:
                     break
                 if pacing and stop_event.wait(paced_interval):
@@ -721,7 +749,12 @@ class CloudMonitor:
         return final_state
 
     def _record(self, session, event, event_data, record, row_index, result, actual, lag_ms,
-                outcome, source):
+                outcome, source, way=None):
+        remote = remote_address(way, event_data.get("source_ip"), event_data.get("destination_ip"))
+        try:
+            remote_name = self.address_name(remote) if remote else None
+        except Exception:
+            remote_name = None  # display only; never stops a capture
         with self.lock:
             totals = session["totals"]
             persistence = outcome["persistence"]
@@ -772,6 +805,10 @@ class CloudMonitor:
                 "source_port": event_data.get("source_port"),
                 "destination_port": event_data.get("destination_port"),
                 "end_reason": event_data.get("end_reason"),
+                "direction": way,
+                "remote_ip": remote,
+                "place": place(remote) if remote else None,
+                "remote_name": remote_name,
                 "event_uuid": event["event_uuid"],
                 "persistence": persistence,
                 "reason": outcome.get("reason"),

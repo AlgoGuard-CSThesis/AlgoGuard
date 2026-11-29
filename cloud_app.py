@@ -54,8 +54,10 @@ from cloud_sync import SyncWorker, audit
 from model_delivery import ActiveModelStore
 from model_runtime import ModelDeliveryError, verify_manifest
 from node_enrollment import local_node_id
+from services.address_book import AddressBook
 from services.alert_policy import ALERT_STATUSES
 from services.attack_types import ATTACK_TYPES, TYPE_FIELDS, UNAVAILABLE, UNCLEAR, load_type_part
+from services.firewall import Firewall
 from services.live_monitor_service import get_options
 from services.password_policy import PASSWORD_RULE_TEXT, password_is_strong
 from services.response_guide import LEVEL_OF, cloud_addresses, guide
@@ -127,6 +129,9 @@ class CloudServices:
     sync: SyncWorker
     models: ActiveModelStore
     monitor: CloudMonitor
+    # Release 0.8: this PC's names for addresses, and its Windows Firewall blocks.
+    address_book: AddressBook
+    firewall: Firewall
 
     def close(self):
         self.monitor.shutdown()
@@ -144,7 +149,9 @@ def build_services(cfg):
     models = ActiveModelStore(state_dir / "models")
     monitor = CloudMonitor(auth, outbox, sync, models)
     sync.health = lambda context: node_health_report(context, outbox, models, monitor)
-    return CloudServices(node_id, auth, outbox, sync, models, monitor)
+    book = AddressBook(state_dir / "address-book.json")
+    monitor.address_name = lambda address: (book.get(address) or {}).get("name") or None
+    return CloudServices(node_id, auth, outbox, sync, models, monitor, book, Firewall())
 
 
 def node_health_report(context, outbox, models, monitor):
