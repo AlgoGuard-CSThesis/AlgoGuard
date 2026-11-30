@@ -22,6 +22,7 @@ from playwright.sync_api import (  # pyright: ignore[reportMissingImports]
 
 VIEWPORTS = {"desktop": {"width": 1366, "height": 768}, "phone": {"width": 390, "height": 844}}
 FADE_WAIT = 9.5  # seconds; a success message fades 8 seconds after the pointer leaves it
+SETTLE = 0.8  # seconds after a page loads, as visit() waits: the browser then fetches its icon
 
 
 def main():
@@ -142,12 +143,15 @@ def walk_addresses(page, visit):
 def check_messages_fade(page, base, viewport, role, output, pages, problems):
     """Release 0.8.2 in a real browser: a success message stays while the pointer is on it and
     fades once the pointer has left. Names the first address on Addresses, then removes the name
-    again (both answers are success messages)."""
+    again (both answers are success messages). Like visit(), it waits SETTLE seconds after each
+    page loads, so that no page is left while the browser still fetches its icon (DEF-45)."""
     page.goto(base + "/addresses?period=30", wait_until="load")
+    time.sleep(SETTLE)
     link = page.locator("a.address-link")
     if not link.count():
         return None
     page.goto(base + link.first.get_attribute("href"), wait_until="load")
+    time.sleep(SETTLE)
     page.fill("#name", "Walk check")
     page.click("form.address-name-form button[type=submit]")
     page.wait_for_load_state("load")
@@ -159,13 +163,16 @@ def check_messages_fade(page, base, viewport, role, output, pages, problems):
         message.first.hover()
         time.sleep(FADE_WAIT)
         result["held_while_pointed"] = message.count() == 1 and message.first.is_visible()
-        page.mouse.move(1, 1)  # the menu's corner, away from the message
+        size = page.viewport_size or {"width": 2, "height": 2}
+        # The far corner, away from the message and from the menu, which opens on hover.
+        page.mouse.move(size["width"] - 2, size["height"] - 2)
         time.sleep(FADE_WAIT)
         result["gone_after_leaving"] = message.count() == 0
     record(page, viewport, role, "address-message-faded", None, output, pages)
     page.fill("#name", "")
     page.click("form.address-name-form button[type=submit]")
     page.wait_for_load_state("load")
+    time.sleep(SETTLE)
     if not (result["shown"] and result["held_while_pointed"] and result["gone_after_leaving"]):
         problems.append({"viewport": viewport, "role": role, "kind": "message fading",
                          "text": json.dumps(result), "url": page.url})
