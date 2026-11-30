@@ -281,10 +281,32 @@ def compute_features(flow):
     }
 
 
+def _turned(flow):
+    """The same record read from its destination's side."""
+    return _FlowState(
+        src_ip=flow.dst_ip, dst_ip=flow.src_ip, src_port=flow.dst_port, dst_port=flow.src_port,
+        proto=flow.proto, first_ts=flow.first_ts, last_ts=flow.last_ts,
+        spkts=flow.dpkts, dpkts=flow.spkts, sbytes=flow.dbytes, dbytes=flow.sbytes,
+        src_intervals=flow.dst_intervals, dst_intervals=flow.src_intervals,
+        last_src_ts=flow.last_dst_ts, last_dst_ts=flow.last_src_ts,
+        saw_syn=flow.saw_syn, saw_fin=flow.saw_fin, saw_rst=flow.saw_rst,
+        saw_echo=flow.saw_echo, fin_forward=flow.fin_reverse, fin_reverse=flow.fin_forward,
+    )
+
+
 def _emit(flow, reason):
-    """Package one finished flow as the event the monitoring pipeline consumes."""
+    """Package one finished flow as the event the monitoring pipeline consumes.
+
+    The addresses and ports are the record's, from the side that started the connection, so
+    they give its direction. The features are what the detector reads: the same record, except
+    one in which the starter sent nothing (the other side's packets after a quiet spell, or in a
+    slice), which is read from the side that sent, because every record the detector was trained
+    on has at least one packet from its source (DEF-41). ``features_from_destination`` marks it.
+    """
+    from_destination = flow.spkts == 0 and flow.dpkts > 0
     return {
-        "features": compute_features(flow),
+        "features": compute_features(_turned(flow) if from_destination else flow),
+        "features_from_destination": from_destination,
         "source_ip": flow.src_ip,
         "destination_ip": flow.dst_ip,
         "source_port": flow.src_port,
@@ -502,11 +524,14 @@ class FlowTracker:
         """Count emitted flows and add their connection-history features, in emission order.
 
         UNSW-NB15 orders connections by their last packet; emission order follows it closely
-        (idle-timeout flows are reported up to one sweep late).
+        (idle-timeout flows are reported up to one sweep late). Each record is counted from the
+        side the detector reads it.
         """
         for event in events:
             features = event["features"]
             src, dst, service = event["source_ip"], event["destination_ip"], features["service"]
+            if event["features_from_destination"]:
+                src, dst = dst, src
             self._recent.append((src, dst, service))
             features["ct_dst_src_ltm"] = sum(1 for s, d, _ in self._recent if s == src and d == dst)
             features["ct_dst_ltm"] = sum(1 for _, d, _ in self._recent if d == dst)

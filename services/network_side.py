@@ -1,7 +1,8 @@
 """Which way a flow goes, seen from this PC (release 0.8, spec 2026-11-30 section 4.1).
 
-A flow's source is the side that sent its first packet (services/flow_tracker_service.py), so the
-side that started the connection. Seen from this PC that makes a flow:
+A flow's source is the side that started its connection (services/flow_tracker_service.py; from
+release 0.8.1 also after a quiet spell or mid-connection, DEF-41). Seen from this PC that makes a
+flow:
 
 * outgoing: this PC started it;
 * incoming: another device started it towards this PC, or sent it to everyone (a broadcast or

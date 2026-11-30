@@ -314,10 +314,13 @@ def test_active_timeout_slice_keeps_the_original_orientation():
     new_slice = emitted[1]
     assert new_slice["source_ip"] == CLIENT
     assert new_slice["source_port"] == 52104
-    assert new_slice["features"]["spkts"] == 0
-    assert new_slice["features"]["dpkts"] == 1
-    assert new_slice["features"]["dbytes"] == 1200
-    assert new_slice["features"]["sbytes"] == 0
+    # Only the server sent in the new slice, so the detector reads it from the server's side
+    # (DEF-41); the slice keeps the connection's addresses.
+    assert new_slice["features_from_destination"]
+    assert new_slice["features"]["spkts"] == 1
+    assert new_slice["features"]["sbytes"] == 1200
+    assert new_slice["features"]["dpkts"] == 0
+    assert new_slice["features"]["dbytes"] == 0
 
 
 def test_completed_connections_do_not_accumulate_drain_state():
@@ -377,6 +380,7 @@ def test_a_web_connection_open_before_the_capture_is_read_from_this_pc():
     ]) + tracker.flush()
     assert len(flows) == 1
     assert ends(flows[0]) == (CLIENT, 52300, SERVER, 443)
+    assert not flows[0]["features_from_destination"]
     assert counts(flows[0]) == (1, 52, 2, 2800)
     assert flows[0]["features"]["sinpkt"] == 0.0
     assert flows[0]["features"]["dinpkt"] == pytest.approx(100.0)
@@ -430,8 +434,43 @@ def test_a_registered_port_answering_a_temporary_port_is_the_server():
     tracker.add_packet(tcp_packet(1.0, SERVER, CLIENT, 8080, 50100, flags="PA", length=700))
     flows = tracker.flush()
     assert ends(flows[0]) == (CLIENT, 50100, SERVER, 8080)
-    assert counts(flows[0]) == (0, 0, 1, 700)
+    # Only the server sent, so the detector reads the record from the server's side.
+    assert flows[0]["features_from_destination"]
+    assert counts(flows[0]) == (1, 700, 0, 0)
     assert flows[0]["features"]["service"] == "http"
+
+
+def test_a_record_without_a_packet_from_its_starter_is_read_from_the_side_that_sent():
+    """DEF-41: every record the detector was trained on has a packet from its source, so a
+    record holding only the other side's packets (here the server's, after a quiet spell) is
+    read from the side that sent. Its addresses, and so its direction, stay the connection's."""
+    tracker = FlowTracker()
+    c2s = {"src": CLIENT, "dst": SERVER, "sport": 52310, "dport": 443}
+    s2c = {"src": SERVER, "dst": CLIENT, "sport": 443, "dport": 52310}
+    emitted = run_all(tracker, [
+        tcp_packet(1.00, flags="S", **c2s),
+        tcp_packet(1.02, flags="SA", **s2c),
+        tcp_packet(1.04, flags="PA", length=300, **c2s),
+    ])
+    later = 1.04 + IDLE_TIMEOUT_SECONDS + 5.0
+    emitted += run_all(tracker, [
+        tcp_packet(later, flags="PA", length=120, **s2c),
+        tcp_packet(later + 0.5, flags="PA", length=80, **s2c),
+    ])
+    emitted += tracker.flush()
+    first, leftover = emitted
+    assert not first["features_from_destination"]
+    assert ends(leftover) == (CLIENT, 52310, SERVER, 443)
+    assert leftover["features_from_destination"]
+    assert counts(leftover) == (2, 200, 0, 0)
+    assert leftover["features"]["sinpkt"] == pytest.approx(500.0)
+    assert leftover["features"]["dinpkt"] == 0.0
+    assert leftover["features"]["state"] == "INT"
+    # The connection counts follow the side the detector reads: read from the server, the
+    # leftover is the only record towards this PC among the two.
+    assert first["features"]["ct_dst_ltm"] == 1
+    assert leftover["features"]["ct_dst_ltm"] == 1
+    assert leftover["features"]["ct_dst_src_ltm"] == 1
 
 
 def test_a_syn_ack_seen_first_names_its_receiver_as_the_starter():

@@ -1,18 +1,20 @@
-"""DEF-41: three ways to read PC A's recorded browsing, side by side (TC4-11's recordings,
-deployment 5's bundle).
+"""DEF-41: ways to read PC A's recorded browsing, side by side (TC4-11's recordings, deployment
+5's bundle).
 
 * 0.8.0: each record from its first packet's sender (release 0.8.0's tracker, commit 6b0b7d3).
-* fix A (this branch): each record from the side that started its connection.
+* fix A: each record from the side that started its connection (the measured candidate, which
+  commit 2651970's tracker reproduces exactly).
 * fix B: as fix A, except a record in which the starter sent nothing (the other side's packets
   after a quiet spell) is read from the side that sent, as every record in UNSW-NB15 and in run
   13's training file has at least one packet from its source. Made here by turning such records
   round after the tracker and counting the connection features again.
-
-* fix C: the model reads fix B's records (each with a packet from its source), while the
+* fix C: the detector reads fix B's records (each with a packet from its source), while the
   direction and the addresses a person sees follow fix A (the side that started the connection).
+* this branch: its own tracker, which should give fix C.
 
-For each: records, records without a packet from their source, incoming records, this PC's own
-web connections counted as incoming, alerts, alerts on the Incoming tab, incidents.
+For each: records, records the detector reads without a packet from their source, incoming
+records, this PC's own web connections counted as incoming, alerts, alerts on the Incoming tab,
+incidents.
 
     venv\\Scripts\\python.exe test-results\\release_0_8_1\\def41_variants.py <DATA_FOLDER>
 
@@ -20,7 +22,6 @@ Read-only; writes def41_variants.json next to this file. Counts only, no address
 """
 
 import collections
-import copy
 import json
 import sys
 from pathlib import Path
@@ -30,38 +31,10 @@ sys.path.insert(0, str(HERE))
 
 import def41_fix_check as check  # noqa: E402
 
-from services.flow_tracker_service import CONNECTION_WINDOW, SERVICE_PORTS  # noqa: E402
 from services.network_side import direction, remote_address  # noqa: E402
 
 base = check.base
-SWAPS = check.SWAPS
-
-
-def fix_b(flows):
-    """Fix A's records, the ones without a packet from their starter turned to the sender, and
-    the connection counts made again over the final sides, in the same order."""
-    turned = []
-    for flow in flows:
-        flow = copy.deepcopy(flow)
-        features = flow["features"]
-        if features["spkts"] == 0 and features["dpkts"] > 0:
-            flow["source_ip"], flow["destination_ip"] = flow["destination_ip"], flow["source_ip"]
-            flow["source_port"], flow["destination_port"] = (flow["destination_port"],
-                                                             flow["source_port"])
-            for left, right in SWAPS:
-                features[left], features[right] = features[right], features[left]
-            features["service"] = (SERVICE_PORTS.get(flow["destination_port"])
-                                   or SERVICE_PORTS.get(flow["source_port"]) or "-")
-        turned.append(flow)
-    recent = collections.deque(maxlen=CONNECTION_WINDOW)
-    for flow in turned:
-        features = flow["features"]
-        src, dst, service = flow["source_ip"], flow["destination_ip"], features["service"]
-        recent.append((src, dst, service))
-        features["ct_dst_src_ltm"] = sum(1 for s, d, _ in recent if s == src and d == dst)
-        features["ct_dst_ltm"] = sum(1 for _, d, _ in recent if d == dst)
-        features["ct_srv_dst"] = sum(1 for _, d, sv in recent if d == dst and sv == service)
-    return turned
+fix_b = check.fix_b
 
 
 def summary(artifact, types_part, flows, pc, read=None):
@@ -107,17 +80,19 @@ def main():
         raise SystemExit(f"The bundle has no usable type part: {problem}")
     report = {}
     totals = {name: collections.Counter()
-              for name in ("release_0_8_0", "fix_a", "fix_b", "fix_c")}
+              for name in ("release_0_8_0", "fix_a", "fix_b", "fix_c", "this_branch")}
     for name in base.RECORDINGS:
         path = base.PROCESSED / name
         old = check.records(path, check.OLD.FlowTracker(), check.OLD.packet_info_from_scapy)
-        fixed = check.records(path, check.FlowTracker(), check.packet_info_from_scapy)
-        pc = base.this_pc(fixed)
-        read_b = fix_b(fixed)
+        read_a = check.fix_a(path)
+        mine = check.records(path, check.FlowTracker(), check.packet_info_from_scapy)
+        pc = base.this_pc(read_a)
+        read_b = fix_b(read_a)
         report[name] = {"release_0_8_0": summary(artifact, types_part, old, pc),
-                        "fix_a": summary(artifact, types_part, fixed, pc),
+                        "fix_a": summary(artifact, types_part, read_a, pc),
                         "fix_b": summary(artifact, types_part, read_b, pc),
-                        "fix_c": summary(artifact, types_part, fixed, pc, read=read_b)}
+                        "fix_c": summary(artifact, types_part, read_a, pc, read=read_b),
+                        "this_branch": summary(artifact, types_part, mine, pc)}
         for variant, counts in report[name].items():
             totals[variant].update(counts)
     output = {"bundle": str(base.BUNDLE.relative_to(base.DATA)), "recordings": report,

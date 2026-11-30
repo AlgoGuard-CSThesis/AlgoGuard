@@ -13,8 +13,9 @@ administrators only):
 A cloud app with an approved installation captures on the adapter that carries the route to the
 internet and saves every flow, while the test opens web sites over new connections whose local
 port it notes. It passes when every flow has a direction, every connection the test opened is
-outgoing to the internet, every stored flow carries its direction into the local stack, and
-Alerts, Addresses and an address seen live answer, with Block offered for that address. The
+outgoing to the internet, no flow from a web server's port to a temporary port here counts as
+incoming (DEF-41, release 0.8.1), every stored flow carries its direction into the local stack,
+and Alerts, Addresses and an address seen live answer, with Block offered for that address. The
 report keeps counts only: addresses seen on a real network are not test evidence.
 """
 
@@ -164,10 +165,10 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
                           + manifest["object_path"], headers=cloud["maintenance"])
 
     attacks = [event for event in flows if event["prediction"] == "Attack"]
-    # Incoming from the internet is rare behind a home router: a connection this PC started
-    # shows up so when the capture first sees it from the other side (it was open before the
-    # capture, or a long session was split into several flows). Its ports say which: a web
-    # server's port on the other side and a temporary port on this PC.
+    # Incoming from the internet is rare behind a home router. Release 0.8.0 counted a connection
+    # this PC started so when a record began with the other side's packet (open before the
+    # capture, or resumed after a quiet spell): a web server's port on the other side and a
+    # temporary port on this PC (DEF-41). From 0.8.1 every record keeps its connection's starter.
     from_internet = [event for event in flows
                      if event["direction"] == "incoming" and event["place"] == "internet"]
     report = {
@@ -212,6 +213,9 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
     assert set(report["by_direction"]) <= DIRECTIONS, report["by_direction"]
     assert len(opened) >= 10 and len(matched) >= len(opened) // 2, report
     assert len(right) == len(matched), report
+    own_seen_from_server = report["incoming_from_the_internet"][
+        "from_a_web_port_to_a_temporary_port_here"]
+    assert own_seen_from_server == 0, report  # DEF-41
     assert None not in stored_by_direction and set(stored_by_direction) <= DIRECTIONS, report
     assert sum(stored_by_direction.values()) == persisted, report
     assert all(status == 200 for status in pages.values()), pages

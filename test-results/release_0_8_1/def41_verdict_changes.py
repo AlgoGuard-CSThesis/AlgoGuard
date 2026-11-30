@@ -1,11 +1,10 @@
-"""DEF-41's fix: which records change verdict, and how they compare with what the model learned.
+"""DEF-41's fix A: which records change verdict, and how they compare with what the model learned.
 
-For TC4-11's four recordings, scores every record as release 0.8.0 reads it and as this branch
-reads it (deployment 5's bundle), and describes the records whose verdict changes: protocol,
-state, end reason, whether the record turned round, and whether it holds packets from only one
-side. It also counts, in run 13's training file (the active model's), the rows with no packet
-from one side, and how many of PC A's benign training rows 0.8.0's tracker orients from the
-answering side.
+For TC4-11's four recordings, scores every record as release 0.8.0 reads it and as fix A reads
+it (each record from the side that started its connection; deployment 5's bundle), and describes
+the records whose verdict changes: protocol, state, end reason, whether the record turned round,
+and whether it holds packets from only one side. It also counts, in run 13's training file (the
+active model's), the rows with no packet from one side.
 
     venv\\Scripts\\python.exe test-results\\release_0_8_1\\def41_verdict_changes.py <DATA_FOLDER>
 
@@ -78,7 +77,7 @@ def main():
     for name in base.RECORDINGS:
         path = base.PROCESSED / name
         old = check.records(path, check.OLD.FlowTracker(), check.OLD.packet_info_from_scapy)
-        fixed = check.records(path, check.FlowTracker(), check.packet_info_from_scapy)
+        fixed = check.fix_a(path)
         assert len(old) == len(fixed)
         before, after = scored(artifact, types_part, old), scored(artifact, types_part, fixed)
         for flow_old, flow_new, (was, _), (now, _) in zip(old, fixed, before, after):
