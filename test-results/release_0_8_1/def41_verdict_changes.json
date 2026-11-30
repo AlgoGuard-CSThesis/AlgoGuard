@@ -1,0 +1,91 @@
+{
+  "verdict_changes": [
+    {
+      "change": "normal_to_attack",
+      "proto": "tcp",
+      "state": "INT",
+      "end_reason": "idle_timeout",
+      "turned_round": true,
+      "packets": "no packet from the starter",
+      "records": 11
+    },
+    {
+      "change": "normal_to_attack",
+      "proto": "tcp",
+      "state": "INT",
+      "end_reason": "flush",
+      "turned_round": true,
+      "packets": "no packet from the starter",
+      "records": 4
+    },
+    {
+      "change": "attack_to_normal",
+      "proto": "tcp",
+      "state": "FIN",
+      "end_reason": "idle_timeout",
+      "turned_round": true,
+      "packets": "no packet from the starter",
+      "records": 3
+    },
+    {
+      "change": "normal_to_attack",
+      "proto": "udp",
+      "state": "CON",
+      "end_reason": "idle_timeout",
+      "turned_round": true,
+      "packets": "both sides",
+      "records": 2
+    },
+    {
+      "change": "normal_to_attack",
+      "proto": "tcp",
+      "state": "FIN",
+      "end_reason": "fin",
+      "turned_round": true,
+      "packets": "both sides",
+      "records": 1
+    },
+    {
+      "change": "attack_to_normal",
+      "proto": "tcp",
+      "state": "FIN",
+      "end_reason": "fin",
+      "turned_round": true,
+      "packets": "both sides",
+      "records": 1
+    }
+  ],
+  "alerts_among_turned_records": {
+    "0.8.0": 8,
+    "fixed": 22
+  },
+  "records_by_packets": {
+    "0.8.0": {
+      "both sides": 2153,
+      "no packet from the other side": 173
+    },
+    "fixed": {
+      "both sides": 2153,
+      "no packet from the other side": 102,
+      "no packet from the starter": 71
+    }
+  },
+  "alerts_by_packets": {
+    "0.8.0": {
+      "both sides": 106,
+      "no packet from the other side": 9
+    },
+    "fixed": {
+      "both sides": 108,
+      "no packet from the other side": 6,
+      "no packet from the starter": 15
+    }
+  },
+  "run13_training_file": {
+    "rows": 167082,
+    "rows_with_no_source_packet": 0,
+    "rows_with_no_destination_packet": 48448,
+    "normal_rows": 87466,
+    "normal_rows_with_no_source_packet": 0
+  }
+}

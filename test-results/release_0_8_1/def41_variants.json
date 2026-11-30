@@ -1,0 +1,215 @@
+{
+  "bundle": "saved_models\\attack_types_v1\\bundle_model_72.joblib",
+  "recordings": {
+    "run13/fresh_generator.pcap": {
+      "release_0_8_0": {
+        "records": 482,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 51,
+        "own_web_connections_counted_incoming": 33,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 17,
+        "incidents_on_incoming_tab": 2
+      },
+      "fix_a": {
+        "records": 482,
+        "records_the_model_reads_without_a_source_packet": 10,
+        "incoming_records": 18,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 23,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 18,
+        "incidents_on_incoming_tab": 2
+      },
+      "fix_b": {
+        "records": 482,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 28,
+        "own_web_connections_counted_incoming": 10,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 17,
+        "incidents_on_incoming_tab": 2
+      },
+      "fix_c": {
+        "records": 482,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 18,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 17,
+        "incidents_on_incoming_tab": 2
+      }
+    },
+    "run13/fresh_unseen.pcap": {
+      "release_0_8_0": {
+        "records": 655,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 71,
+        "own_web_connections_counted_incoming": 54,
+        "alerts": 27,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 26,
+        "incidents_on_incoming_tab": 2
+      },
+      "fix_a": {
+        "records": 655,
+        "records_the_model_reads_without_a_source_packet": 26,
+        "incoming_records": 17,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 31,
+        "alerts_on_incoming_tab": 0,
+        "incidents_all": 30,
+        "incidents_on_incoming_tab": 0
+      },
+      "fix_b": {
+        "records": 655,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 43,
+        "own_web_connections_counted_incoming": 26,
+        "alerts": 28,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 26,
+        "incidents_on_incoming_tab": 1
+      },
+      "fix_c": {
+        "records": 655,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 17,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 28,
+        "alerts_on_incoming_tab": 0,
+        "incidents_all": 26,
+        "incidents_on_incoming_tab": 0
+      }
+    },
+    "def19/final_browser.pcap": {
+      "release_0_8_0": {
+        "records": 502,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 75,
+        "own_web_connections_counted_incoming": 66,
+        "alerts": 17,
+        "alerts_on_incoming_tab": 0,
+        "incidents_all": 16,
+        "incidents_on_incoming_tab": 0
+      },
+      "fix_a": {
+        "records": 502,
+        "records_the_model_reads_without_a_source_packet": 11,
+        "incoming_records": 9,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 0,
+        "incidents_all": 19,
+        "incidents_on_incoming_tab": 0
+      },
+      "fix_b": {
+        "records": 502,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 20,
+        "own_web_connections_counted_incoming": 11,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 1,
+        "incidents_all": 19,
+        "incidents_on_incoming_tab": 1
+      },
+      "fix_c": {
+        "records": 502,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 9,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 21,
+        "alerts_on_incoming_tab": 0,
+        "incidents_all": 19,
+        "incidents_on_incoming_tab": 0
+      }
+    },
+    "def19/final_unseen.pcap": {
+      "release_0_8_0": {
+        "records": 687,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 92,
+        "own_web_connections_counted_incoming": 79,
+        "alerts": 50,
+        "alerts_on_incoming_tab": 8,
+        "incidents_all": 47,
+        "incidents_on_incoming_tab": 8
+      },
+      "fix_a": {
+        "records": 687,
+        "records_the_model_reads_without_a_source_packet": 24,
+        "incoming_records": 12,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 54,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 49,
+        "incidents_on_incoming_tab": 2
+      },
+      "fix_b": {
+        "records": 687,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 36,
+        "own_web_connections_counted_incoming": 24,
+        "alerts": 49,
+        "alerts_on_incoming_tab": 4,
+        "incidents_all": 46,
+        "incidents_on_incoming_tab": 4
+      },
+      "fix_c": {
+        "records": 687,
+        "records_the_model_reads_without_a_source_packet": 0,
+        "incoming_records": 12,
+        "own_web_connections_counted_incoming": 0,
+        "alerts": 49,
+        "alerts_on_incoming_tab": 2,
+        "incidents_all": 46,
+        "incidents_on_incoming_tab": 2
+      }
+    }
+  },
+  "total": {
+    "release_0_8_0": {
+      "records": 2326,
+      "records_the_model_reads_without_a_source_packet": 0,
+      "incoming_records": 289,
+      "own_web_connections_counted_incoming": 232,
+      "alerts": 115,
+      "alerts_on_incoming_tab": 12,
+      "incidents_all": 106,
+      "incidents_on_incoming_tab": 12
+    },
+    "fix_a": {
+      "records": 2326,
+      "records_the_model_reads_without_a_source_packet": 71,
+      "incoming_records": 56,
+      "own_web_connections_counted_incoming": 0,
+      "alerts": 129,
+      "alerts_on_incoming_tab": 4,
+      "incidents_all": 116,
+      "incidents_on_incoming_tab": 4
+    },
+    "fix_b": {
+      "records": 2326,
+      "records_the_model_reads_without_a_source_packet": 0,
+      "incoming_records": 127,
+      "own_web_connections_counted_incoming": 71,
+      "alerts": 119,
+      "alerts_on_incoming_tab": 9,
+      "incidents_all": 108,
+      "incidents_on_incoming_tab": 8
+    },
+    "fix_c": {
+      "records": 2326,
+      "records_the_model_reads_without_a_source_packet": 0,
+      "incoming_records": 56,
+      "own_web_connections_counted_incoming": 0,
+      "alerts": 119,
+      "alerts_on_incoming_tab": 4,
+      "incidents_all": 108,
+      "incidents_on_incoming_tab": 4
+    }
+  }
+}

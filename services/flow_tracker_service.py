@@ -16,6 +16,15 @@ mostly identify the lab's own hosts; a Windows PC sends with TTL 128, a value th
 dataset never contains, and models trained with TTLs flagged most benign live
 traffic as attacks (test-results/def_fixes_20261023/ttl_experiment.json).
 
+Every record is read from the side that started its connection, as UNSW-NB15's
+source is the side that opened the connection: the sender of a SYN, the receiver
+of a SYN-ACK, the side remembered from the connection's earlier records, or,
+when the record begins mid-connection, the side on the higher port (a service
+port answers a temporary one). Without those, the first packet's sender. A
+connection that goes quiet past the idle timeout often resumes with the server's
+packet, and one open before the capture begins the same way; both still read as
+this computer's connection (DEF-41).
+
 The tracker is deliberately independent of any capture library: it consumes
 lightweight :class:`PacketInfo` values, so unit tests can drive it with
 hand-made packets and both live capture and PCAP replay share one code path.
@@ -28,7 +37,7 @@ approximation is largest. The research workspace quantifies that gap before
 live verdicts are trusted.
 """
 
-from collections import deque
+from collections import OrderedDict, deque
 from dataclasses import dataclass, field
 
 IDLE_TIMEOUT_SECONDS = 15.0
@@ -44,6 +53,15 @@ CONNECTION_WINDOW = 100
 # Largest IP packet an Ethernet link carries; a bigger captured TCP packet is a
 # large-send buffer the network card splits into segments of this size.
 ETHERNET_MTU = 1500
+# Ports below this are well-known services; from this one up to the temporary range,
+# registered ones. Windows gives its own outgoing connections a temporary port of
+# 49152 or above (the IANA dynamic range).
+WELL_KNOWN_PORT_END = 1024
+TEMPORARY_PORT_START = 49152
+# Connections whose starter is remembered after their record ends, so one that goes
+# quiet and resumes keeps its side (DEF-41). The connections whose records began
+# longest ago are forgotten first; a few hours of browsing fit.
+STARTER_MEMORY = 8192
 
 CONNECTION_COUNT_COLUMNS = ("ct_dst_src_ltm", "ct_dst_ltm", "ct_srv_dst")
 FLOW_FEATURE_COLUMNS = (
@@ -97,7 +115,8 @@ class PacketInfo:
 
 @dataclass
 class _FlowState:
-    """Accumulators for one bidirectional flow keyed by its first packet's 5-tuple."""
+    """Accumulators for one bidirectional flow, keyed by its 5-tuple read from the side that
+    started the connection."""
 
     src_ip: str
     dst_ip: str
@@ -173,6 +192,24 @@ def packet_info_from_scapy(packet):
 def _service_for(flow):
     """Approximate the Bro service label from the better-known port of the pair."""
     return SERVICE_PORTS.get(flow.dst_port) or SERVICE_PORTS.get(flow.src_port) or "-"
+
+
+def _connection(info):
+    """One key for both directions of the connection a packet belongs to."""
+    one, other = (info.src_ip, info.src_port), (info.dst_ip, info.dst_port)
+    return (info.proto, one, other) if one <= other else (info.proto, other, one)
+
+
+def _port_hint(info):
+    """The side that started the connection of a record's first packet, read from the ports.
+
+    A well-known port answering a higher port, or a registered port answering a temporary one,
+    is a server's answer, so the receiver started the connection; otherwise the sender did.
+    """
+    if (info.src_port < WELL_KNOWN_PORT_END <= info.dst_port
+            or info.src_port < TEMPORARY_PORT_START <= info.dst_port):
+        return info.dst_ip, info.dst_port
+    return info.src_ip, info.src_port
 
 
 def _state_for(flow):
@@ -265,6 +302,7 @@ class FlowTracker:
     Flows end on TCP teardown (FIN or RST, held ``CLOSE_HOLD_SECONDS`` for packets still
     in flight), after ``idle_timeout`` seconds of silence, or in ``active_timeout``-second
     slices for long-lived flows so a large transfer is reported while it is still happening.
+    Each record is read from the side that started its connection (:meth:`_starter`).
     All timing is packet-timestamp driven.
     """
 
@@ -272,15 +310,38 @@ class FlowTracker:
         self,
         idle_timeout=IDLE_TIMEOUT_SECONDS,
         active_timeout=ACTIVE_TIMEOUT_SECONDS,
+        starter_memory=STARTER_MEMORY,
     ):
         self.idle_timeout = float(idle_timeout)
         self.active_timeout = float(active_timeout)
+        self.starter_memory = int(starter_memory)
         self._flows = {}
         self._closing = {}  # key -> (flow, end reason, hold deadline)
         self._draining = {}
+        self._starters = OrderedDict()  # connection -> (address, port) that started it
         self._recent = deque(maxlen=CONNECTION_WINDOW)
         self._last_sweep_ts = 0.0
         self.flows_emitted = 0
+
+    def _starter(self, info):
+        """The side that started the connection of a record whose first packet is ``info``:
+        the sender of a SYN, the receiver of a SYN-ACK, the side remembered from the
+        connection's earlier records, else the port hint (DEF-41)."""
+        connection = _connection(info)
+        flags = (info.tcp_flags or "") if info.proto == "tcp" else ""
+        if "S" in flags:
+            starter = (info.dst_ip, info.dst_port) if "A" in flags else (info.src_ip,
+                                                                          info.src_port)
+        else:
+            starter = self._starters.get(connection) or _port_hint(info)
+        self._remember(connection, starter)
+        return starter
+
+    def _remember(self, connection, starter):
+        self._starters[connection] = starter
+        self._starters.move_to_end(connection)
+        while len(self._starters) > self.starter_memory:
+            self._starters.popitem(last=False)
 
     def _lookup(self, info):
         forward = (info.src_ip, info.src_port, info.dst_ip, info.dst_port, info.proto)
@@ -324,14 +385,11 @@ class FlowTracker:
 
         # A 5-tuple reappearing after the idle timeout is a new flow: emit the
         # stale one instead of merging two conversations into a single record.
+        # The new record keeps the connection's starter (DEF-41).
         if flow is not None and (info.ts - flow.last_ts) >= self.idle_timeout:
             emitted.append(_emit(flow, "idle_timeout"))
             del self._flows[key]
             flow = None
-            key, is_forward = (
-                (info.src_ip, info.src_port, info.dst_ip, info.dst_port, info.proto),
-                True,
-            )
 
         if flow is not None and (info.ts - flow.first_ts) >= self.active_timeout:
             emitted.append(_emit(flow, "active_timeout"))
@@ -349,19 +407,25 @@ class FlowTracker:
                 last_ts=info.ts,
             )
             self._flows[key] = flow
+            self._remember(_connection(info), (flow.src_ip, flow.src_port))
 
         if flow is None:
+            sender = (info.src_ip, info.src_port)
+            is_forward = self._starter(info) == sender
+            if is_forward:
+                key = (info.src_ip, info.src_port, info.dst_ip, info.dst_port, info.proto)
+            else:
+                key = reverse_key
             flow = _FlowState(
-                src_ip=info.src_ip,
-                dst_ip=info.dst_ip,
-                src_port=info.src_port,
-                dst_port=info.dst_port,
+                src_ip=key[0],
+                dst_ip=key[2],
+                src_port=key[1],
+                dst_port=key[3],
                 proto=info.proto,
                 first_ts=info.ts,
                 last_ts=info.ts,
             )
             self._flows[key] = flow
-            is_forward = True
 
         self._add_to_flow(flow, info, is_forward)
 
@@ -491,6 +555,7 @@ class FlowTracker:
         self._closing.clear()
         self._flows.clear()
         self._draining.clear()
+        self._starters.clear()
         return self._count(remaining)
 
     @property
