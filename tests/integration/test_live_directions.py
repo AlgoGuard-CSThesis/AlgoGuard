@@ -13,8 +13,10 @@ administrators only):
 A cloud app with an approved installation captures on the adapter that carries the route to the
 internet and saves every flow, while the test opens web sites over new connections whose local
 port it notes. It passes when every flow has a direction, every connection the test opened is
-outgoing to the internet, every stored flow carries its direction into the local stack, and
-Alerts, Addresses and an address seen live answer, with Block offered for that address. The
+outgoing to the internet, no flow from a web server's port to a temporary port here counts as
+incoming (DEF-41, release 0.8.1), no flow starts from a multicast or broadcast address (DEF-42),
+every stored flow carries its direction into the local stack,
+and Alerts, Addresses and an address seen live answer, with Block offered for that address. The
 report keeps counts only: addresses seen on a real network are not test evidence.
 """
 
@@ -29,6 +31,7 @@ from pathlib import Path
 
 import pytest
 
+from services import network_side
 from services.network_side import this_pc_addresses
 from services.traffic_source_service import default_capture_interface, live_capture_available
 from tests.cloud_support import post_json, wait_for
@@ -145,13 +148,29 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
                  ("/alerts", "/alerts?view=list&direction=all", "/addresses",
                   "/addresses?period=30&order=recent")}
         mine = {(local, number): remote for local, number, remote in opened}
-        matched = [event for event in flows
-                   if (event["source_ip"], port(event["source_port"])) in mine
-                   or (event["destination_ip"], port(event["destination_port"])) in mine]
+
+        def connection(event):
+            """The noted local end of the test's connection a flow belongs to: TCP between that
+            end and its site's port 443, whichever side the record starts from. Matching the
+            local port alone also caught another flow that reused the port number (DEF-43)."""
+            if str(event["proto"]) != "tcp":
+                return None
+            ends = {(event["source_ip"], port(event["source_port"])),
+                    (event["destination_ip"], port(event["destination_port"]))}
+            for end in ends:
+                if end in mine and (mine[end], 443) in ends:
+                    return end
+            return None
+
+        matched = [event for event in flows if connection(event)]
+        on_a_test_port = [event for event in flows if not connection(event) and (
+            (event["source_ip"], port(event["source_port"])) in mine
+            or (event["destination_ip"], port(event["destination_port"])) in mine)]
         right = [event for event in matched
                  if event["direction"] == "outgoing" and event["place"] == "internet"
-                 and event["remote_ip"] == mine.get((event["source_ip"],
-                                                     port(event["source_port"])))]
+                 and (end := connection(event)) is not None
+                 and event["remote_ip"] == mine[end]]
+        otherwise = [event for event in matched if not any(event is item for item in right)]
         site = right[0]["remote_ip"] if right else None
         address_page = client.get(f"/addresses/{site}") if site else None
         address_html = address_page.get_data(as_text=True) if address_page else ""
@@ -164,12 +183,23 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
                           + manifest["object_path"], headers=cloud["maintenance"])
 
     attacks = [event for event in flows if event["prediction"] == "Attack"]
-    # Incoming from the internet is rare behind a home router: a connection this PC started
-    # shows up so when the capture first sees it from the other side (it was open before the
-    # capture, or a long session was split into several flows). Its ports say which: a web
-    # server's port on the other side and a temporary port on this PC.
+    # Incoming from the internet is rare behind a home router. Release 0.8.0 counted a connection
+    # this PC started so when a record began with the other side's packet (open before the
+    # capture, or resumed after a quiet spell): a web server's port on the other side and a
+    # temporary port on this PC (DEF-41). From 0.8.1 every record keeps its connection's starter.
     from_internet = [event for event in flows
                      if event["direction"] == "incoming" and event["place"] == "internet"]
+    # A multicast or broadcast address only receives, so no flow may start from one; between
+    # two other devices is rare on Wi-Fi, where only group traffic of other devices is seen.
+    broadcasts = network_side.broadcast_addresses()
+
+    def is_group(address):
+        parsed = network_side.parse(address)
+        return parsed is not None and (parsed.is_multicast or str(parsed) in broadcasts
+                                       or parsed == network_side.LIMITED_BROADCAST)
+
+    from_a_group = [event for event in flows if is_group(event["source_ip"])]
+    passing = [event for event in flows if event["direction"] == "passing"]
     report = {
         "seconds_browsing": seconds,
         "session_state": session["state"],
@@ -188,7 +218,14 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
             "to_a_service_port_here_below_1024": sum(
                 1 for event in from_internet if (port(event["destination_port"]) or 65535) < 1024),
         },
+        "flows_from_a_group_address": len(from_a_group),
+        "between_other_devices": {
+            "flows": len(passing),
+            "by_protocol": dict(Counter(str(event["proto"]) for event in passing)),
+            "to_a_group_address": sum(1 for event in passing if is_group(event["destination_ip"])),
+        },
         "this_pc_addresses": len(this_pc_addresses()),
+        "this_pc_broadcast_addresses": len(broadcasts),
         "alerts": len(attacks),
         "alerts_by_direction": dict(Counter(str(event["direction"]) for event in attacks)),
         "alerts_by_direction_and_place": dict(Counter(side(event) for event in attacks)),
@@ -197,6 +234,12 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
         "connection_failures": dict(Counter(failures)),
         "connections_found_in_capture": len(matched),
         "found_outgoing_to_the_internet": len(right),
+        "found_otherwise": dict(Counter(side(event) for event in otherwise)),
+        "other_flows_on_a_test_connection_port": {
+            "flows": len(on_a_test_port),
+            "by_protocol": dict(Counter(str(event["proto"]) for event in on_a_test_port)),
+            "by_direction_and_place": dict(Counter(side(event) for event in on_a_test_port)),
+        },
         "saved": persisted,
         "upload_states_when_seen": dict(Counter(str(event["persistence"]) for event in flows)),
         "stored_by_direction": {str(way): count for way, count in stored_by_direction.items()},
@@ -212,6 +255,10 @@ def test_live_capture_gives_every_flow_its_direction(cloud, local_stack, local_h
     assert set(report["by_direction"]) <= DIRECTIONS, report["by_direction"]
     assert len(opened) >= 10 and len(matched) >= len(opened) // 2, report
     assert len(right) == len(matched), report
+    own_seen_from_server = report["incoming_from_the_internet"][
+        "from_a_web_port_to_a_temporary_port_here"]
+    assert own_seen_from_server == 0, report  # DEF-41
+    assert not from_a_group, report  # a group never starts a flow (DEF-41's fix, DEF-42)
     assert None not in stored_by_direction and set(stored_by_direction) <= DIRECTIONS, report
     assert sum(stored_by_direction.values()) == persisted, report
     assert all(status == 200 for status in pages.values()), pages

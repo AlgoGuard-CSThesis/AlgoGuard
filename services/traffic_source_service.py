@@ -30,10 +30,16 @@ import pandas as pd
 from cloud_connections import REGISTRY as OWNED_CLOUD_CONNECTIONS
 from config import get_config
 from maintenance_connections import SharedConnections
+from services import network_side
 from services.capture_worker import CaptureWorker, CaptureWorkerError
 from services.flow_tracker_service import FLOW_FEATURE_COLUMNS, FlowTracker, packet_info_from_scapy
 from services.network_side import REPLAY_DEVICES, REPLAY_PC
 from services.preprocessing_service import encode_binary_target
+
+
+def _this_pcs_broadcasts():
+    """The broadcast addresses of this PC's networks, looked up when a flow begins (DEF-42)."""
+    return network_side.broadcast_addresses()
 
 
 class TrafficSourceError(RuntimeError):
@@ -255,7 +261,7 @@ class PcapReplaySource(TrafficSource):
             self._prepare_buffered(PcapReader)
             return
 
-        self._tracker = FlowTracker(**self._tracker_kwargs)
+        self._tracker = FlowTracker(group_addresses=_this_pcs_broadcasts, **self._tracker_kwargs)
         try:
             self._reader = PcapReader(self._path)
             first_flow = self._next_sequential_flow()
@@ -273,7 +279,7 @@ class PcapReplaySource(TrafficSource):
         self._pending_flows.append(first_flow)
 
     def _prepare_buffered(self, reader_type):
-        tracker = FlowTracker(**self._tracker_kwargs)
+        tracker = FlowTracker(group_addresses=_this_pcs_broadcasts, **self._tracker_kwargs)
         flows = []
         try:
             with reader_type(self._path) as reader:
@@ -458,7 +464,8 @@ class LiveCaptureSource(TrafficSource):
         self.bpf_filter = (
             bpf_filter if bpf_filter is not None else build_capture_filter(self.exclude_ports)
         )
-        self._tracker = FlowTracker(**({"idle_timeout": idle_timeout} if idle_timeout else {}))
+        self._tracker = FlowTracker(group_addresses=_this_pcs_broadcasts,
+                                    **({"idle_timeout": idle_timeout} if idle_timeout else {}))
         self._packets = queue.Queue(maxsize=10000)
         self._flows = queue.Queue()
         self._capture = None

@@ -9,6 +9,7 @@ from services import network_side
 from services.network_side import (
     REPLAY_DEVICES,
     REPLAY_PC,
+    broadcast_addresses,
     direction,
     is_made_up,
     place,
@@ -124,3 +125,33 @@ def test_an_unreadable_adapter_list_leaves_this_pc_without_addresses():
         raise OSError("no adapters")
 
     assert this_pc_addresses(read=broken) == frozenset()
+    assert broadcast_addresses(read=broken) == frozenset()
+
+
+def test_without_a_broadcast_from_windows_it_is_worked_out_from_the_netmask():
+    """DEF-42: psutil reports no broadcast address on Windows. The network's broadcast still
+    counts as this PC's, so a device's broadcast to the network is incoming, and Block refuses
+    it as this PC's own address."""
+    network_side.reset_cache()
+    wifi = _entry(socket.AF_INET, "192.168.1.23")
+    wifi.netmask = "255.255.255.0"
+    office = _entry(socket.AF_INET, "10.20.30.40")
+    office.netmask = "255.255.240.0"
+    vpn = _entry(socket.AF_INET, "100.64.0.9")
+    vpn.netmask = "255.255.255.255"  # a single address has no broadcast
+    link = _entry(socket.AF_INET6, "fe80::1c2b:3a4d:5e6f:7081%12")
+    link.netmask = "ffff:ffff:ffff:ffff::"  # IPv6 has no broadcast
+    adapters = {"Wi-Fi": [wifi, link], "Office": [office], "VPN": [vpn]}
+    found = this_pc_addresses(read=lambda: adapters)
+    assert found == frozenset({"192.168.1.23", "192.168.1.255", "10.20.30.40", "10.20.31.255",
+                               "100.64.0.9", "fe80::1c2b:3a4d:5e6f:7081"})
+    assert broadcast_addresses(read=lambda: adapters) == frozenset({"192.168.1.255",
+                                                                    "10.20.31.255"})
+    assert direction("192.168.1.40", "192.168.1.255", found) == "incoming"
+
+
+def test_a_broadcast_psutil_gives_is_kept():
+    network_side.reset_cache()
+    wifi = _entry(socket.AF_INET, "192.168.1.23", "192.168.1.255")
+    wifi.netmask = "255.255.255.0"
+    assert broadcast_addresses(read=lambda: {"Wi-Fi": [wifi]}) == frozenset({"192.168.1.255"})

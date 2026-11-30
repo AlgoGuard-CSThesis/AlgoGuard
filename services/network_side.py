@@ -1,7 +1,8 @@
 """Which way a flow goes, seen from this PC (release 0.8, spec 2026-11-30 section 4.1).
 
-A flow's source is the side that sent its first packet (services/flow_tracker_service.py), so the
-side that started the connection. Seen from this PC that makes a flow:
+A flow's source is the side that started its connection (services/flow_tracker_service.py; from
+release 0.8.1 also after a quiet spell or mid-connection, DEF-41). Seen from this PC that makes a
+flow:
 
 * outgoing: this PC started it;
 * incoming: another device started it towards this PC, or sent it to everyone (a broadcast or
@@ -33,7 +34,7 @@ LIMITED_BROADCAST = ipaddress.ip_address("255.255.255.255")
 CACHE_SECONDS = 60.0
 
 _lock = threading.Lock()
-_cache: dict = {"at": None, "value": frozenset()}
+_cache: dict = {"at": None, "value": frozenset(), "broadcasts": frozenset()}
 
 
 def parse(value) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
@@ -48,30 +49,61 @@ def parse(value) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
 
 def reset_cache():
     with _lock:
-        _cache.update(at=None, value=frozenset())
+        _cache.update(at=None, value=frozenset(), broadcasts=frozenset())
 
 
-def this_pc_addresses(read=None, now=None) -> frozenset[str]:
-    """Every address of this PC's adapters and their broadcast addresses, read once a minute."""
+def _broadcast(entry):
+    """An adapter address's broadcast address: psutil's, else worked out from the netmask, as
+    psutil reports none on Windows (DEF-42). IPv6 and single-address networks have none."""
+    given = parse(entry.broadcast)
+    if given is not None:
+        return given
+    if not entry.netmask or parse(entry.address) is None:
+        return None
+    try:
+        network = ipaddress.ip_interface(f"{entry.address}/{entry.netmask}").network
+    except ValueError:  # an IPv6 address with a scope ID, or an odd netmask
+        return None
+    if network.version != 4 or network.prefixlen >= 31:
+        return None
+    return network.broadcast_address
+
+
+def _adapters(read=None, now=None):
+    """This PC's addresses (with their broadcast addresses) and the broadcast addresses alone,
+    read once a minute."""
     clock = now or time.monotonic
     with _lock:
         if _cache["at"] is not None and clock() - _cache["at"] < CACHE_SECONDS:
-            return _cache["value"]
-    found = set()
+            return _cache["value"], _cache["broadcasts"]
+    found, broadcasts = set(), set()
     try:
         adapters = (read or psutil.net_if_addrs)()
     except Exception:
         adapters = {}
     for entries in adapters.values():
         for entry in entries:
-            for value in (entry.address, entry.broadcast):
-                address = parse(value)  # hardware (MAC) addresses do not parse
-                if address is not None:
-                    found.add(str(address))
-    value = frozenset(found)
+            address = parse(entry.address)  # hardware (MAC) addresses do not parse
+            if address is not None:
+                found.add(str(address))
+            broadcast = _broadcast(entry)
+            if broadcast is not None:
+                found.add(str(broadcast))
+                broadcasts.add(str(broadcast))
+    value, groups = frozenset(found), frozenset(broadcasts)
     with _lock:
-        _cache.update(at=clock(), value=value)
-    return value
+        _cache.update(at=clock(), value=value, broadcasts=groups)
+    return value, groups
+
+
+def this_pc_addresses(read=None, now=None) -> frozenset[str]:
+    """Every address of this PC's adapters and their broadcast addresses, read once a minute."""
+    return _adapters(read, now)[0]
+
+
+def broadcast_addresses(read=None, now=None) -> frozenset[str]:
+    """The broadcast addresses of this PC's networks: they receive, they never start a flow."""
+    return _adapters(read, now)[1]
 
 
 def direction(source_ip, destination_ip, local) -> str | None:

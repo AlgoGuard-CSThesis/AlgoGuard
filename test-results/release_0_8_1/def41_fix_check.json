@@ -1,0 +1,167 @@
+{
+  "bundle": "saved_models\\attack_types_v1\\bundle_model_72.joblib",
+  "release_0_8_0_commit": "6b0b7d3",
+  "all_same_as_fix_c": true,
+  "recordings": {
+    "run13/fresh_generator.pcap": {
+      "what": "PC A browsing, generator sites (training run 13 step 4)",
+      "records": {
+        "release_0_8_0": 482,
+        "fix_c": 482,
+        "this_branch": 482
+      },
+      "same_as_fix_c": true,
+      "differences": [],
+      "difference_count": 0,
+      "records_turned_round_from_0_8_0": 33,
+      "records_the_detector_reads_from_the_destination": 10,
+      "incoming_own_connections_seen_from_the_server": 0,
+      "measured": {
+        "flows": 482,
+        "seconds": 144.8,
+        "flows_by_direction": {
+          "outgoing": 464,
+          "incoming": 18
+        },
+        "alerts": 21,
+        "alerts_by_direction": {
+          "outgoing": 19,
+          "incoming": 2
+        },
+        "alerts_on_incoming_tab": 2,
+        "incoming_alerts_from": {
+          "network": 2
+        },
+        "incidents_all": 17,
+        "incidents_on_incoming_tab": 2,
+        "outgoing_alert_types": {
+          "Exploits": 15,
+          "Unclear": 3,
+          "Fuzzers": 1
+        }
+      }
+    },
+    "run13/fresh_unseen.pcap": {
+      "what": "PC A browsing, sites the model never saw (run 13 step 4)",
+      "records": {
+        "release_0_8_0": 655,
+        "fix_c": 655,
+        "this_branch": 655
+      },
+      "same_as_fix_c": true,
+      "differences": [],
+      "difference_count": 0,
+      "records_turned_round_from_0_8_0": 54,
+      "records_the_detector_reads_from_the_destination": 26,
+      "incoming_own_connections_seen_from_the_server": 0,
+      "measured": {
+        "flows": 655,
+        "seconds": 141.8,
+        "flows_by_direction": {
+          "outgoing": 638,
+          "incoming": 17
+        },
+        "alerts": 28,
+        "alerts_by_direction": {
+          "outgoing": 28
+        },
+        "alerts_on_incoming_tab": 0,
+        "incoming_alerts_from": {},
+        "incidents_all": 26,
+        "incidents_on_incoming_tab": 0,
+        "outgoing_alert_types": {
+          "Exploits": 27,
+          "Unclear": 1
+        }
+      }
+    },
+    "def19/final_browser.pcap": {
+      "what": "PC A browsing, DEF-19 final check",
+      "records": {
+        "release_0_8_0": 502,
+        "fix_c": 502,
+        "this_branch": 502
+      },
+      "same_as_fix_c": true,
+      "differences": [],
+      "difference_count": 0,
+      "records_turned_round_from_0_8_0": 66,
+      "records_the_detector_reads_from_the_destination": 11,
+      "incoming_own_connections_seen_from_the_server": 0,
+      "measured": {
+        "flows": 502,
+        "seconds": 142.6,
+        "flows_by_direction": {
+          "outgoing": 493,
+          "incoming": 9
+        },
+        "alerts": 21,
+        "alerts_by_direction": {
+          "outgoing": 21
+        },
+        "alerts_on_incoming_tab": 0,
+        "incoming_alerts_from": {},
+        "incidents_all": 19,
+        "incidents_on_incoming_tab": 0,
+        "outgoing_alert_types": {
+          "Unclear": 10,
+          "Exploits": 9,
+          "Fuzzers": 1,
+          "DoS": 1
+        }
+      }
+    },
+    "def19/final_unseen.pcap": {
+      "what": "PC A browsing, unseen sites, DEF-19 final check",
+      "records": {
+        "release_0_8_0": 687,
+        "fix_c": 687,
+        "this_branch": 687
+      },
+      "same_as_fix_c": true,
+      "differences": [],
+      "difference_count": 0,
+      "records_turned_round_from_0_8_0": 80,
+      "records_the_detector_reads_from_the_destination": 24,
+      "incoming_own_connections_seen_from_the_server": 0,
+      "measured": {
+        "flows": 687,
+        "seconds": 144.8,
+        "flows_by_direction": {
+          "outgoing": 675,
+          "incoming": 12
+        },
+        "alerts": 49,
+        "alerts_by_direction": {
+          "outgoing": 47,
+          "incoming": 2
+        },
+        "alerts_on_incoming_tab": 2,
+        "incoming_alerts_from": {
+          "network": 2
+        },
+        "incidents_all": 46,
+        "incidents_on_incoming_tab": 2,
+        "outgoing_alert_types": {
+          "Unclear": 10,
+          "Exploits": 34,
+          "Generic": 1,
+          "Fuzzers": 1,
+          "DoS": 1
+        }
+      }
+    }
+  },
+  "total": {
+    "records": 2326,
+    "records_differing_from_fix_c": 0,
+    "records_turned_round_from_0_8_0": 233,
+    "records_the_detector_reads_from_the_destination": 71,
+    "incoming_records": 56,
+    "incoming_own_connections_seen_from_the_server": 0,
+    "alerts": 119,
+    "alerts_on_incoming_tab": 4,
+    "incidents_all": 108,
+    "incidents_on_incoming_tab": 4
+  }
+}

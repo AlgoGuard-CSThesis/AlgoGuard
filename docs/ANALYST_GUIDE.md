@@ -278,16 +278,22 @@ it, they say so and AlgoGuard works as 0.7 did.
 | **Outgoing** | This computer started it, for example opening a website. |
 | **Between other devices** | Two other devices; rare on home and office networks. |
 
+A connection keeps the direction of whoever started it, even when it goes quiet and the other
+side speaks first afterwards. For a connection that was already open when live capture began,
+AlgoGuard tells from the port numbers: a website answers from a well-known port such as 443 to a
+temporary port on this computer (from release 0.8.1).
+
 The other side is either on **your network** (a private address such as 192.168.1.40) or on
 **the internet**. Most home and office routers refuse connections from the internet that nobody
 asked for, so most incoming connections come from devices on your own network: a laptop on the
 Wi-Fi probing this computer shows as *Incoming · your network*.
 
 **Alerts open on Incoming.** Normal browsing is outgoing, and it is where most false alarms come
-from: on four recordings of this team's own browsing (about ten minutes), 115 alerts were raised,
-all false alarms, and only 12 were incoming. **Outgoing** is one click away and still matters: an
-infected computer talking to a bad server shows up there. **All** includes alerts recorded before
-0.8 and Manual Prediction results, which have no direction.
+from: on four recordings of this team's own browsing (about ten minutes), 119 alerts were raised,
+all false alarms, and only 4 were incoming. (Release 0.8.0 showed 12 there: it counted a website
+that spoke first after a quiet spell as connecting in.) **Outgoing** is one click away and still
+matters: an infected computer talking to a bad server shows up there. **All** includes alerts
+recorded before 0.8 and Manual Prediction results, which have no direction.
 
 **Grouped by address.** By default the Alerts page shows one row per address and direction: its
 alerts belong together until it is quiet for more than ten minutes. A row shows when it started

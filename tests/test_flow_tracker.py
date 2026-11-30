@@ -15,6 +15,7 @@ from services.flow_tracker_service import (
 
 CLIENT = "192.168.1.10"
 SERVER = "93.184.216.34"
+OUTSIDE = "203.0.113.7"
 
 
 def tcp_packet(ts, src, dst, sport, dport, length=60, ttl=64, flags="A"):
@@ -313,10 +314,13 @@ def test_active_timeout_slice_keeps_the_original_orientation():
     new_slice = emitted[1]
     assert new_slice["source_ip"] == CLIENT
     assert new_slice["source_port"] == 52104
-    assert new_slice["features"]["spkts"] == 0
-    assert new_slice["features"]["dpkts"] == 1
-    assert new_slice["features"]["dbytes"] == 1200
-    assert new_slice["features"]["sbytes"] == 0
+    # Only the server sent in the new slice, so the detector reads it from the server's side
+    # (DEF-41); the slice keeps the connection's addresses.
+    assert new_slice["features_from_destination"]
+    assert new_slice["features"]["spkts"] == 1
+    assert new_slice["features"]["sbytes"] == 1200
+    assert new_slice["features"]["dpkts"] == 0
+    assert new_slice["features"]["dbytes"] == 0
 
 
 def test_completed_connections_do_not_accumulate_drain_state():
@@ -343,15 +347,195 @@ def test_completed_connections_do_not_accumulate_drain_state():
     assert len(tracker._draining) == 0
 
 
-def test_direction_is_assigned_by_first_packet():
+def ends(flow):
+    return (flow["source_ip"], flow["source_port"], flow["destination_ip"],
+            flow["destination_port"])
+
+
+def counts(flow):
+    features = flow["features"]
+    return features["spkts"], features["sbytes"], features["dpkts"], features["dbytes"]
+
+
+def test_a_reply_seen_first_is_read_from_the_side_that_asked():
+    """DEF-41: a capture that begins after the question still reads the answer from the asker."""
     tracker = FlowTracker()
-    tracker.add_packet(udp_packet(1.0, SERVER, CLIENT, 53, 40010))
-    tracker.add_packet(udp_packet(1.1, CLIENT, SERVER, 40010, 53))
+    tracker.add_packet(udp_packet(1.0, SERVER, CLIENT, 53, 40010, length=200))
+    tracker.add_packet(udp_packet(1.1, CLIENT, SERVER, 40010, 53, length=60))
     flows = tracker.flush()
     assert len(flows) == 1
-    assert flows[0]["source_ip"] == SERVER
-    assert flows[0]["features"]["spkts"] == 1
-    assert flows[0]["features"]["dpkts"] == 1
+    assert ends(flows[0]) == (CLIENT, 40010, SERVER, 53)
+    assert counts(flows[0]) == (1, 60, 1, 200)
+    assert flows[0]["features"]["service"] == "dns"
+
+
+def test_a_web_connection_open_before_the_capture_is_read_from_this_pc():
+    tracker = FlowTracker()
+    s2c = {"src": SERVER, "dst": CLIENT, "sport": 443, "dport": 52300}
+    c2s = {"src": CLIENT, "dst": SERVER, "sport": 52300, "dport": 443}
+    flows = run_all(tracker, [
+        tcp_packet(1.0, flags="PA", length=1400, **s2c),
+        tcp_packet(1.1, flags="PA", length=1400, **s2c),
+        tcp_packet(1.2, flags="A", length=52, **c2s),
+    ]) + tracker.flush()
+    assert len(flows) == 1
+    assert ends(flows[0]) == (CLIENT, 52300, SERVER, 443)
+    assert not flows[0]["features_from_destination"]
+    assert counts(flows[0]) == (1, 52, 2, 2800)
+    assert flows[0]["features"]["sinpkt"] == 0.0
+    assert flows[0]["features"]["dinpkt"] == pytest.approx(100.0)
+
+
+@pytest.mark.parametrize("swept", [False, True], ids=["next-packet", "timer-sweep"])
+def test_after_a_quiet_spell_the_next_record_keeps_the_starter(swept):
+    """DEF-41: after the idle timeout the server often speaks first; the next record is still
+    this PC's connection, whether the quiet record ended on a timer sweep or on the
+    connection's own next packet."""
+    tracker = FlowTracker()
+    c2s = {"src": CLIENT, "dst": SERVER, "sport": 52301, "dport": 443}
+    s2c = {"src": SERVER, "dst": CLIENT, "sport": 443, "dport": 52301}
+    emitted = run_all(tracker, [
+        tcp_packet(1.00, flags="S", **c2s),
+        tcp_packet(1.02, flags="SA", **s2c),
+        tcp_packet(1.04, flags="A", length=52, **c2s),
+        tcp_packet(1.06, flags="PA", length=500, **c2s),
+        tcp_packet(1.10, flags="PA", length=1400, **s2c),
+    ])
+    later = 1.10 + IDLE_TIMEOUT_SECONDS + 5.0
+    if swept:
+        emitted.extend(tracker.expire_idle(later - 1.0))
+    emitted.extend(run_all(tracker, [
+        tcp_packet(later, flags="PA", length=90, **s2c),
+        tcp_packet(later + 0.05, flags="A", length=52, **c2s),
+    ]))
+    emitted.extend(tracker.flush())
+    assert [flow["end_reason"] for flow in emitted] == ["idle_timeout", "flush"]
+    assert [ends(flow) for flow in emitted] == [(CLIENT, 52301, SERVER, 443)] * 2
+    assert counts(emitted[1]) == (1, 52, 1, 90)
+
+
+def test_a_connection_from_outside_stays_incoming_when_this_pc_answers_first():
+    """A device that connected to a service here started the connection, whether the record
+    begins with its SYN or, mid-connection, with this PC's answer from the service port."""
+    inward = {"src": OUTSIDE, "dst": CLIENT, "sport": 51000, "dport": 22}
+    outward = {"src": CLIENT, "dst": OUTSIDE, "sport": 22, "dport": 51000}
+    for packets in ([tcp_packet(1.0, flags="S", **inward), tcp_packet(1.01, flags="SA", **outward)],
+                    [tcp_packet(1.0, flags="PA", length=200, **outward),
+                     tcp_packet(1.01, flags="A", **inward)]):
+        tracker = FlowTracker()
+        flows = run_all(tracker, packets) + tracker.flush()
+        assert len(flows) == 1
+        assert ends(flows[0]) == (OUTSIDE, 51000, CLIENT, 22)
+        assert flows[0]["features"]["service"] == "ssh"
+
+
+def test_a_registered_port_answering_a_temporary_port_is_the_server():
+    tracker = FlowTracker()
+    tracker.add_packet(tcp_packet(1.0, SERVER, CLIENT, 8080, 50100, flags="PA", length=700))
+    flows = tracker.flush()
+    assert ends(flows[0]) == (CLIENT, 50100, SERVER, 8080)
+    # Only the server sent, so the detector reads the record from the server's side.
+    assert flows[0]["features_from_destination"]
+    assert counts(flows[0]) == (1, 700, 0, 0)
+    assert flows[0]["features"]["service"] == "http"
+
+
+def test_a_record_without_a_packet_from_its_starter_is_read_from_the_side_that_sent():
+    """DEF-41: every record the detector was trained on has a packet from its source, so a
+    record holding only the other side's packets (here the server's, after a quiet spell) is
+    read from the side that sent. Its addresses, and so its direction, stay the connection's."""
+    tracker = FlowTracker()
+    c2s = {"src": CLIENT, "dst": SERVER, "sport": 52310, "dport": 443}
+    s2c = {"src": SERVER, "dst": CLIENT, "sport": 443, "dport": 52310}
+    emitted = run_all(tracker, [
+        tcp_packet(1.00, flags="S", **c2s),
+        tcp_packet(1.02, flags="SA", **s2c),
+        tcp_packet(1.04, flags="PA", length=300, **c2s),
+    ])
+    later = 1.04 + IDLE_TIMEOUT_SECONDS + 5.0
+    emitted += run_all(tracker, [
+        tcp_packet(later, flags="PA", length=120, **s2c),
+        tcp_packet(later + 0.5, flags="PA", length=80, **s2c),
+    ])
+    emitted += tracker.flush()
+    first, leftover = emitted
+    assert not first["features_from_destination"]
+    assert ends(leftover) == (CLIENT, 52310, SERVER, 443)
+    assert leftover["features_from_destination"]
+    assert counts(leftover) == (2, 200, 0, 0)
+    assert leftover["features"]["sinpkt"] == pytest.approx(500.0)
+    assert leftover["features"]["dinpkt"] == 0.0
+    assert leftover["features"]["state"] == "INT"
+    # The connection counts follow the side the detector reads: read from the server, the
+    # leftover is the only record towards this PC among the two.
+    assert first["features"]["ct_dst_ltm"] == 1
+    assert leftover["features"]["ct_dst_ltm"] == 1
+    assert leftover["features"]["ct_dst_src_ltm"] == 1
+
+
+def test_a_syn_ack_seen_first_names_its_receiver_as_the_starter():
+    tracker = FlowTracker()
+    flows = run_all(tracker, [
+        tcp_packet(1.0, SERVER, CLIENT, 50001, 50002, flags="SA"),
+        tcp_packet(1.01, CLIENT, SERVER, 50002, 50001, flags="A"),
+    ]) + tracker.flush()
+    assert ends(flows[0]) == (CLIENT, 50002, SERVER, 50001)
+
+
+@pytest.mark.parametrize("group", ["239.255.255.250", "255.255.255.255", "192.168.1.255"])
+def test_a_flow_sent_to_a_group_is_read_from_its_sender(group):
+    """A multicast or broadcast address only receives: the port hint never makes it the side
+    that started a flow, even when the sender's port is the lower one. The network's broadcast
+    address (192.168.1.255 here) is named by the capture (DEF-42)."""
+    tracker = FlowTracker(group_addresses=lambda: frozenset({"192.168.1.255"}))
+    tracker.add_packet(udp_packet(1.0, "192.168.1.40", group, 1900, 50000))
+    flows = tracker.flush()
+    assert ends(flows[0]) == ("192.168.1.40", 1900, group, 50000)
+    assert not flows[0]["features_from_destination"]
+
+
+def test_without_a_syn_or_a_port_hint_the_first_packet_decides():
+    tracker = FlowTracker()
+    tracker.add_packet(udp_packet(1.0, OUTSIDE, CLIENT, 50010, 50020))
+    tracker.add_packet(udp_packet(1.1, CLIENT, OUTSIDE, 50020, 50010))
+    flows = tracker.flush()
+    assert ends(flows[0]) == (OUTSIDE, 50010, CLIENT, 50020)
+
+
+def test_a_new_syn_on_the_same_ports_names_a_new_starter():
+    tracker = FlowTracker()
+    one = {"src": CLIENT, "dst": SERVER, "sport": 50500, "dport": 50600}
+    two = {"src": SERVER, "dst": CLIENT, "sport": 50600, "dport": 50500}
+    emitted = run_all(tracker, [tcp_packet(1.0, flags="S", **one),
+                                tcp_packet(1.01, flags="SA", **two),
+                                tcp_packet(1.02, flags="R", **one)])
+    emitted += tracker.close_due(1.02 + CLOSE_HOLD_SECONDS + 0.01)
+    emitted += run_all(tracker, [tcp_packet(40.0, flags="S", **two),
+                                 tcp_packet(40.01, flags="SA", **one)])
+    emitted += tracker.flush()
+    assert [flow["source_ip"] for flow in emitted] == [CLIENT, SERVER]
+
+
+def test_starters_are_remembered_within_a_bounded_memory_and_forgotten_at_the_end():
+    """Two temporary ports: only the remembered starter keeps a resumed conversation's side."""
+    tracker = FlowTracker(starter_memory=2)
+
+    def resumed(ts, sport):
+        # This PC speaks first after the quiet spell.
+        return run_all(tracker, [udp_packet(ts, CLIENT, OUTSIDE, 50020, sport),
+                                 udp_packet(ts + 0.1, OUTSIDE, CLIENT, sport, 50020)])
+
+    emitted = run_all(tracker, [udp_packet(1.0, OUTSIDE, CLIENT, 50010, 50020)])
+    emitted += resumed(30.0, 50010)  # remembered: OUTSIDE started it
+    emitted += run_all(tracker, [udp_packet(31.0, OUTSIDE, CLIENT, 50011, 50020),
+                                 udp_packet(32.0, OUTSIDE, CLIENT, 50012, 50020)])
+    assert len(tracker._starters) == 2
+    emitted += resumed(60.0, 50010)  # forgotten: two newer conversations took its place
+    emitted += tracker.flush()
+    first_conversation = [flow for flow in emitted if 50010 in (flow["source_port"],
+                                                                flow["destination_port"])]
+    assert [flow["source_ip"] for flow in first_conversation] == [OUTSIDE, OUTSIDE, CLIENT]
+    assert not tracker._starters
 
 
 def test_syn_without_answer_is_req():

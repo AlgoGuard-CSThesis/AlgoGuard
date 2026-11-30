@@ -334,7 +334,7 @@ Two release checks are opt-in because they take longer and need more than the la
   optional). Its report keeps counts only, never the addresses seen.
 
 Run them before a release; Stage 6D's results are in `test-results/iter6_6d/`, release 0.8's in
-`test-results/release_0_8/`.
+`test-results/release_0_8/`, and release 0.8.1's DEF-41 checks in `test-results/release_0_8_1/`.
 
 GitHub Actions runs the lint, type, offline and polling checks for every push to `main`.
 
