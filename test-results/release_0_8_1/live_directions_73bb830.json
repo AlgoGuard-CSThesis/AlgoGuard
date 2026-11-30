@@ -1,0 +1,75 @@
+{
+  "seconds_browsing": 240,
+  "session_state": "stopped",
+  "flows": 268,
+  "by_direction": {
+    "outgoing": 255,
+    "incoming": 13
+  },
+  "by_place": {
+    "internet": 250,
+    "network": 18
+  },
+  "by_direction_and_place": {
+    "outgoing / internet": 250,
+    "outgoing / network": 5,
+    "incoming / network": 13
+  },
+  "incoming_from_the_internet": {
+    "flows": 0,
+    "by_protocol": {},
+    "by_end_reason": {},
+    "from_a_web_port_to_a_temporary_port_here": 0,
+    "to_a_service_port_here_below_1024": 0
+  },
+  "flows_from_a_group_address": 0,
+  "between_other_devices": {
+    "flows": 0,
+    "by_protocol": {},
+    "to_a_group_address": 0
+  },
+  "this_pc_addresses": 22,
+  "this_pc_broadcast_addresses": 5,
+  "alerts": 10,
+  "alerts_by_direction": {
+    "outgoing": 8,
+    "incoming": 2
+  },
+  "alerts_by_direction_and_place": {
+    "outgoing / internet": 6,
+    "outgoing / network": 2,
+    "incoming / network": 2
+  },
+  "alerts_by_type": {
+    "Exploits": 5,
+    "DoS": 1,
+    "Fuzzers": 4
+  },
+  "connections_opened": 53,
+  "connection_failures": {},
+  "connections_found_in_capture": 57,
+  "found_outgoing_to_the_internet": 57,
+  "found_otherwise": {},
+  "other_flows_on_a_test_connection_port": {
+    "flows": 0,
+    "by_protocol": {},
+    "by_direction_and_place": {}
+  },
+  "saved": 268,
+  "upload_states_when_seen": {
+    "synced": 114,
+    "durable_pending": 154
+  },
+  "stored_by_direction": {
+    "incoming": 13,
+    "outgoing": 255
+  },
+  "pages": {
+    "/alerts": 200,
+    "/alerts?view=list&direction=all": 200,
+    "/addresses": 200,
+    "/addresses?period=30&order=recent": 200
+  },
+  "address_page": 200,
+  "block_offered_for_a_live_internet_address": true
+}

@@ -2,7 +2,7 @@
 
 Numbering continues from cycle 3 (DEF-34 to DEF-38). Each defect also has a card on the Testing
 Kanban. DEF-41 is in version 1.0 of the records, open; its fix, DEF-42 and DEF-43 belong to
-version 1.1 (`test-log-v1.1.md`).
+version 1.1 (`test-log-v1.1.md`), in which all three are closed.
 
 ## DEF-39 The left menu leaves the one-by-one Alerts table too narrow at 1366 px
 
@@ -55,9 +55,9 @@ still reads the same text.
 | Severity / Priority | Medium / High |
 | Build | 6b0b7d3 (main, release 0.8.0) |
 | Environment | PC A, Windows 11, Python 3.14.6, Npcap 1.10.6, Wi-Fi behind a home router; local Supabase stack; deployment 5's bundle |
-| Status | Open: fixed on branch `fix/def-41` as release 0.8.1 (06d9067), not merged; waits for the Lead Architect's decision |
-| Fixed in commit | On branch `fix/def-41`, not merged: 2651970 (variant A: every record read from the side that started its connection), fe9f0c6 (variant C: the detector reads a record in which the starter sent nothing from the side that sent; version 0.8.1), 06d9067 (a multicast or broadcast address never starts a flow; DEF-42) |
-| Re-test | On branch `fix/def-41`: TC4-11's recordings, the branch gives exactly variant A at 2651970 and variant C at fe9f0c6 (Test Log v1.1 rows 43 and 44): Pass. Live capture: on fe9f0c6 none incoming from the internet (62 in row 38), but 10 flows between other devices (rows 47 and 48, DEF-42); on 06d9067 the first run failed on the check's own matching (row 51, DEF-43) and the second passed: none incoming from the internet, none between other devices, all 56 records of the test's connections outgoing to the internet (row 52). It closes when the branch is merged and checked on main |
+| Status | Closed (2026-12-01): release 0.8.1, merged into main as 73bb830 at the Lead Architect's decision |
+| Fixed in commit | 2651970 (variant A: every record read from the side that started its connection), fe9f0c6 (variant C: the detector reads a record in which the starter sent nothing from the side that sent; version 0.8.1), 06d9067 (a multicast or broadcast address never starts a flow; DEF-42), on branch `fix/def-41`; merged into main as 73bb830 |
+| Re-test | On branch `fix/def-41`: TC4-11's recordings, the branch gives exactly variant A at 2651970 and variant C at fe9f0c6 (Test Log v1.1 rows 43 and 44): Pass. Live capture: on fe9f0c6 none incoming from the internet (62 in row 38), but 10 flows between other devices (rows 47 and 48, DEF-42); on 06d9067 the first run failed on the check's own matching (row 51, DEF-43) and the second passed: none incoming from the internet, none between other devices, all 56 records of the test's connections outgoing to the internet (row 52). On main (73bb830), 2026-12-01, live capture (row 59): 268 flows, none incoming from the internet, none between other devices, all 57 records of the test's connections outgoing to the internet: Pass |
 
 **Expected:** *Incoming* means another device started the connection towards this computer
 (`docs/ANALYST_GUIDE.md` section 8). This PC's own connections to websites are outgoing.
@@ -108,8 +108,9 @@ tab. What the cloud stores is what the detector read, with the connection's addr
 C needs no database change. The branch holds variant C as release 0.8.1; without fe9f0c6 it is
 variant A. The live re-test on fe9f0c6 found DEF-42 and a flaw of the branch (a multicast or
 broadcast address could be made the side that started a flow), both fixed in 06d9067. The
-choice stays the Lead Architect's: merge 0.8.1 (recommended), merge variant A only, or keep
-0.8.0 and say so in the guide.
+choices were to merge 0.8.1 (recommended), merge variant A only, or keep 0.8.0 and say so in the
+guide. **Decision (2026-12-01):** the Lead Architect chose 0.8.1 ("merge and push"). It was
+merged as 73bb830, pushed, and every lane passed again on main (Test Log v1.1 rows 55 on).
 
 ## DEF-42 On Windows this PC's broadcast addresses are unknown, so a device's broadcast to the network counts as between other devices
 
@@ -120,9 +121,9 @@ choice stays the Lead Architect's: merge 0.8.1 (recommended), merge variant A on
 | Severity / Priority | Low / Medium |
 | Build | 6b0b7d3 (main, release 0.8.0); also fe9f0c6 (branch `fix/def-41`) |
 | Environment | PC A, Windows 11, Python 3.14.6, psutil, Npcap 1.10.6, Wi-Fi behind a home router |
-| Status | Fixed on branch `fix/def-41`, not merged: waits for the Lead Architect's decision with DEF-41 |
-| Fixed in commit | 06d9067 (branch `fix/def-41`): each IPv4 network's broadcast address is worked out from its netmask when psutil gives none, and a flow sent to a multicast or broadcast address is always its sender's |
-| Re-test | On 06d9067 (branch `fix/def-41`): unit tests (broadcast addresses from the netmask; flows to a multicast group, the limited broadcast and the network's broadcast read from their sender; a replayed broadcast keeps its sender) in the offline suite (Test Log v1.1 row 49), and the second live run (row 52): this PC's 5 broadcast addresses known, no flow between other devices, none from a group address: Pass on the branch |
+| Status | Closed (2026-12-01): merged into main as 73bb830 with DEF-41 |
+| Fixed in commit | 06d9067 (branch `fix/def-41`), merged into main as 73bb830: each IPv4 network's broadcast address is worked out from its netmask when psutil gives none, and a flow sent to a multicast or broadcast address is always its sender's |
+| Re-test | On 06d9067 (branch `fix/def-41`): unit tests (broadcast addresses from the netmask; flows to a multicast group, the limited broadcast and the network's broadcast read from their sender; a replayed broadcast keeps its sender) in the offline suite (Test Log v1.1 row 49), and the second live run (row 52): this PC's 5 broadcast addresses known, no flow between other devices, none from a group address: Pass. On main (73bb830): the same unit tests (row 57) and live capture (row 59), again 5 broadcast addresses known, no flow between other devices, none from a group address: Pass |
 
 **Expected:** a broadcast to this PC's network reaches this PC, so another device's broadcast
 counts as incoming (`docs/ANALYST_GUIDE.md` section 8), and Block refuses the network's broadcast
@@ -145,9 +146,9 @@ branch's own flaw was the other possible cause, and both are fixed.
 | Severity / Priority | Low / Medium (test only: the app was right) |
 | Build | 06d9067 (branch `fix/def-41`); the check came with 83d3276 (main) |
 | Environment | PC A, Windows 11, Python 3.14.6, Npcap 1.10.6, Wi-Fi behind a home router; local Supabase stack; deployment 5's bundle |
-| Status | Fixed on branch `fix/def-41`, not merged |
-| Fixed in commit | 5160f7d: a flow belongs to a test connection only when it is TCP between the noted local end and its site's port 443; the report counts the other flows on a test connection's port |
-| Re-test | The second live run on 06d9067 (Test Log v1.1 row 52): 56 of 56 records outgoing to the internet, no other flow on a test connection's port: Pass |
+| Status | Closed (2026-12-01): merged into main as 73bb830 |
+| Fixed in commit | 5160f7d (branch `fix/def-41`), merged into main as 73bb830: a flow belongs to a test connection only when it is TCP between the noted local end and its site's port 443; the report counts the other flows on a test connection's port |
+| Re-test | The second live run on 06d9067 (Test Log v1.1 row 52): 56 of 56 records outgoing to the internet, no other flow on a test connection's port: Pass. On main (73bb830, row 59): 57 of 57, none on a test connection's port: Pass |
 
 **Expected:** `tests/integration/test_live_directions.py` judges only the connections the test
 opened.

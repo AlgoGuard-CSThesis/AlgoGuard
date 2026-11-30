@@ -1,0 +1,97 @@
+{
+  "latency_each_way_s": 0.2,
+  "duration_s": 90.0,
+  "outage_s": 30.0,
+  "stream_events_per_s": 25.0,
+  "session_seconds": 10.0,
+  "def10": {
+    "one_at_a_time": {
+      "n": 300,
+      "p50_s": 2.76,
+      "p95_s": 5.0,
+      "max_s": 5.03,
+      "events": 300,
+      "produced_s": 0.13,
+      "drain_s": 5.12
+    },
+    "four_at_once": {
+      "n": 300,
+      "p50_s": 0.83,
+      "p95_s": 1.56,
+      "max_s": 1.56,
+      "events": 300,
+      "produced_s": 0.14,
+      "drain_s": 1.66
+    }
+  },
+  "phase_started": 1796060408.0940394,
+  "outage_started": 1796060440.6448128,
+  "outage_ended": 1796060475.2984204,
+  "phase_ended": 1796060499.2562275,
+  "drained_after_phase_s": 4.1,
+  "after_reconnect_behind_backlog": {
+    "n": 256,
+    "p50_s": 6.94,
+    "p95_s": 9.19,
+    "max_s": 9.47
+  },
+  "captures": 6,
+  "streamed": 2279,
+  "events_acknowledged": 2391,
+  "stream_missing_on_server": 0,
+  "sustained_events_per_s": 26.2,
+  "ack_delay_online": {
+    "n": 863,
+    "p50_s": 1.35,
+    "p95_s": 2.78,
+    "max_s": 4.1
+  },
+  "ack_delay_all": {
+    "n": 2391,
+    "p50_s": 2.69,
+    "p95_s": 33.98,
+    "max_s": 38.71
+  },
+  "outage_backlog": {
+    "events": 1272,
+    "last_synced_s_after_reconnect": 9.4
+  },
+  "local": {
+    "synced": 2991,
+    "pending": 0,
+    "rejected": 0,
+    "lost_other_than_cap": 0
+  },
+  "server": {
+    "duplicate_events": 0,
+    "traffic_rows": 2991,
+    "prediction_rows": 2991,
+    "events": 2991
+  },
+  "memory_mib": {
+    "start": 315.2,
+    "peak": 358.6,
+    "first_third_mean": 322.0,
+    "last_third_mean": 338.4
+  },
+  "threads": {
+    "start": 7,
+    "end": 5,
+    "peak": 15
+  },
+  "storage_mib": {
+    "spool_peak": 3.61,
+    "spool_by_third": [
+      1.62,
+      2.65,
+      3.61
+    ],
+    "state_peak": 3.86
+  },
+  "owned_connections_end": {
+    "registered_total": 833,
+    "active": 0,
+    "retained": 179,
+    "evicted": 0
+  }
+}
