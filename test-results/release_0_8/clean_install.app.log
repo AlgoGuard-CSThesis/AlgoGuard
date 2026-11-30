@@ -1,0 +1,144 @@
+ * Serving Flask app 'cloud_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5077
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 05:51:43] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:44] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:51:47] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:48] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:49] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:49] "GET /monitor/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:49] "GET /monitor/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:49] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:50] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:51:50] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:51] "GET /nodes HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:51] "POST /nodes HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:51:51] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:52] "GET /simulation HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:54] "POST /predict HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:54] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:55] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:56] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:56] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:57] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:58] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:58] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:59] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:51:59] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:00] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:01] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:01] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:02] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:02] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:03] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:04] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:04] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:05] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:06] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:06] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:07] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:07] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:08] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:09] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:09] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:10] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:11] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:11] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:12] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:12] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:13] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:14] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:14] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:15] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:16] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:16] "GET /api/events/bcc92bbe-b29c-4fc5-9f50-dbc2402a2688 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:16] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:16] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:18] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:19] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:20] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:20] "POST /monitor/stop HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:20] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:22] "GET /monitor/status?session_id=bf712f0e-0d98-4f7d-975e-a45447bbb3f4 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:22] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:22] "GET /monitor/status?session_id=85582041-e547-417b-843b-c73623d5ed64 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:24] "GET /monitor/status?session_id=85582041-e547-417b-843b-c73623d5ed64 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:24] "GET /monitor/status?session_id=85582041-e547-417b-843b-c73623d5ed64 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:24] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:24] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:26] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:27] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:28] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:29] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:30] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:31] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:32] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:33] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:35] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:36] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:37] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:38] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:39] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:40] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:41] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:43] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:44] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:45] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:46] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:47] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:48] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:49] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:51] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:52] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:53] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:54] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:56] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:57] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:58] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:52:59] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:01] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:02] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:03] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:04] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:05] "POST /monitor/stop HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:05] "GET /monitor/status?session_id=538c3240-0638-4af7-be91-cc4a11eb93a8 HTTP/1.1" 200 -
+ * Serving Flask app 'cloud_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5077
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 05:53:09] "GET / HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:53:09] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:10] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:53:12] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:13] "GET /simulation HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:13] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:44] "GET /monitor/status HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:44] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:45] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:46] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:48] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:49] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:50] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:51] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:53] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:54] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:55] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:56] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:57] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:58] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:59] "POST /monitor/stop HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:53:59] "GET /monitor/status?session_id=637b0a66-62d2-415c-8898-79f360f57417 HTTP/1.1" 200 -
+ * Serving Flask app 'cloud_app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5077
+Press CTRL+C to quit
+127.0.0.1 - - [30/Nov/2026 05:54:07] "GET /login HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:54:07] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [30/Nov/2026 05:54:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:54:10] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:54:11] "POST /monitor/start HTTP/1.1" 200 -
+127.0.0.1 - - [30/Nov/2026 05:54:11] "GET /monitor/status HTTP/1.1" 200 -
