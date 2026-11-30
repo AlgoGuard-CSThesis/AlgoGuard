@@ -44,3 +44,46 @@ first and last seen cut off by one-line type lists and long computer names.
 (written for 0.6) looked for `10.0.0.5:4444 &rarr; 192.168.1.9:80` as one piece of HTML. DEF-39's
 fix puts the source and the destination in two pieces so the pair can wrap at the arrow; a person
 still reads the same text.
+
+## DEF-41 This PC's own connections count as incoming when a record starts with the server's packet
+
+| Field | Value |
+|---|---|
+| Found by | TC4-27 (C4-SYS-01, Victor Alexander A. Ong): live capture on PC A, the second run, which breaks the incoming flows down |
+| Date found | 2026-11-30 |
+| Severity / Priority | Medium / High |
+| Build | 6b0b7d3 (main, release 0.8.0) |
+| Environment | PC A, Windows 11, Python 3.14.6, Npcap 1.10.6, Wi-Fi behind a home router; local Supabase stack; deployment 5's bundle |
+| Status | Open: the fix waits for the Lead Architect's decision |
+| Fixed in commit | - |
+| Re-test | - |
+
+**Expected:** *Incoming* means another device started the connection towards this computer
+(`docs/ANALYST_GUIDE.md` section 8). This PC's own connections to websites are outgoing.
+
+**Actual:** in five minutes of live traffic (Test Log row 38), 62 of 323 flows (19%) counted as
+incoming from the internet, and all 62 were this PC's own connections: from a web server's port
+(80 or 443) to a temporary port on this PC, none to a service port here. 54 of them began after
+the connection had been quiet for 15 seconds; the rest were connections already open when the
+capture began, the limit the completion report already named. On PC A's four browsing recordings
+(TC4-11, Test Log row 39), 232 of the 289 incoming records are such connections, and 8 of the 12
+alerts on the Incoming tab come from them: 4 alerts are really incoming. An alert like that shows
+a website the person visited as *Incoming · internet*, with the guide's advice for an attacker on
+the internet, and the Addresses page shows connections in from websites.
+
+**Cause:** `services/flow_tracker_service.py` orients each record by its first packet. A record
+cut by the active timeout (120 s) keeps its connection's orientation; a record cut by the idle
+timeout (15 s quiet) does not, and neither does the first record of a connection that was open
+before the capture.
+
+**Candidate fix, measured and not applied** (`test-results/release_0_8/def41_orientation_check.py`
+and `.json`): orient every record of a connection from the side that started it (the sender of its
+SYN, else the side on a temporary port), turning the record round, its byte and packet counts
+included, before the model reads it. On the four recordings 233 of 2,326 records turn round; the
+incoming records fall from 289 to 56, none of them this PC's own connections, and the alerts on
+the Incoming tab from 12 to 4. The model then reads those 233 records the other way round: 18
+verdicts change from Normal to Attack and 4 from Attack to Normal, so the alerts rise from 115 to
+129, all on the Outgoing tab. Because it changes what the detector reads and the false-alarm
+figures measured so far, the choice is the Lead Architect's: (a) apply the fix as 0.8.1 and
+measure again; (b) fix only the label, which needs a database change, because the cloud works out
+the other side of a flow from its direction; or (c) keep 0.8 as it is and say so in the guide.

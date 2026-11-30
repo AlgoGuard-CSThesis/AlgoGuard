@@ -1,0 +1,48 @@
+{
+  "seconds_browsing": 300,
+  "session_state": "stopped",
+  "flows": 364,
+  "by_direction": {
+    "outgoing": 279,
+    "incoming": 85
+  },
+  "by_place": {
+    "internet": 333,
+    "network": 31
+  },
+  "this_pc_addresses": 17,
+  "alerts": 27,
+  "alerts_by_direction": {
+    "outgoing": 26,
+    "incoming": 1
+  },
+  "alerts_by_type": {
+    "Exploits": 17,
+    "Generic": 1,
+    "Fuzzers": 4,
+    "Unclear": 5
+  },
+  "connections_opened": 64,
+  "connection_failures": {},
+  "connections_found_in_capture": 66,
+  "found_outgoing_to_the_internet": 66,
+  "saved": 300,
+  "upload_states_when_seen": {
+    "durable_pending": 200,
+    "synced": 99,
+    "in_memory": 1,
+    "dropped": 64
+  },
+  "stored_by_direction": {
+    "incoming": 72,
+    "outgoing": 228
+  },
+  "pages": {
+    "/alerts": 200,
+    "/alerts?view=list&direction=all": 200,
+    "/addresses": 200,
+    "/addresses?period=30&order=recent": 200
+  },
+  "address_page": 200,
+  "block_offered_for_a_live_internet_address": true
+}

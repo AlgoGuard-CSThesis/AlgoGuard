@@ -1,0 +1,48 @@
+{
+  "direction_column": null,
+  "direction_constraint": null,
+  "alert_detail_columns": 23,
+  "alert_detail_new_columns_last": false,
+  "functions": {
+    "address_summary": {
+      "present": false
+    },
+    "alert_incidents": {
+      "present": false
+    },
+    "set_incident_status": {
+      "present": false
+    }
+  },
+  "flow_upload_execute": {
+    "anon": false,
+    "authenticated": true,
+    "service_role": true,
+    "PUBLIC": false
+  },
+  "rows": {
+    "network_traffic": 14170,
+    "prediction": 14170,
+    "alert": 9374
+  },
+  "active_deployments": [
+    5
+  ],
+  "computers_by_version_and_deployment": [
+    {
+      "app_version": "0.6.0+7fe5251",
+      "deployment_id": 3,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+24e2d6e",
+      "deployment_id": 4,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+498d7f0",
+      "deployment_id": 4,
+      "computers": 2
+    }
+  ]
+}

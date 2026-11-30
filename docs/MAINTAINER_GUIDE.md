@@ -327,8 +327,14 @@ Two release checks are opt-in because they take longer and need more than the la
 - `set RUN_UI_WALK=1` with `UI_WALK_PYTHON=<python.exe of an environment with playwright>` walks
   every page in Microsoft Edge at 1366 px and 390 px (`tests/integration/test_ui_walk.py`;
   `UI_WALK_OUTPUT=<folder>` keeps the report and screenshots).
+- `set RUN_LIVE_DIRECTIONS=1` captures this PC's own traffic on the adapter that carries the route
+  to the internet for a few minutes, while the test opens a few public web sites, and checks
+  each flow's direction end to end (`tests/integration/test_live_directions.py`, release 0.8;
+  `LIVE_DIRECTIONS_SECONDS`, `LIVE_DIRECTIONS_REPORT=<file>` and `CLEAN_INSTALL_MODEL` are
+  optional). Its report keeps counts only, never the addresses seen.
 
-Run both before a release; Stage 6D's results are in `test-results/iter6_6d/`.
+Run them before a release; Stage 6D's results are in `test-results/iter6_6d/`, release 0.8's in
+`test-results/release_0_8/`.
 
 GitHub Actions runs the lint, type, offline and polling checks for every push to `main`.
 

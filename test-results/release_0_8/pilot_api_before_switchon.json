@@ -1,0 +1,32 @@
+{
+  "select_direction": {
+    "status": 400,
+    "code": "42703",
+    "message": "column network_traffic.direction does not exist",
+    "rows": null
+  },
+  "select_old_column": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for table network_traffic",
+    "rows": null
+  },
+  "rpc_address_summary": {
+    "status": 404,
+    "code": "PGRST202",
+    "message": "Could not find the function public.address_summary(p_node_id) in the schema cache",
+    "rows": null
+  },
+  "rpc_alert_incidents": {
+    "status": 404,
+    "code": "PGRST202",
+    "message": "Could not find the function public.alert_incidents(p_node_id) in the schema cache",
+    "rows": null
+  },
+  "rpc_set_incident_status": {
+    "status": 404,
+    "code": "PGRST202",
+    "message": "Could not find the function public.set_incident_status(p_address, p_direction, p_first, p_last, p_node_id, p_status) in ",
+    "rows": null
+  }
+}
