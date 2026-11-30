@@ -1,6 +1,7 @@
 """Alert severity, endpoints, and the Open -> Acknowledged -> Resolved review workflow."""
 
 import math
+import re
 
 import pytest
 
@@ -75,8 +76,10 @@ def test_alerts_show_flow_endpoints_and_move_through_review(authenticated_client
     manual_id = store_attack(model_id, 97.0)  # stored with the "manual" endpoint placeholder
 
     page = authenticated_client.get("/alerts").get_data(as_text=True)
-    assert "10.0.0.5:4444 &rarr; 192.168.1.9:80" in page
-    assert "10.1.2.3 &rarr; 192.168.4.5" in page  # port 0 means "not recorded"
+    # The text a person reads; since DEF-39 the pair may wrap at the arrow (two pieces of HTML).
+    shown = re.sub(r"<[^>]+>", "", page)
+    assert "10.0.0.5:4444 &rarr; 192.168.1.9:80" in shown
+    assert "10.1.2.3 &rarr; 192.168.4.5" in shown  # port 0 means "not recorded"
     assert "Manual entry" in page and "manual:0" not in page
     assert f'action="/alerts/{alert_id}/status"' in page
     assert f'aria-label="Acknowledge alert {alert_id}"' in page
