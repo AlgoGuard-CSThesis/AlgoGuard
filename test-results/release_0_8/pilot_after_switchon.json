@@ -1,0 +1,72 @@
+{
+  "direction_column": "text",
+  "direction_constraint": "CHECK ((direction = ANY (ARRAY['incoming'::text, 'outgoing'::text, 'passing'::text])))",
+  "alert_detail_columns": 28,
+  "alert_detail_new_columns_last": true,
+  "functions": {
+    "address_summary": {
+      "present": true,
+      "security_invoker": true,
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": true,
+        "PUBLIC": false
+      }
+    },
+    "alert_incidents": {
+      "present": true,
+      "security_invoker": true,
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": true,
+        "PUBLIC": false
+      }
+    },
+    "set_incident_status": {
+      "present": true,
+      "security_invoker": true,
+      "execute": {
+        "anon": false,
+        "authenticated": true,
+        "service_role": true,
+        "PUBLIC": false
+      }
+    }
+  },
+  "flow_upload_execute": {
+    "anon": false,
+    "authenticated": true,
+    "service_role": true,
+    "PUBLIC": false
+  },
+  "rows": {
+    "network_traffic": 14170,
+    "prediction": 14170,
+    "alert": 9374
+  },
+  "flows_by_direction": {
+    "(none)": 14170
+  },
+  "active_deployments": [
+    5
+  ],
+  "computers_by_version_and_deployment": [
+    {
+      "app_version": "0.6.0+7fe5251",
+      "deployment_id": 3,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+24e2d6e",
+      "deployment_id": 4,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+498d7f0",
+      "deployment_id": 4,
+      "computers": 2
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "select_direction": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for table network_traffic",
+    "rows": null
+  },
+  "select_old_column": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for table network_traffic",
+    "rows": null
+  },
+  "rpc_address_summary": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for function address_summary",
+    "rows": null
+  },
+  "rpc_alert_incidents": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for function alert_incidents",
+    "rows": null
+  },
+  "rpc_set_incident_status": {
+    "status": 401,
+    "code": "42501",
+    "message": "permission denied for function set_incident_status",
+    "rows": null
+  }
+}
