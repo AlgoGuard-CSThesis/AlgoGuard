@@ -1,0 +1,7 @@
+# TC4-25 on PC A, 2026-12-01 (Asia/Manila). Written by tc4_25_firewall_watch.ps1; the address and the
+# account name in the rules' description are replaced with placeholders for the records.
+2026-12-01 04:27:24 watching group AlgoGuard
+2026-12-01 04:27:27 0 rule(s): []
+2026-12-01 07:00:53 2 rule(s): [{"name":"AlgoGuard block <the test address>","group":"AlgoGuard","direction":"Inbound","action":"Block","enabled":"True","profile":"Any","remote":"<the test address>","description":"Blocked by AlgoGuard on 2026-11-30 23:00 UTC by <account>."},{"name":"AlgoGuard block <the test address>","group":"AlgoGuard","direction":"Outbound","action":"Block","enabled":"True","profile":"Any","remote":"<the test address>","description":"Blocked by AlgoGuard on 2026-11-30 23:00 UTC by <account>."}]
+2026-12-01 07:02:41 0 rule(s): []
+2026-12-01 07:02:41 the rules are gone after a block: done

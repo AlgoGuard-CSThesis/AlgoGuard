@@ -1,0 +1,3 @@
+Firewall audit entries for PC A since 2026-12-01 06:55 Manila: 2
+  Firewall | block_done | Success | app time (UTC) 2026-11-30 23:00:51 | reached the cloud (Manila) 2026-12-01 07:00:52 | names the test address: True
+  Firewall | unblock_done | Success | app time (UTC) 2026-11-30 23:02:38 | reached the cloud (Manila) 2026-12-01 07:02:39 | names the test address: True

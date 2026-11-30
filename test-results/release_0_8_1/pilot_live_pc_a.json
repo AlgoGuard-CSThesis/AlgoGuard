@@ -1,0 +1,76 @@
+{
+  "since_manila": "2026-12-01 02:40",
+  "pc_a_health": {
+    "app_version": "0.8.1+cdcadaa",
+    "deployment_id": 5,
+    "capture_status": "running",
+    "pending": 0,
+    "dropped": 1836,
+    "rejected": 0,
+    "received_manila": "2026-12-01 03:22:46"
+  },
+  "computers_by_version": [
+    {
+      "app_version": "0.6.0+7fe5251",
+      "deployment_id": 3,
+      "computers": 1
+    },
+    {
+      "app_version": "0.6.1+498d7f0",
+      "deployment_id": 4,
+      "computers": 2
+    },
+    {
+      "app_version": "0.8.1+cdcadaa",
+      "deployment_id": 5,
+      "computers": 1
+    }
+  ],
+  "pc_a_flows": {
+    "count": 300,
+    "first_manila": "02:49:27",
+    "last_manila": "02:53:59",
+    "by_direction_and_remote": {
+      "incoming from local": 31,
+      "outgoing to group": 3,
+      "outgoing to internet": 265,
+      "outgoing to local": 1
+    },
+    "by_dataset_source": {
+      "live_capture": 300
+    }
+  },
+  "computers_uploading_in_window": 1,
+  "pc_a_predictions": [
+    {
+      "label": "Attack",
+      "type": "Fuzzers",
+      "count": 3
+    },
+    {
+      "label": "Attack",
+      "type": "Exploits",
+      "count": 1
+    },
+    {
+      "label": "Normal",
+      "type": "(untyped)",
+      "count": 296
+    }
+  ],
+  "pc_a_predictions_by_deployment": {
+    "5": 300
+  },
+  "pc_a_alerts": {
+    "count": 4,
+    "by_direction_and_remote": {
+      "incoming from local": 1,
+      "outgoing to group": 2,
+      "outgoing to internet": 1
+    },
+    "by_type": {
+      "Fuzzers": 3,
+      "Exploits": 1
+    }
+  }
+}

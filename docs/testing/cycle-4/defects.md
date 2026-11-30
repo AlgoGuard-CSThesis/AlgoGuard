@@ -2,7 +2,8 @@
 
 Numbering continues from cycle 3 (DEF-34 to DEF-38). Each defect also has a card on the Testing
 Kanban. DEF-41 is in version 1.0 of the records, open; its fix, DEF-42 and DEF-43 belong to
-version 1.1 (`test-log-v1.1.md`), in which all three are closed.
+version 1.1 (`test-log-v1.1.md`), in which all three are closed. DEF-44, found by TC4-25, and
+DEF-45, found by the walk of release 0.8.2, also belong to version 1.1.
 
 ## DEF-39 The left menu leaves the one-by-one Alerts table too narrow at 1366 px
 
@@ -159,3 +160,50 @@ address and port alone, whatever its protocol and other side. That run had no fl
 the internet, so every record of the test's own connections was outgoing to the internet, and the
 odd one out was another flow that reused a port number, such as one of the test's own DNS
 lookups. This is deduced from the counts: the report keeps no addresses.
+
+## DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator
+
+| Field | Value |
+|---|---|
+| Found by | TC4-25 (C4-SEC-01, Arella Biacea B. Mirasol): a real Block and Unblock on PC A |
+| Date found | 2026-12-01 |
+| Severity / Priority | Low / Medium (wording only: nothing changes without the person's OK) |
+| Build | cdcadaa (main, the code of release 0.8.1, 73bb830) |
+| Environment | PC A, Windows 11, AlgoGuard from the repository folder started as administrator (the launcher's Restart as administrator) with live capture, signed in to the hosted pilot |
+| Status | Fixed on branch `fix/0.8.2` (release 0.8.2), waiting for the Lead Architect's merge |
+| Fixed in commit | 4cd784a (branch `fix/0.8.2`): the question and the address page mention Windows' permission only when Windows will ask (`Firewall.asks_permission()`, given to the pages as `windows_asks`); otherwise the page says AlgoGuard is running as administrator, so Windows will not ask |
+| Re-test | On the branch: `tests/test_release_0_8_2.py`, both ways (written first; the runs-as-administrator case failed on the old wording, then passed). On PC A after the merge: the page of a live address says "It is running as administrator, so Windows will not ask for permission." when AlgoGuard runs as administrator |
+
+**Steps to reproduce:** start AlgoGuard as administrator (the launcher's Restart as administrator),
+run live capture, open the page of an address seen in it, press Block.
+
+**Expected:** the question before Block says what will happen: when AlgoGuard runs as
+administrator, the block happens without Windows' prompt, so the question does not announce one.
+
+**Actual:** the question said "Block ... on this PC, both ways? ... Windows will ask for
+administrator permission.", and the address page "Windows asks for administrator permission", but
+Windows asked nothing (correctly: `services/firewall.py` changes the firewall directly when
+AlgoGuard already runs as administrator). Unblock's question said the same. The two rules were
+added and removed as designed (Test Log v1.1 row 64).
+
+## DEF-45 The walk's new fade check leaves a page while the browser still fetches its icon
+
+| Field | Value |
+|---|---|
+| Found by | TC4-21 (C4-USE-01, Brynt M. Timtiman): the browser walk on 4cd784a, branch `fix/0.8.2` |
+| Date found | 2026-12-01 |
+| Severity / Priority | Low / Medium (test only: the app was right) |
+| Build | 4cd784a (branch `fix/0.8.2`, release 0.8.2) |
+| Environment | PC A, Windows 11, Python 3.14.6, headless Microsoft Edge through Playwright 1.65.2; local Supabase stack; deployment 5's bundle |
+| Status | Fixed on branch `fix/0.8.2`, waiting for the Lead Architect's merge with release 0.8.2 |
+| Fixed in commit | e868f49 (branch `fix/0.8.2`): like the walk's other steps, the check waits 0.8 s after each page loads, and it moves the pointer to the far corner of the screen instead of over the menu, which opens on hover |
+| Re-test | The walk on e868f49 (Test Log v1.1 row 72): 83 pages, 0 problems, 0 overflow, the fade check passed at both widths: Pass |
+
+**Expected:** the walk records only problems of the pages it visits.
+
+**Actual:** the walk on 4cd784a visited its 83 pages with no console or page error and no page
+wider than the screen, and the new fade check passed at both widths, but it recorded one failed
+request at 1366 px as the analyst: the tab icon (`/static/Algoguard_Logo.png`, net::ERR_ABORTED).
+A browser fetches a page's tab icon just after the page has loaded. The walk's other steps wait
+0.8 s after each page; the new check left the address page at once after its last form, so the
+icon's request was cut off. At 390 px the timing happened not to catch it.
