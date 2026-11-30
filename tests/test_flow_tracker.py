@@ -482,6 +482,18 @@ def test_a_syn_ack_seen_first_names_its_receiver_as_the_starter():
     assert ends(flows[0]) == (CLIENT, 50002, SERVER, 50001)
 
 
+@pytest.mark.parametrize("group", ["239.255.255.250", "255.255.255.255", "192.168.1.255"])
+def test_a_flow_sent_to_a_group_is_read_from_its_sender(group):
+    """A multicast or broadcast address only receives: the port hint never makes it the side
+    that started a flow, even when the sender's port is the lower one. The network's broadcast
+    address (192.168.1.255 here) is named by the capture (DEF-42)."""
+    tracker = FlowTracker(group_addresses=lambda: frozenset({"192.168.1.255"}))
+    tracker.add_packet(udp_packet(1.0, "192.168.1.40", group, 1900, 50000))
+    flows = tracker.flush()
+    assert ends(flows[0]) == ("192.168.1.40", 1900, group, 50000)
+    assert not flows[0]["features_from_destination"]
+
+
 def test_without_a_syn_or_a_port_hint_the_first_packet_decides():
     tracker = FlowTracker()
     tracker.add_packet(udp_packet(1.0, OUTSIDE, CLIENT, 50010, 50020))

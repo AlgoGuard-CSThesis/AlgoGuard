@@ -127,6 +127,25 @@ def test_pcap_source_aggregates_packets_into_flows(tmp_path):
     assert "sttl" not in event["record"]  # TTLs do not transfer from UNSW-NB15 to live traffic
 
 
+@pytest.mark.parametrize("order", ["sequential", "random"])
+def test_a_replayed_broadcast_to_the_network_stays_the_senders_flow(monkeypatch, tmp_path, order):
+    """A device's broadcast to this PC's network, sent from a lower port to a higher one, is
+    read from the device: the network's broadcast address only receives (DEF-41's fix, DEF-42)."""
+    monkeypatch.setattr(traffic_sources.network_side, "broadcast_addresses",
+                        lambda: frozenset({"192.168.1.255"}))
+    frame = (scapy_all.Ether(src="02:00:00:00:00:01", dst="ff:ff:ff:ff:ff:ff")
+             / scapy_all.IP(src="192.168.1.40", dst="192.168.1.255")
+             / scapy_all.UDP(sport=1900, dport=50000))
+    frame.time = 1_700_000_000.0
+    path = tmp_path / "broadcast.pcap"
+    scapy_all.wrpcap(str(path), [frame])
+    source = PcapReplaySource(str(path), order=order)
+    source.prepare()
+    event = source.next_event()
+    assert (event["source_ip"], event["source_port"]) == ("192.168.1.40", 1900)
+    assert (event["destination_ip"], event["destination_port"]) == ("192.168.1.255", 50000)
+
+
 def test_pcap_source_rejects_captures_without_ip_flows(tmp_path):
     empty = tmp_path / "empty.pcap"
     scapy_all.wrpcap(

@@ -18,9 +18,10 @@ traffic as attacks (test-results/def_fixes_20261023/ttl_experiment.json).
 
 Every record is read from the side that started its connection, as UNSW-NB15's
 source is the side that opened the connection: the sender of a SYN, the receiver
-of a SYN-ACK, the side remembered from the connection's earlier records, or,
-when the record begins mid-connection, the side on the higher port (a service
-port answers a temporary one). Without those, the first packet's sender. A
+of a SYN-ACK, the sender of anything sent to a multicast or broadcast address,
+the side remembered from the connection's earlier records, or, when the record
+begins mid-connection, the side on the higher port (a service port answers a
+temporary one). Without those, the first packet's sender. A
 connection that goes quiet past the idle timeout often resumes with the server's
 packet, and one open before the capture begins the same way; both still read as
 this computer's connection (DEF-41).
@@ -37,6 +38,7 @@ approximation is largest. The research workspace quantifies that gap before
 live verdicts are trusted.
 """
 
+import ipaddress
 from collections import OrderedDict, deque
 from dataclasses import dataclass, field
 
@@ -200,6 +202,17 @@ def _connection(info):
     return (info.proto, one, other) if one <= other else (info.proto, other, one)
 
 
+def _is_group(address, broadcasts):
+    """A multicast or broadcast address, which receives and never starts a flow."""
+    if address in broadcasts:
+        return True
+    try:
+        parsed = ipaddress.ip_address(str(address).split("%", 1)[0])
+    except ValueError:
+        return False
+    return parsed.is_multicast or str(parsed) == "255.255.255.255"
+
+
 def _port_hint(info):
     """The side that started the connection of a record's first packet, read from the ports.
 
@@ -333,10 +346,15 @@ class FlowTracker:
         idle_timeout=IDLE_TIMEOUT_SECONDS,
         active_timeout=ACTIVE_TIMEOUT_SECONDS,
         starter_memory=STARTER_MEMORY,
+        group_addresses=None,
     ):
+        """``group_addresses``: a callable giving the broadcast addresses of this PC's networks
+        (services.network_side.broadcast_addresses for a capture on this PC); multicast and
+        255.255.255.255 are known without it."""
         self.idle_timeout = float(idle_timeout)
         self.active_timeout = float(active_timeout)
         self.starter_memory = int(starter_memory)
+        self._group_addresses = group_addresses or frozenset
         self._flows = {}
         self._closing = {}  # key -> (flow, end reason, hold deadline)
         self._draining = {}
@@ -347,13 +365,16 @@ class FlowTracker:
 
     def _starter(self, info):
         """The side that started the connection of a record whose first packet is ``info``:
-        the sender of a SYN, the receiver of a SYN-ACK, the side remembered from the
-        connection's earlier records, else the port hint (DEF-41)."""
+        the sender of a SYN, the receiver of a SYN-ACK, the sender of anything sent to a group
+        (multicast or broadcast), the side remembered from the connection's earlier records,
+        else the port hint (DEF-41)."""
         connection = _connection(info)
         flags = (info.tcp_flags or "") if info.proto == "tcp" else ""
         if "S" in flags:
             starter = (info.dst_ip, info.dst_port) if "A" in flags else (info.src_ip,
                                                                           info.src_port)
+        elif _is_group(info.dst_ip, self._group_addresses()):
+            starter = info.src_ip, info.src_port
         else:
             starter = self._starters.get(connection) or _port_hint(info)
         self._remember(connection, starter)
