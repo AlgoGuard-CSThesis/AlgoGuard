@@ -1,7 +1,8 @@
 # AlgoGuard test cycle 4: Defect Reports (2026-11-30 onwards)
 
 Numbering continues from cycle 3 (DEF-34 to DEF-38). Each defect also has a card on the Testing
-Kanban.
+Kanban. DEF-41 is in version 1.0 of the records, open; its fix, DEF-42 and DEF-43 belong to
+version 1.1 (`test-log-v1.1.md`).
 
 ## DEF-39 The left menu leaves the one-by-one Alerts table too narrow at 1366 px
 
@@ -54,9 +55,9 @@ still reads the same text.
 | Severity / Priority | Medium / High |
 | Build | 6b0b7d3 (main, release 0.8.0) |
 | Environment | PC A, Windows 11, Python 3.14.6, Npcap 1.10.6, Wi-Fi behind a home router; local Supabase stack; deployment 5's bundle |
-| Status | Open: the fix waits for the Lead Architect's decision |
-| Fixed in commit | - |
-| Re-test | - |
+| Status | Open: fixed on branch `fix/def-41` as release 0.8.1 (06d9067), not merged; waits for the Lead Architect's decision |
+| Fixed in commit | On branch `fix/def-41`, not merged: 2651970 (variant A: every record read from the side that started its connection), fe9f0c6 (variant C: the detector reads a record in which the starter sent nothing from the side that sent; version 0.8.1), 06d9067 (a multicast or broadcast address never starts a flow; DEF-42) |
+| Re-test | On branch `fix/def-41`: TC4-11's recordings, the branch gives exactly variant A at 2651970 and variant C at fe9f0c6 (Test Log v1.1 rows 43 and 44): Pass. Live capture: on fe9f0c6 none incoming from the internet (62 in row 38), but 10 flows between other devices (rows 47 and 48, DEF-42); on 06d9067 the first run failed on the check's own matching (row 51, DEF-43) and the second passed: none incoming from the internet, none between other devices, all 56 records of the test's connections outgoing to the internet (row 52). It closes when the branch is merged and checked on main |
 
 **Expected:** *Incoming* means another device started the connection towards this computer
 (`docs/ANALYST_GUIDE.md` section 8). This PC's own connections to websites are outgoing.
@@ -87,3 +88,73 @@ verdicts change from Normal to Attack and 4 from Attack to Normal, so the alerts
 figures measured so far, the choice is the Lead Architect's: (a) apply the fix as 0.8.1 and
 measure again; (b) fix only the label, which needs a database change, because the cloud works out
 the other side of a flow from its direction; or (c) keep 0.8 as it is and say so in the guide.
+
+**Why the candidate raised the alerts, and variant C** (2026-11-30, after the records were
+accepted; Test Log v1.1 rows 43 and 44, `test-results/release_0_8_1/`). The active model (run 13)
+learned PC A's own normal traffic from 2,460 flows made by 0.8.0's tracker, weighted ten times.
+Neither those rows nor UNSW-NB15's have a record without a packet from its source (0 of the
+167,082 rows of run 13's training file), and Argus, which made UNSW-NB15, put the client first in
+all 140 of PC A's TCP and UDP records in Stage 6A.1. The candidate (variant A, now in the tracker
+as 2651970, record for record the same) makes 71 such records: the server's last packets after a
+quiet spell. The model flags 15 of them, 21% against 5% of the rest, and that is most of the 14
+extra alerts (`def41_verdict_changes.json`). Variant C keeps variant A's addresses, and so its
+directions, but the detector reads a record in which the starter sent nothing from the side that
+sent, as in its training data. On the recordings it gives 119 alerts (115 in 0.8.0, 129 with A),
+4 on the Incoming tab (12 in 0.8.0), none of this PC's own connections incoming (232 in 0.8.0),
+and no record without a packet from its source reaches the detector (`def41_fix_check.json`,
+`def41_variants.json`). Variant B, which turns those records round entirely, also gives 119
+alerts but leaves 71 records of this PC's own connections incoming and 9 alerts on the Incoming
+tab. What the cloud stores is what the detector read, with the connection's addresses, so variant
+C needs no database change. The branch holds variant C as release 0.8.1; without fe9f0c6 it is
+variant A. The live re-test on fe9f0c6 found DEF-42 and a flaw of the branch (a multicast or
+broadcast address could be made the side that started a flow), both fixed in 06d9067. The
+choice stays the Lead Architect's: merge 0.8.1 (recommended), merge variant A only, or keep
+0.8.0 and say so in the guide.
+
+## DEF-42 On Windows this PC's broadcast addresses are unknown, so a device's broadcast to the network counts as between other devices
+
+| Field | Value |
+|---|---|
+| Found by | TC4-27 (C4-SYS-01, Victor Alexander A. Ong): the live re-test of DEF-41 on branch `fix/def-41` (fe9f0c6) |
+| Date found | 2026-11-30 |
+| Severity / Priority | Low / Medium |
+| Build | 6b0b7d3 (main, release 0.8.0); also fe9f0c6 (branch `fix/def-41`) |
+| Environment | PC A, Windows 11, Python 3.14.6, psutil, Npcap 1.10.6, Wi-Fi behind a home router |
+| Status | Fixed on branch `fix/def-41`, not merged: waits for the Lead Architect's decision with DEF-41 |
+| Fixed in commit | 06d9067 (branch `fix/def-41`): each IPv4 network's broadcast address is worked out from its netmask when psutil gives none, and a flow sent to a multicast or broadcast address is always its sender's |
+| Re-test | On 06d9067 (branch `fix/def-41`): unit tests (broadcast addresses from the netmask; flows to a multicast group, the limited broadcast and the network's broadcast read from their sender; a replayed broadcast keeps its sender) in the offline suite (Test Log v1.1 row 49), and the second live run (row 52): this PC's 5 broadcast addresses known, no flow between other devices, none from a group address: Pass on the branch |
+
+**Expected:** a broadcast to this PC's network reaches this PC, so another device's broadcast
+counts as incoming (`docs/ANALYST_GUIDE.md` section 8), and Block refuses the network's broadcast
+address as this PC's own (TC4-18).
+
+**Actual:** on Windows, `psutil.net_if_addrs()` gives every IPv4 address a netmask but no
+broadcast address (7 of 7 adapters on PC A), so `services/network_side.this_pc_addresses()` lacks
+the network's broadcast address. Another device's broadcast to the network counts as between
+other devices, and Block does not refuse the broadcast address. TC4-18 passed with a stand-in
+adapter list that names the broadcast address. Found while explaining 10 flows between other
+devices in the live re-test on fe9f0c6 (Test Log v1.1 row 47), which no 0.8.0 run had shown; the
+branch's own flaw was the other possible cause, and both are fixed.
+
+## DEF-43 The live check matches the test's connections by the local port alone
+
+| Field | Value |
+|---|---|
+| Found by | TC4-27 (C4-SYS-01, Victor Alexander A. Ong): the first live run on 06d9067 |
+| Date found | 2026-11-30 |
+| Severity / Priority | Low / Medium (test only: the app was right) |
+| Build | 06d9067 (branch `fix/def-41`); the check came with 83d3276 (main) |
+| Environment | PC A, Windows 11, Python 3.14.6, Npcap 1.10.6, Wi-Fi behind a home router; local Supabase stack; deployment 5's bundle |
+| Status | Fixed on branch `fix/def-41`, not merged |
+| Fixed in commit | 5160f7d: a flow belongs to a test connection only when it is TCP between the noted local end and its site's port 443; the report counts the other flows on a test connection's port |
+| Re-test | The second live run on 06d9067 (Test Log v1.1 row 52): 56 of 56 records outgoing to the internet, no other flow on a test connection's port: Pass |
+
+**Expected:** `tests/integration/test_live_directions.py` judges only the connections the test
+opened.
+
+**Actual:** the first live run on 06d9067 failed: 58 of the 59 records the check matched to the
+53 connections it opened were outgoing to the internet. The check matched a record by the local
+address and port alone, whatever its protocol and other side. That run had no flow incoming from
+the internet, so every record of the test's own connections was outgoing to the internet, and the
+odd one out was another flow that reused a port number, such as one of the test's own DNS
+lookups. This is deduced from the counts: the report keeps no addresses.
