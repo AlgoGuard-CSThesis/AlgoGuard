@@ -61,7 +61,7 @@
         <p class="text-muted-soft">AlgoGuard will not block this address. {{ refusal }}</p>
         {% else %}
         {{ block_button(address, outgoing=local is not none and local.outgoing and not local.incoming, label='Block ' ~ address, small=false) }}
-        <p class="page-meta mt-2">AlgoGuard never blocks by itself. Windows asks for administrator permission, and you can undo it any time on the Blocked page.</p>
+        <p class="page-meta mt-2">AlgoGuard never blocks by itself. {% if windows_asks() %}Windows asks for administrator permission, and you can undo it any time on the Blocked page.{% else %}It is running as administrator, so Windows will not ask for permission. You can undo it any time on the Blocked page.{% endif %}</p>
         {% endif %}
     </section>
 </div>

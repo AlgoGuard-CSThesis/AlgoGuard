@@ -364,7 +364,12 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             g.csp_nonce = secrets.token_urlsafe(18)
         return g.csp_nonce
 
-    app.jinja_env.globals.update(csrf_token=csrf_token, csp_nonce=csp_nonce)
+    def windows_asks():
+        """Whether Windows will ask before a Block or Unblock (DEF-44)."""
+        return services.firewall.asks_permission()
+
+    app.jinja_env.globals.update(csrf_token=csrf_token, csp_nonce=csp_nonce,
+                                 windows_asks=windows_asks)
 
     def wants_json():
         return request.endpoint in JSON_ENDPOINTS or g.get("bearer", False)

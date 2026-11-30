@@ -18,9 +18,10 @@
 {%- else -%}<span class="text-muted-soft">-</span>{%- endif -%}
 {%- endmacro %}
 
-{# A Block button (POST /blocked); Windows asks for permission, and outgoing ones warn first. #}
+{# A Block button (POST /blocked); outgoing ones warn first. The question says Windows will ask
+   for permission only when it will: not when AlgoGuard already runs as administrator (DEF-44). #}
 {% macro block_button(address, outgoing=false, label='Block', small=true) -%}
-<form class="inline-form" method="post" action="{{ url_for('block_address') }}" data-confirm="Block {{ address }} on this PC, both ways?{% if outgoing %} This PC connected to it, so it is probably a site you were using.{% endif %} Windows will ask for administrator permission.">
+<form class="inline-form" method="post" action="{{ url_for('block_address') }}" data-confirm="Block {{ address }} on this PC, both ways?{% if outgoing %} This PC connected to it, so it is probably a site you were using.{% endif %}{% if windows_asks() %} Windows will ask for administrator permission.{% endif %}">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="address" value="{{ address }}">
     <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
@@ -29,7 +30,7 @@
 {%- endmacro %}
 
 {% macro unblock_button(address, small=true) -%}
-<form class="inline-form" method="post" action="{{ url_for('unblock_address') }}" data-confirm="Unblock {{ address }} on this PC? Windows will ask for administrator permission.">
+<form class="inline-form" method="post" action="{{ url_for('unblock_address') }}" data-confirm="Unblock {{ address }} on this PC?{% if windows_asks() %} Windows will ask for administrator permission.{% endif %}">
     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
     <input type="hidden" name="address" value="{{ address }}">
     <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
