@@ -72,7 +72,9 @@ def main():
                     ):
                         sessions.append(run_source(page, viewport, source, options, output,
                                                    pages, problems))
-                    visit("/alerts", "alerts")
+                    visit("/alerts", "alerts")  # release 0.8: Incoming, grouped by address
+                    visit("/alerts?direction=all", "alerts-grouped-all")
+                    visit("/alerts?view=list&direction=all", "alerts")
                     boxes = page.locator("input[name=alert_id]")
                     for index in range(min(2, boxes.count())):
                         boxes.nth(index).check()
@@ -83,6 +85,7 @@ def main():
                     visit("/reports", "reports")
                     visit("/logs", "logs")
                     visit("/nodes", "nodes")
+                    walk_addresses(page, visit)
                 else:
                     visit("/admins", "accounts")
                     if viewport == "desktop":
@@ -106,6 +109,7 @@ def main():
                     visit("/logs", "logs")
                     visit("/monitor", "monitor")
                     visit("/simulation", "predict")
+                    walk_addresses(page, visit)
                 expected.add("/no-such-page")
                 visit("/no-such-page", "not-found")
                 page.goto(base + "/", wait_until="load")  # the error page has no menu
@@ -119,6 +123,15 @@ def main():
                 context.close()
         browser.close()
     print(json.dumps({"pages": pages, "problems": problems, "sessions": sessions}))
+
+
+def walk_addresses(page, visit):
+    """Release 0.8: the Addresses page, one address's page and the Blocked page."""
+    visit("/addresses?period=30", "addresses")
+    link = page.locator("a.address-link")
+    if link.count():
+        visit(link.first.get_attribute("href"), "address")
+    visit("/blocked", "blocked", wait=1.5)
 
 
 def watch(page, viewport, role, problems, expected):

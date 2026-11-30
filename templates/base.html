@@ -11,40 +11,74 @@
 </head>
 <body class="{% block body_class %}{% endblock %}">
     {% if request.endpoint != "login" %}
-    <nav class="navbar navbar-expand-xl navbar-dark app-nav">
-        <div class="container-fluid px-3 px-lg-4">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dashboard') }}">
-                <img class="brand-logo" src="{{ url_for('static', filename='Algoguard_Logo.png') }}" alt="" width="34" height="34">
-                <span>Algo<span class="brand-name-accent">Guard</span></span>
-            </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
+    {# Release 0.8: a left menu grouped by task (spec 2026-11-30 section 3). From 992 px it stays
+       beside the page; narrower screens open it from the menu button in the slim top bar. #}
+    {% macro nav_link(current, endpoints, target, icon, label) -%}
+        <li class="nav-item"><a class="nav-link{% if current in endpoints %} active{% endif %}" href="{{ url_for(target) }}"{% if current in endpoints %} aria-current="page"{% endif %} title="{{ label }}"><i class="bi {{ icon }}" aria-hidden="true"></i> <span class="nav-label">{{ label }}</span></a></li>
+    {%- endmacro %}
+    {% macro brand() -%}
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dashboard') }}">
+            <img class="brand-logo" src="{{ url_for('static', filename='Algoguard_Logo.png') }}" alt="" width="34" height="34">
+            <span>Algo<span class="brand-name-accent">Guard</span></span>
+        </a>
+    {%- endmacro %}
+    {% set is_admin = session.get("admin_role") == "Administrator" %}
+    <nav class="app-nav" aria-label="Main menu">
+        <div class="app-topbar">
+            {{ brand() }}
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainNav" aria-controls="mainNav" aria-label="Open the menu">
+                <i class="bi bi-list" aria-hidden="true"></i>
             </button>
-            <div class="collapse navbar-collapse" id="mainNav">
-                {% macro nav_link(current, endpoints, target, icon, label) -%}
-                    <li class="nav-item"><a class="nav-link{% if current in endpoints %} active{% endif %}" href="{{ url_for(target) }}"{% if current in endpoints %} aria-current="page"{% endif %}><i class="bi {{ icon }}" aria-hidden="true"></i> {{ label }}</a></li>
-                {%- endmacro %}
-                <ul class="navbar-nav ms-auto gap-xl-1">
-                    {{ nav_link(request.endpoint, ('dashboard',), 'dashboard', 'bi-grid-1x2', 'Dashboard') }}
-                    {{ nav_link(request.endpoint, ('live_monitor',), 'live_monitor', 'bi-broadcast', 'Live Monitor') }}
-                    {{ nav_link(request.endpoint, ('simulation_demo',), 'simulation_demo', 'bi-activity', 'Predict') }}
-                    {{ nav_link(request.endpoint, ('alert_history',), 'alert_history', 'bi-exclamation-triangle-fill', 'Alerts') }}
-                    {{ nav_link(request.endpoint, ('system_logs',), 'system_logs', 'bi-journal-text', 'Logs') }}
+        </div>
+        <div class="offcanvas-lg offcanvas-start app-sidebar" tabindex="-1" id="mainNav" aria-label="Main menu">
+            <div class="offcanvas-header">
+                {{ brand() }}
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#mainNav" aria-label="Close the menu"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div class="sidebar-brand">{{ brand() }}</div>
+                <div class="nav-groups">
+                    <p class="nav-group-title">Overview</p>
+                    <ul class="nav flex-column">
+                        {{ nav_link(request.endpoint, ('dashboard',), 'dashboard', 'bi-grid-1x2', 'Dashboard') }}
+                    </ul>
+                    <p class="nav-group-title">Watch</p>
+                    <ul class="nav flex-column">
+                        {{ nav_link(request.endpoint, ('live_monitor',), 'live_monitor', 'bi-broadcast', 'Live Monitor') }}
+                        {{ nav_link(request.endpoint, ('simulation_demo',), 'simulation_demo', 'bi-activity', 'Predict') }}
+                    </ul>
+                    <p class="nav-group-title">Investigate</p>
+                    <ul class="nav flex-column">
+                        {{ nav_link(request.endpoint, ('alert_history',), 'alert_history', 'bi-exclamation-triangle-fill', 'Alerts') }}
+                        {% if config.CLOUD_MODE %}{{ nav_link(request.endpoint, ('addresses', 'address_detail'), 'addresses', 'bi-geo-alt', 'Addresses') }}{% endif %}
+                        {{ nav_link(request.endpoint, ('system_logs',), 'system_logs', 'bi-journal-text', 'Logs') }}
+                    </ul>
                     {% if config.CLOUD_MODE %}
-                    {{ nav_link(request.endpoint, ('reports', 'report_detail'), 'reports', 'bi-file-earmark-text', 'Reports') }}
-                    {{ nav_link(request.endpoint, ('nodes',), 'nodes', 'bi-hdd-network', 'Nodes') }}
+                    <p class="nav-group-title">Respond</p>
+                    <ul class="nav flex-column">
+                        {{ nav_link(request.endpoint, ('blocked',), 'blocked', 'bi-slash-circle', 'Blocked') }}
+                    </ul>
+                    <p class="nav-group-title">Cloud</p>
+                    <ul class="nav flex-column">
+                        {{ nav_link(request.endpoint, ('reports', 'report_detail'), 'reports', 'bi-file-earmark-text', 'Reports') }}
+                        {{ nav_link(request.endpoint, ('nodes',), 'nodes', 'bi-hdd-network', 'Nodes') }}
+                        {% if is_admin %}{{ nav_link(request.endpoint, ('computers',), 'computers', 'bi-pc-display', 'Computers') }}{% endif %}
+                    </ul>
                     {% endif %}
-                    {% if session.get("admin_role") == "Administrator" %}
-                    {% if config.CLOUD_MODE %}{{ nav_link(request.endpoint, ('computers',), 'computers', 'bi-pc-display', 'Computers') }}{{ nav_link(request.endpoint, ('retention',), 'retention', 'bi-archive', 'Retention') }}{% endif %}
-                    {{ nav_link(request.endpoint, ('manage_admins',), 'manage_admins', 'bi-people-fill', 'Accounts' if config.CLOUD_MODE else 'Admins') }}
+                    {% if is_admin %}
+                    <p class="nav-group-title">Admin</p>
+                    <ul class="nav flex-column">
+                        {% if config.CLOUD_MODE %}{{ nav_link(request.endpoint, ('retention',), 'retention', 'bi-archive', 'Retention') }}{% endif %}
+                        {{ nav_link(request.endpoint, ('manage_admins',), 'manage_admins', 'bi-people-fill', 'Accounts' if config.CLOUD_MODE else 'Admins') }}
+                    </ul>
                     {% endif %}
-                    <li class="nav-item nav-admin"><span class="nav-link"><i class="bi bi-person-badge"></i> <span class="nav-admin-name" title="{{ session.get("admin_username", "Admin") }}">{{ session.get("admin_username", "Admin") }}</span>{% if config.CLOUD_MODE %} <span class="status-badge cloud-badge" title="Cloud pilot mode: records are uploaded to the shared project">Cloud</span>{% endif %}</span></li>
-                    <li class="nav-item">
-                        <button class="nav-link nav-logout-button" type="button" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal" aria-haspopup="dialog">
-                            <i class="bi bi-box-arrow-right"></i> Logout
-                        </button>
-                    </li>
-                </ul>
+                </div>
+                <div class="sidebar-footer">
+                    <p class="nav-admin" title="{{ session.get("admin_username", "Admin") }}"><i class="bi bi-person-badge" aria-hidden="true"></i> <span class="nav-admin-text"><span class="nav-admin-name" title="{{ session.get("admin_username", "Admin") }}">{{ session.get("admin_username", "Admin") }}</span>{% if config.CLOUD_MODE %} <span class="status-badge cloud-badge" title="Cloud pilot mode: records are uploaded to the shared project">Cloud</span>{% endif %}</span></p>
+                    <button class="nav-link nav-logout-button" type="button" data-bs-toggle="modal" data-bs-target="#logoutConfirmModal" aria-haspopup="dialog" title="Logout">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i> <span class="nav-label">Logout</span>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>

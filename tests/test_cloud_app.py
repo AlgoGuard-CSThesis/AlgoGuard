@@ -40,6 +40,9 @@ from tests.cloud_support import (
 from tests.fake_supabase import _score_matches_policy
 from tests.test_cloud_outbox import drained
 
+# Release 0.8: Alerts opens grouped on Incoming; alerts without a direction (manual predictions)
+# are listed one by one under All.
+EACH = "view=list&direction=all"
 MANUAL_FLOW = {
     "dur": "5.5", "proto": "tcp", "service": "-", "state": "INT", "spkts": "2", "dpkts": "0",
     "sbytes": "900000", "dbytes": "0", "rate": "900",
@@ -164,7 +167,8 @@ def test_times_are_labelled_utc_and_empty_log_messages_stay_blank(cloud):
     logs = client.get("/logs").get_data(as_text=True)
     assert "<th>Timestamp (UTC)</th>" in logs
     assert 'description-cell">None<' not in logs
-    assert "<th>Detected (UTC)</th>" in client.get("/alerts").get_data(as_text=True)
+    assert "<th>Detected (UTC)</th>" in client.get(f"/alerts?{EACH}").get_data(as_text=True)
+    assert "<th>When (UTC)</th>" in client.get("/alerts").get_data(as_text=True)  # grouped
     assert "<th>Time (UTC)</th>" in client.get("/monitor").get_data(as_text=True)
     assert "<th>Decided (UTC)</th>" in client.get("/nodes").get_data(as_text=True)
 
@@ -677,7 +681,7 @@ def test_alert_selection_creates_one_report_with_its_evidence(cloud):
     for event_uuid in uuids:
         wait_for(lambda event_uuid=event_uuid: client.get(
             f"/api/events/{event_uuid}").get_json().get("synced"))
-    page = client.get("/alerts").get_data(as_text=True)
+    page = client.get(f"/alerts?{EACH}").get_data(as_text=True)
     alert_ids = re.findall(r'name="alert_id" value="(\d+)"', page)
     match = re.search(r'name="request_id" value="([^"]+)"', page)
     assert match is not None
@@ -914,17 +918,19 @@ def _typed_alert_page(typed_cloud):
     client = signed_in(typed_cloud.app)
     _, result = _attack_result(client)
     wait_for(lambda: client.get(f"/api/events/{result['event_uuid']}").get_json().get("synced"))
-    return client, client.get("/alerts").get_data(as_text=True)
+    return client, client.get(f"/alerts?{EACH}").get_data(as_text=True)
 
 
 def test_alerts_show_the_type_filter_by_it_and_say_what_to_do(typed_cloud):
     client, page = _typed_alert_page(typed_cloud)
     assert "Exploits" in page and "What to do" in page and 'name="attack_type"' in page
     assert "Level 2: Block the address, then check this PC" in page
-    assert "Exploits" in client.get("/alerts?attack_type=Exploits").get_data(as_text=True)
-    assert "No alerts recorded" in client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    assert "Exploits" in client.get(f"/alerts?attack_type=Exploits&{EACH}").get_data(
+        as_text=True)
+    assert "No alerts recorded" in client.get(f"/alerts?attack_type=Worms&{EACH}").get_data(
+        as_text=True)
     assert client.get("/alerts?attack_type=Phishing").status_code == 200  # ignored, not an error
-    worms = client.get("/alerts?attack_type=Worms").get_data(as_text=True)
+    worms = client.get(f"/alerts?attack_type=Worms&{EACH}").get_data(as_text=True)
     assert '<option value="Worms" selected>' in worms  # the filter stays chosen
 
 

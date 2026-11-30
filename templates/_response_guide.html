@@ -1,19 +1,31 @@
-{# Release 0.7: what to do about an attack (services/response_guide.py). Advice only; AlgoGuard
-   runs nothing. #}
+{# Release 0.7: what to do about an attack (services/response_guide.py). The guide runs nothing;
+   since 0.8 an alert's Block button can block its address when a person presses it. #}
+{% from "_direction.html" import block_button %}
 {% macro response_guide(g, open=false) -%}
 <details class="response-guide"{% if open %} open{% endif %}>
     <summary>What to do</summary>
     <p class="guide-warning">{{ g.false_alarm }}</p>
+    {% if g.trusted_note %}<p class="guide-serious">{{ g.trusted_note }}</p>{% endif %}
     <h3 class="guide-title">Level {{ g.level }}: {{ g.title }}{% if g.meaning %} &middot; {{ g.type }}{% endif %}</h3>
     {% if g.meaning %}<p>{{ g.meaning }}</p>{% endif %}
     {% if g.unclear_note %}<p>{{ g.unclear_note }}{% if g.guesses %} Closest: {{ g.guesses|join(' or ') }}.{% endif %}</p>{% endif %}
     {% if g.serious_note %}<p class="guide-serious">{{ g.serious_note }}</p>{% endif %}
     <ol>{% for step in g.steps %}<li>{{ step }}</li>{% endfor %}</ol>
-    {% if g.command %}
+    {% if g.command and g.block %}
+    <div class="guide-block">{{ block_button(g.command.address, outgoing=g.outgoing, label='Block ' ~ g.command.address) }}</div>
+    <details class="guide-what">
+        <summary>What Block runs</summary>
+        <pre class="guide-command"><code>{{ g.command.block }}</code></pre>
+        <p>Undo it on the Blocked page, or with:</p>
+        <pre class="guide-command"><code>{{ g.command.unblock }}</code></pre>
+    </details>
+    {% elif g.command %}
     <p>To block {{ g.command.address }} on this PC, run this in PowerShell as administrator:</p>
     <pre class="guide-command"><code>{{ g.command.block }}</code></pre>
     <p>To remove the block later:</p>
     <pre class="guide-command"><code>{{ g.command.unblock }}</code></pre>
+    {% elif g.refusal %}
+    <p class="text-muted-soft">AlgoGuard will not block this address. {{ g.refusal }}</p>
     {% elif g.endpoints %}
     <p>AlgoGuard cannot tell which of {{ g.endpoints|join(' and ') }} is outside your network, so it offers no command.</p>
     {% endif %}

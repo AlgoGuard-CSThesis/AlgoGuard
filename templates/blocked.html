@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_direction.html" import address_label, unblock_button %}
+
+{% block title %}Blocked | AlgoGuard{% endblock %}
+
+{% block content %}
+<header class="page-heading"><div><p class="eyebrow">Respond</p><h1>Blocked addresses</h1><p class="page-meta">Addresses blocked in Windows Firewall on this PC by AlgoGuard, inbound and outbound. AlgoGuard never blocks by itself: each one was blocked by a person. They stay blocked until you unblock them here or remove the rules (group AlgoGuard) in Windows Defender Firewall.</p></div></header>
+
+{% if not available %}
+<section class="panel"><div class="empty-state"><i class="bi bi-windows" aria-hidden="true"></i><h2>Blocking works on Windows only</h2></div></section>
+{% else %}
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table data-table align-middle mb-0">
+            <thead><tr><th>Address</th><th>Blocked (UTC)</th><th>By</th><th>Directions</th><th><span class="visually-hidden">Unblock</span></th></tr></thead>
+            <tbody>
+                {% for rule in rules %}
+                <tr>
+                    <td>{{ address_label(rule.address, rule.name) }}</td>
+                    <td class="text-nowrap">{{ rule.blocked_at or 'Unknown' }}</td>
+                    <td>{{ rule.blocked_by or 'Unknown' }}</td>
+                    <td>{{ rule.directions|join(' and ') if rule.directions else 'Unknown' }}</td>
+                    <td>{{ unblock_button(rule.address) }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5"><div class="empty-state"><i class="bi bi-slash-circle" aria-hidden="true"></i><h2>Nothing is blocked</h2><p>Block an address from its page on Addresses, or from an alert's What to do.</p></div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

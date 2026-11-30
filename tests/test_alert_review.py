@@ -1,6 +1,7 @@
 """Alert severity, endpoints, and the Open -> Acknowledged -> Resolved review workflow."""
 
 import math
+import re
 
 import pytest
 
@@ -75,8 +76,10 @@ def test_alerts_show_flow_endpoints_and_move_through_review(authenticated_client
     manual_id = store_attack(model_id, 97.0)  # stored with the "manual" endpoint placeholder
 
     page = authenticated_client.get("/alerts").get_data(as_text=True)
-    assert "10.0.0.5:4444 &rarr; 192.168.1.9:80" in page
-    assert "10.1.2.3 &rarr; 192.168.4.5" in page  # port 0 means "not recorded"
+    # The text a person reads; since DEF-39 the pair may wrap at the arrow (two pieces of HTML).
+    shown = re.sub(r"<[^>]+>", "", page)
+    assert "10.0.0.5:4444 &rarr; 192.168.1.9:80" in shown
+    assert "10.1.2.3 &rarr; 192.168.4.5" in shown  # port 0 means "not recorded"
     assert "Manual entry" in page and "manual:0" not in page
     assert f'action="/alerts/{alert_id}/status"' in page
     assert f'aria-label="Acknowledge alert {alert_id}"' in page
@@ -152,7 +155,8 @@ def test_cloud_alert_severity_and_review_go_through_row_level_security(cloud):
     alert, result = synced_attack(cloud, client)
     assert alert["severity_level"] == severity_for_confidence(result["confidence"])
 
-    page = client.get("/alerts").get_data(as_text=True)
+    # Release 0.8: a manual prediction has no direction, so it is listed under Each alert, All.
+    page = client.get("/alerts?view=list&direction=all").get_data(as_text=True)
     assert f'action="/alerts/{alert["alert_id"]}/status"' in page
     assert 'form="reportForm"' in page and 'id="reportForm"' in page
 
@@ -168,9 +172,11 @@ def test_cloud_alert_severity_and_review_go_through_row_level_security(cloud):
                       if row.get("action") == "alert_status_changed"])
 
     row_form = f'action="/alerts/{alert["alert_id"]}/status"'
-    listed = client.get("/alerts?alert_status=Resolved").get_data(as_text=True)
+    listed = client.get("/alerts?alert_status=Resolved&view=list&direction=all").get_data(
+        as_text=True)
     assert row_form in listed and "review-resolved" in listed
-    assert row_form not in client.get("/alerts?alert_status=Open").get_data(as_text=True)
+    assert row_form not in client.get("/alerts?alert_status=Open&view=list&direction=all"
+                                      ).get_data(as_text=True)
 
 
 def test_cloud_alert_review_refuses_hidden_alerts_and_unknown_states(cloud):

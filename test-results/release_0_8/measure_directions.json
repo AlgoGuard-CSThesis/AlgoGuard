@@ -1,0 +1,117 @@
+{
+  "bundle": "saved_models\\attack_types_v1\\bundle_model_72.joblib",
+  "gap_seconds": 600,
+  "recordings": {
+    "run13/fresh_generator.pcap": {
+      "what": "PC A browsing, generator sites (training run 13 step 4)",
+      "flows": 482,
+      "seconds": 144.8,
+      "this_pc": "192.168.1.225",
+      "flows_by_direction": {
+        "outgoing": 431,
+        "incoming": 51
+      },
+      "alerts": 21,
+      "alerts_by_direction": {
+        "outgoing": 19,
+        "incoming": 2
+      },
+      "alerts_on_incoming_tab": 2,
+      "incoming_alerts_from": {
+        "network": 2
+      },
+      "incidents_all": 17,
+      "incidents_on_incoming_tab": 2,
+      "outgoing_alert_types": {
+        "Exploits": 15,
+        "Unclear": 3,
+        "Fuzzers": 1
+      }
+    },
+    "run13/fresh_unseen.pcap": {
+      "what": "PC A browsing, sites the model never saw (run 13 step 4)",
+      "flows": 655,
+      "seconds": 141.8,
+      "this_pc": "192.168.1.225",
+      "flows_by_direction": {
+        "outgoing": 584,
+        "incoming": 71
+      },
+      "alerts": 27,
+      "alerts_by_direction": {
+        "outgoing": 25,
+        "incoming": 2
+      },
+      "alerts_on_incoming_tab": 2,
+      "incoming_alerts_from": {
+        "internet": 2
+      },
+      "incidents_all": 26,
+      "incidents_on_incoming_tab": 2,
+      "outgoing_alert_types": {
+        "Exploits": 25
+      }
+    },
+    "def19/final_browser.pcap": {
+      "what": "PC A browsing, DEF-19 final check",
+      "flows": 502,
+      "seconds": 142.6,
+      "this_pc": "192.168.1.93",
+      "flows_by_direction": {
+        "outgoing": 427,
+        "incoming": 75
+      },
+      "alerts": 17,
+      "alerts_by_direction": {
+        "outgoing": 17
+      },
+      "alerts_on_incoming_tab": 0,
+      "incoming_alerts_from": {},
+      "incidents_all": 16,
+      "incidents_on_incoming_tab": 0,
+      "outgoing_alert_types": {
+        "Unclear": 8,
+        "Exploits": 7,
+        "Fuzzers": 1,
+        "DoS": 1
+      }
+    },
+    "def19/final_unseen.pcap": {
+      "what": "PC A browsing, unseen sites, DEF-19 final check",
+      "flows": 687,
+      "seconds": 144.8,
+      "this_pc": "192.168.1.93",
+      "flows_by_direction": {
+        "outgoing": 595,
+        "incoming": 92
+      },
+      "alerts": 50,
+      "alerts_by_direction": {
+        "outgoing": 42,
+        "incoming": 8
+      },
+      "alerts_on_incoming_tab": 8,
+      "incoming_alerts_from": {
+        "internet": 6,
+        "network": 2
+      },
+      "incidents_all": 47,
+      "incidents_on_incoming_tab": 8,
+      "outgoing_alert_types": {
+        "Unclear": 9,
+        "Exploits": 30,
+        "Generic": 1,
+        "Fuzzers": 1,
+        "DoS": 1
+      }
+    }
+  },
+  "total": {
+    "flows": 2326,
+    "alerts": 115,
+    "alerts_on_incoming_tab": 12,
+    "incidents_all": 106,
+    "incidents_on_incoming_tab": 12,
+    "seconds": 574.0
+  }
+}

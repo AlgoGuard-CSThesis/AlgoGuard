@@ -37,6 +37,24 @@ def train_stacking_artifact(folder):
     return Path(stacking["model_path"]).read_bytes()
 
 
+def quiet_firewall(run=None):
+    """A Firewall that answers like an empty Windows Firewall and never runs PowerShell
+    (release 0.8). Changes fail unless a test passes its own fake ``run``."""
+    import json
+
+    from services.firewall import Firewall
+
+    def answer(script, timeout):
+        if "Get-NetRoute" in script:
+            return 0, json.dumps({"gateways": ["192.168.50.1"], "dns": ["192.168.50.1"]})
+        if "Get-NetFirewallRule -Group" in script:
+            return 0, "[]"
+        return 1, ""
+
+    return Firewall(run=run or answer, is_admin=lambda: True, windows=True,
+                    local_addresses=lambda: frozenset({"192.168.50.10"}))
+
+
 def make_cloud(tmp_path, artifact, *, approve=True, start=True):
     fake = FakeSupabase().start()
     fake.publish_model(artifact, compatibility_metadata())
@@ -50,6 +68,7 @@ def make_cloud(tmp_path, artifact, *, approve=True, start=True):
         secure_cookies=False,
     )
     services = build_services(cfg)
+    services.firewall = quiet_firewall()  # no test reads or changes this PC's firewall
     app = create_cloud_app(cfg, services=services, start_workers=False)
     app.config["TESTING"] = True
     if start:

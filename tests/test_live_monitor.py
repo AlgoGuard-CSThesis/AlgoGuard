@@ -11,6 +11,7 @@ import pytest
 from services import database_service as db
 from services import live_monitor_service as monitor
 from services.deployment_service import deploy_model
+from services.network_side import REPLAY_DEVICES, REPLAY_PC
 
 DATASET = "algoguard_big.csv"
 
@@ -92,8 +93,9 @@ def test_session_classifies_flows_and_emits_ordered_events(fast_monitor, replay_
     assert 0 <= event["confidence"] <= 100
     assert event["actual"] in {"Normal", "Attack"}
     assert event["match"] == (event["actual"] == event["prediction"])
-    assert event["source_ip"].startswith("10.")
-    assert event["destination_ip"].startswith("192.168.")
+    # Release 0.8: replays come from the simulated network's made-up devices.
+    assert event["source_ip"] in REPLAY_DEVICES
+    assert event["destination_ip"] == REPLAY_PC
 
     totals = session["totals"]
     assert totals["attacks"] + totals["normals"] == totals["flows"]

@@ -104,6 +104,76 @@ def test_cloud_addresses_resolve_and_only_successes_are_cached(monkeypatch):
     assert cloud_addresses("") is None and cloud_addresses(None) is None
 
 
+def test_a_hand_made_block_lands_in_algoguards_group():
+    """Release 0.8: the Blocked page lists rules made with the shown command too."""
+    block, _ = firewall_commands(PUBLIC)
+    assert block.count('-Group "AlgoGuard"') == 2
+
+
+# -- release 0.8: with a direction the guide knows which side to act on ------------------------
+
+
+def test_an_incoming_device_on_your_network_gets_find_it_advice_and_a_command():
+    advice = guide("Reconnaissance", source_ip="192.168.1.40", destination_ip=PRIVATE,
+                   direction="incoming", live=True)
+    assert advice["remote"] == "192.168.1.40" and advice["place"] == "network"
+    assert "A device on your network (192.168.1.40)" in advice["steps"][0]
+    assert "router's list of connected devices" in advice["steps"][0]
+    assert advice["command"]["address"] == "192.168.1.40"
+
+
+def test_an_incoming_address_on_the_internet_is_named_in_the_block_step():
+    advice = guide("DoS", source_ip=PUBLIC, destination_ip=PRIVATE, direction="incoming",
+                   live=True)
+    assert advice["steps"][0].startswith(f"Block {PUBLIC} on your router or firewall")
+    assert advice["command"]["address"] == PUBLIC and advice["false_alarm"] == FALSE_ALARM
+
+
+def test_an_outgoing_alert_says_it_is_probably_browsing():
+    advice = guide("Exploits", source_ip=PRIVATE, destination_ip=PUBLIC, direction="outgoing",
+                   live=True)
+    assert advice["remote"] == PUBLIC and advice["outgoing"]
+    assert advice["steps"][0].startswith(f"This PC connected to {PUBLIC}")
+    assert "Most outgoing alerts" in advice["false_alarm"]
+
+
+def test_replays_and_unknown_clouds_never_get_a_command():
+    for live, cloud in ((False, frozenset()), (True, None), (True, frozenset({PUBLIC}))):
+        advice = guide("DoS", source_ip=PUBLIC, destination_ip=PRIVATE, direction="incoming",
+                       live=live, cloud=cloud)
+        assert advice["command"] is None
+        assert not any("button below" in step for step in advice["steps"])
+    made_up = guide("DoS", source_ip=DOCUMENTATION, destination_ip=PRIVATE,
+                    direction="incoming", live=True)
+    assert made_up["command"] is None and made_up["place"] == "internet"
+
+
+def test_a_trusted_address_is_still_an_alert_with_a_reminder():
+    advice = guide("Exploits", source_ip="192.168.1.40", destination_ip=PRIVATE,
+                   direction="incoming", live=True,
+                   book_entry={"name": "Printer", "trusted": True})
+    assert advice["name"] == "Printer" and advice["trusted"]
+    assert "You marked 192.168.1.40 as trusted (Printer)" in advice["trusted_note"]
+    assert advice["level"] == 2  # trust changes nothing about how serious it is
+    untrusted = guide("Exploits", source_ip="192.168.1.40", destination_ip=PRIVATE,
+                      direction="incoming", live=True, book_entry={"name": "Printer",
+                                                                   "trusted": False})
+    assert untrusted["trusted_note"] is None and untrusted["name"] == "Printer"
+
+
+def test_level_three_still_isolates_this_pc_whatever_the_direction():
+    advice = guide("Backdoor", source_ip=PUBLIC, destination_ip=PRIVATE, direction="incoming",
+                   live=True)
+    assert advice["command"] is None and advice["steps"][0].startswith("Disconnect this PC")
+
+
+def test_without_a_direction_the_0_7_guide_is_unchanged():
+    assert guide("DoS", source_ip=PUBLIC, destination_ip=PRIVATE) == guide(
+        "DoS", source_ip=PUBLIC, destination_ip=PRIVATE, direction=None)
+    assert guide("DoS", source_ip=PUBLIC, destination_ip=PRIVATE, direction="passing")[
+        "steps"][0].startswith("Block the outside address")
+
+
 def test_the_first_step_mentions_a_command_only_when_one_is_shown():
     """DEF-35: no "command below" when the guide shows no command."""
     shown = guide("Reconnaissance", source_ip=PUBLIC, destination_ip=PRIVATE)

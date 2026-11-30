@@ -7,6 +7,8 @@ from uuid import uuid4
 from tests.cloud_support import ADMIN, ANALYST, signed_in
 
 HOUR_AGO = datetime.now(timezone.utc) - timedelta(hours=1)
+# Release 0.8: these alerts have no direction, so they are listed one by one under All.
+EACH = "view=list&direction=all"
 
 
 def seed_alert(fake, node_id, profile_id, description, detected=HOUR_AGO, received=None):
@@ -42,10 +44,10 @@ def test_administrators_choose_one_or_all_computers(cloud):
     seed_alert(cloud.fake, other, cloud.other["profile_id"], "alert on PC B")
     admin = signed_in(cloud.app, ADMIN)
 
-    local = admin.get("/alerts").get_data(as_text=True)
+    local = admin.get(f"/alerts?{EACH}").get_data(as_text=True)
     assert "alert on this computer" in local and "alert on PC B" not in local
 
-    everything = admin.get("/alerts?node=all").get_data(as_text=True)
+    everything = admin.get(f"/alerts?node=all&{EACH}").get_data(as_text=True)
     assert "alert on this computer" in everything and "alert on PC B" in everything
     assert "Lab PC B" in everything and "this computer" in everything
     # The administrator is not a member of PC B: its alerts can be observed, not reviewed here.
@@ -53,7 +55,7 @@ def test_administrators_choose_one_or_all_computers(cloud):
     # Report selection is limited to this installation's own alerts.
     assert len(re.findall(r'name="alert_id"', everything)) == 1
 
-    one = admin.get(f"/alerts?node={other}").get_data(as_text=True)
+    one = admin.get(f"/alerts?node={other}&{EACH}").get_data(as_text=True)
     assert "alert on PC B" in one and "alert on this computer" not in one
 
 
@@ -64,7 +66,7 @@ def test_a_member_of_another_computer_sees_its_alerts_view_only(cloud):
     cloud.fake.approve(cloud.analyst["profile_id"], other)
     seed_alert(cloud.fake, cloud.node, cloud.analyst["profile_id"], "alert on this computer")
     remote = seed_alert(cloud.fake, other, cloud.other["profile_id"], "alert on PC B")
-    page = signed_in(cloud.app, ANALYST).get("/alerts?node=all").get_data(as_text=True)
+    page = signed_in(cloud.app, ANALYST).get(f"/alerts?node=all&{EACH}").get_data(as_text=True)
     assert "alert on this computer" in page and "alert on PC B" in page
     assert page.count("View only") == 1
     assert f"/alerts/{remote['alert_id']}/status" not in page
@@ -88,7 +90,7 @@ def test_rows_separate_the_event_time_from_a_late_upload(cloud):
     detected = datetime.now(timezone.utc) - timedelta(hours=3)
     seed_alert(cloud.fake, cloud.node, cloud.analyst["profile_id"], "uploaded late",
                detected=detected, received=detected + timedelta(minutes=95))
-    page = signed_in(cloud.app, ANALYST).get("/alerts").get_data(as_text=True)
+    page = signed_in(cloud.app, ANALYST).get(f"/alerts?{EACH}").get_data(as_text=True)
     assert detected.strftime("%Y-%m-%d %H:%M:%S") in page
     assert "Received" in page and "95 min after the event" in page
 
@@ -99,7 +101,7 @@ def test_alert_dates_filter_and_the_review_returns_to_the_same_view(cloud):
     recent = seed_alert(cloud.fake, cloud.node, cloud.analyst["profile_id"], "this week")
     analyst = signed_in(cloud.app, ANALYST)
     since = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
-    page = analyst.get(f"/alerts?date_from={since}").get_data(as_text=True)
+    page = analyst.get(f"/alerts?date_from={since}&{EACH}").get_data(as_text=True)
     assert "this week" in page and "forty days ago" not in page
     response = analyst.post(f"/alerts/{recent['alert_id']}/status", data={
         "_csrf_token": analyst.csrf, "alert_status": "Acknowledged", "node": "all",

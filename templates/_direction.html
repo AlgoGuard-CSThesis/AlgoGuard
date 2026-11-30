@@ -1,0 +1,38 @@
+{# Release 0.8: which way a flow went, and who the other side is (services/network_side.py). #}
+{% macro direction_badge(direction, place=none) -%}
+{%- if direction == 'incoming' -%}
+<span class="status-badge way-in" title="Another device started this connection to this PC">Incoming{% if place %} &middot; {{ 'your network' if place == 'network' else 'internet' }}{% endif %}</span>
+{%- elif direction == 'outgoing' -%}
+<span class="status-badge way-out" title="This PC started this connection">Outgoing{% if place %} &middot; {{ 'your network' if place == 'network' else 'internet' }}{% endif %}</span>
+{%- elif direction == 'passing' -%}
+<span class="status-badge score-none" title="Traffic between two other devices">Between other devices</span>
+{%- endif -%}
+{%- endmacro %}
+
+{# An address with this PC's name for it; the link opens its address page. #}
+{% macro address_label(address, name=none, trusted=false, link=true, node=none) -%}
+{%- if address -%}
+{%- if link -%}<a class="mono address-link" href="{{ url_for('address_detail', address=address, node=node or none) }}">{{ address }}</a>{%- else -%}<span class="mono">{{ address }}</span>{%- endif -%}
+{%- if name %} <span class="address-name">{{ name }}</span>{% endif -%}
+{%- if trusted %} <span class="status-badge trusted-badge" title="You marked this address as trusted. Its alerts still show.">Trusted</span>{% endif -%}
+{%- else -%}<span class="text-muted-soft">-</span>{%- endif -%}
+{%- endmacro %}
+
+{# A Block button (POST /blocked); Windows asks for permission, and outgoing ones warn first. #}
+{% macro block_button(address, outgoing=false, label='Block', small=true) -%}
+<form class="inline-form" method="post" action="{{ url_for('block_address') }}" data-confirm="Block {{ address }} on this PC, both ways?{% if outgoing %} This PC connected to it, so it is probably a site you were using.{% endif %} Windows will ask for administrator permission.">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="address" value="{{ address }}">
+    <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+    <button class="btn {{ 'btn-sm' if small else '' }} btn-outline-danger" type="submit"><i class="bi bi-slash-circle" aria-hidden="true"></i> {{ label }}</button>
+</form>
+{%- endmacro %}
+
+{% macro unblock_button(address, small=true) -%}
+<form class="inline-form" method="post" action="{{ url_for('unblock_address') }}" data-confirm="Unblock {{ address }} on this PC? Windows will ask for administrator permission.">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="address" value="{{ address }}">
+    <input type="hidden" name="next" value="{{ request.full_path if request.query_string else request.path }}">
+    <button class="btn {{ 'btn-sm' if small else '' }} btn-outline-light" type="submit"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Unblock</button>
+</form>
+{%- endmacro %}

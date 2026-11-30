@@ -48,6 +48,27 @@ TYPE_NAMES = {"Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic",
               "Reconnaissance", "Shellcode", "Worms"}
 PREDICTION_KEYS = {"predicted_label", "confidence_score", "latency_ms", "model_name",
                    "input_payload", *SCORE_KEYS, *TYPE_KEYS}
+TRAFFIC_KEYS = {"source_ip", "destination_ip", "source_port", "destination_port", "protocol",
+                "packet_size", "flags", "dataset_source", "feature_payload"}
+# Release 0.8 (20261130010000): each flow's direction, and the alert view's new columns.
+DIRECTIONS = ("incoming", "outgoing", "passing")
+DETAIL_TRAFFIC_KEYS = ("direction", "source_port", "destination_port", "protocol",
+                       "dataset_source")
+INCIDENT_GAP = timedelta(minutes=10)
+_STAMP = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}")
+
+
+def _remote(traffic):
+    """The other side of a flow seen from its computer, as the migration's functions say."""
+    if traffic.get("direction") == "incoming":
+        return traffic.get("source_ip")
+    if traffic.get("direction") == "outgoing":
+        return traffic.get("destination_ip")
+    return None
+
+
+def _first_twenty(values):
+    return sorted(values)[:20]
 
 
 def _type_matches_policy(prediction):
@@ -134,6 +155,10 @@ def _matches(row, column, operator, value):
     if operator == "in":
         options = {_unquote(item) for item in _split_top(value.strip("()"))}
         return actual is not None and str(actual) in options
+    if operator == "is":
+        if value != "null":
+            raise Refusal(400, "unsupported operator")
+        return actual is None
     if operator in ("gte", "lte"):
         if actual is None:
             return False
@@ -180,6 +205,8 @@ class FakeSupabase:
         self.attack_scores = True
         # False imitates a database without the release 0.7 attack-type migration.
         self.attack_types = True
+        # False imitates a database without the release 0.8 direction migration.
+        self.directions = True
         self.access_ttl = 3600
         self.calls = []
         self.logouts = []
@@ -403,7 +430,9 @@ class FakeSupabase:
                              "source_ip": traffic["source_ip"],
                              "destination_ip": traffic["destination_ip"],
                              **{key: prediction.get(key) for key in SCORE_KEYS},
-                             **{key: prediction.get(key) for key in TYPE_KEYS}})
+                             **{key: prediction.get(key) for key in TYPE_KEYS},
+                             **({key: traffic.get(key) for key in DETAIL_TRAFFIC_KEYS}
+                                if self.directions else {})})
         else:
             rows = list(self.tables[table])
         if table in NODE_SCOPED:
@@ -433,6 +462,10 @@ class FakeSupabase:
             raise Refusal(400, "column does not exist")
         if table == "prediction" and not self.attack_types and any(
                 name == "select" and "attack_type" in value for name, value in query):
+            raise Refusal(400, "column does not exist")
+        if table in ("network_traffic", "alert_detail") and not self.directions and any(
+                (name == "select" and "direction" in value) or name == "direction"
+                or (name in ("and", "or") and "direction." in value) for name, value in query):
             raise Refusal(400, "column does not exist")
         rows = self._visible(table, profile)
         for name, value in query:
@@ -568,6 +601,11 @@ class FakeSupabase:
             if not _score_matches_policy(event["prediction"]) or not _type_matches_policy(
                     event["prediction"]):
                 raise Refusal(400, "invalid flow reference or value")
+            traffic_keys = TRAFFIC_KEYS | ({"direction"} if self.directions else set())
+            if not isinstance(event.get("traffic"), dict) or set(event["traffic"]) - traffic_keys:
+                raise Refusal(400, "invalid flow")
+            if event["traffic"].get("direction") not in (None, *DIRECTIONS):
+                raise Refusal(400, "invalid flow values")
             if event.get("capture_id") is not None:
                 capture = next((row for row in self.tables["capture_session"]
                                 if row["capture_id"] == event["capture_id"]), None)
@@ -630,6 +668,141 @@ class FakeSupabase:
                 "persistence": "committed",
             })
         return answer
+
+    # -- release 0.8: addresses and incidents (20261130010000) ----------------------------------
+
+    def _require_directions(self):
+        if not self.directions:
+            raise Refusal(404, "unknown function")
+
+    def _flows(self, profile):
+        """(traffic, prediction, alert or None) for every flow the profile may read."""
+        traffic = {row["traffic_id"]: row for row in self._visible("network_traffic", profile)}
+        alerts = {row["prediction_id"]: row for row in self._visible("alert", profile)}
+        for prediction in self._visible("prediction", profile):
+            flow = traffic.get(prediction["traffic_id"])
+            if flow is not None:
+                yield flow, prediction, alerts.get(prediction["prediction_id"])
+
+    def _rpc_address_summary(self, body, profile):
+        self._require_directions()
+        node, since, address = body.get("p_node_id"), body.get("p_since"), body.get("p_address")
+        order, limit, offset = (body.get("p_order", "attacks"), body.get("p_limit", 50),
+                                body.get("p_offset", 0))
+        if (order not in ("attacks", "recent") or not isinstance(limit, int)
+                or not 1 <= limit <= 100 or not isinstance(offset, int)
+                or not 0 <= offset <= 1_000_000
+                or (since is not None and not _STAMP.fullmatch(str(since)))
+                or (address is not None and len(str(address)) > 64)):
+            raise Refusal(400, "invalid address query")
+        groups = {}
+        for flow, prediction, alert in self._flows(profile):
+            remote = _remote(flow)
+            if (remote is None or (node is not None and flow["node_id"] != node)
+                    or (since is not None and flow["timestamp"] < since)
+                    or (address is not None and remote != address)):
+                continue
+            row = groups.setdefault((flow["node_id"], remote), {
+                "node_id": flow["node_id"], "address": remote, "flows": 0, "incoming": 0,
+                "outgoing": 0, "attacks": 0, "alerts": 0, "open_alerts": 0, "first_seen": None,
+                "last_seen": None, "types": set(), "ports": set(), "live": False})
+            row["flows"] += 1
+            row[flow["direction"]] += 1
+            row["attacks"] += prediction["predicted_label"] == "Attack"
+            if alert is not None:
+                row["alerts"] += 1
+                row["open_alerts"] += alert["alert_status"] == "Open"
+            stamp = flow["timestamp"]
+            row["first_seen"] = min(filter(None, (row["first_seen"], stamp)))
+            row["last_seen"] = max(filter(None, (row["last_seen"], stamp)))
+            if prediction.get("attack_type"):
+                row["types"].add(prediction["attack_type"])
+            if flow["direction"] == "incoming" and (flow.get("destination_port") or 0) > 0:
+                row["ports"].add(flow["destination_port"])
+            row["live"] = row["live"] or flow.get("dataset_source") == "live_capture"
+        rows = sorted(groups.values(), key=lambda row: row["address"])
+        rows.sort(key=lambda row: row["last_seen"], reverse=True)
+        if order == "attacks":
+            rows.sort(key=lambda row: row["attacks"], reverse=True)
+        return [{**row, "types": sorted(row["types"]), "ports": _first_twenty(row["ports"]),
+                 "port_count": len(row["ports"])} for row in rows[offset:offset + limit]]
+
+    def _rpc_alert_incidents(self, body, profile):
+        self._require_directions()
+        node = body.get("p_node_id")
+        date_from, date_to = body.get("p_from"), body.get("p_to")
+        status, kind, way = body.get("p_status"), body.get("p_type"), body.get("p_direction")
+        limit, offset = body.get("p_limit", 50), body.get("p_offset", 0)
+        if (not isinstance(limit, int) or not 1 <= limit <= 100 or not isinstance(offset, int)
+                or not 0 <= offset <= 1_000_000
+                or any(value is not None and not _STAMP.fullmatch(str(value))
+                       for value in (date_from, date_to))
+                or status not in (None, "Open", "Acknowledged", "Resolved")
+                or way not in (None, "incoming", "outgoing")
+                or (kind is not None and len(str(kind)) > 40)):
+            raise Refusal(400, "invalid incident query")
+        streams = {}
+        for flow, prediction, alert in self._flows(profile):
+            remote = _remote(flow)
+            if (alert is None or remote is None
+                    or (node is not None and alert["node_id"] != node)
+                    or (date_from is not None and alert["detected_at"] < date_from)
+                    or (date_to is not None and alert["detected_at"] > date_to)
+                    or (status is not None and alert["alert_status"] != status)
+                    or (kind is not None and prediction.get("attack_type") != kind)
+                    or (way is not None and flow["direction"] != way)):
+                continue
+            streams.setdefault((alert["node_id"], remote, flow["direction"]), []).append(
+                (alert, prediction, flow))
+        incidents = []
+        for (node_id, remote, direction), items in streams.items():
+            items.sort(key=lambda item: item[0]["detected_at"])
+            current, previous = None, None
+            for alert, prediction, flow in items:
+                moment = _parse_time(alert["detected_at"])
+                if current is None or previous is None or moment - previous > INCIDENT_GAP:
+                    current = {"node_id": node_id, "address": remote, "direction": direction,
+                               "first_at": alert["detected_at"], "alerts": 0, "open_alerts": 0,
+                               "acknowledged_alerts": 0, "types": set(), "ports": set(),
+                               "live": False}
+                    incidents.append(current)
+                current["last_at"] = alert["detected_at"]
+                current["alerts"] += 1
+                current["open_alerts"] += alert["alert_status"] == "Open"
+                current["acknowledged_alerts"] += alert["alert_status"] == "Acknowledged"
+                if prediction.get("attack_type"):
+                    current["types"].add(prediction["attack_type"])
+                if direction == "incoming" and (flow.get("destination_port") or 0) > 0:
+                    current["ports"].add(flow["destination_port"])
+                current["live"] = current["live"] or flow.get("dataset_source") == "live_capture"
+                previous = moment
+        incidents.sort(key=lambda row: (row["address"], row["direction"]))
+        incidents.sort(key=lambda row: row["last_at"], reverse=True)
+        return [{**row, "types": sorted(row["types"]), "ports": _first_twenty(row["ports"]),
+                 "port_count": len(row["ports"])} for row in incidents[offset:offset + limit]]
+
+    def _rpc_set_incident_status(self, body, profile):
+        self._require_directions()
+        node, address, way = body.get("p_node_id"), body.get("p_address"), body.get("p_direction")
+        first, last, status = body.get("p_first"), body.get("p_last"), body.get("p_status")
+        if (status not in ("Open", "Acknowledged", "Resolved")
+                or way not in ("incoming", "outgoing")
+                or not isinstance(address, str) or not 2 <= len(address) <= 64
+                or not all(isinstance(value, str) and _STAMP.fullmatch(value)
+                           for value in (first, last)) or first > last):
+            raise Refusal(400, "invalid incident")
+        if not self._can_write(profile, node):
+            raise Refusal(403, "access denied")
+        changed = 0
+        with self.lock:
+            for flow, _prediction, alert in list(self._flows(profile)):
+                if (alert is not None and alert["node_id"] == node
+                        and flow.get("direction") == way and _remote(flow) == address
+                        and first <= alert["detected_at"] <= last
+                        and alert["alert_status"] != status):
+                    alert["alert_status"] = status
+                    changed += 1
+        return changed
 
     def _rpc_open_cloud_capture(self, body, profile):
         self._require_writer(body, profile)

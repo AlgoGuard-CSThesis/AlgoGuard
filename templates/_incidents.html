@@ -1,0 +1,44 @@
+{# Release 0.8: alerts grouped by address (spec 2026-11-30 section 6.2). Alerts from one address in
+   one direction belong together until it goes quiet for more than ten minutes. Included by
+   alerts.html, so its macros and choices are in scope. #}
+{% from "_direction.html" import address_label, block_button, direction_badge %}
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table data-table align-middle mb-0 incident-table">
+            <thead><tr><th>Address</th><th>Computer</th><th>When (UTC)</th><th>Alerts</th><th>Types</th><th>Ports</th><th>Review all</th><th>Act</th></tr></thead>
+            <tbody>
+                {% for item in incidents %}
+                <tr>
+                    <td>{{ address_label(item.address, item.name, item.trusted, node=none if item.writable else item.node_id) }}<small>{{ direction_badge(item.direction, item.place) }}</small></td>
+                    <td class="computer-cell">{{ item.computer or 'Unknown computer' }}<small><code>{{ item.node_id[:8] }}</code>{% if item.writable %} &middot; this computer{% endif %}</small></td>
+                    <td class="text-nowrap">{{ item.first_at }}{% if item.last_at != item.first_at %}<small>to {{ item.last_at }}</small>{% endif %}</td>
+                    <td><strong>{{ item.alerts }}</strong><small>{{ item.open_alerts }} open{% if item.acknowledged_alerts %} &middot; {{ item.acknowledged_alerts }} acknowledged{% endif %}</small></td>
+                    <td class="types-cell">{% if item.types %}{{ item.types|map('replace', 'Unclear', 'Type unclear')|join(', ') }}{% else %}<span class="text-muted-soft">No type</span>{% endif %}</td>
+                    <td>{% if item.port_count %}{{ item.port_count }} port{{ '' if item.port_count == 1 else 's' }}<small class="mono">{{ item.ports[:5]|join(', ') }}{% if item.port_count > 5 %}, ...{% endif %}</small>{% if item.scan %}<small class="scan-note">A port scan looks like this</small>{% endif %}{% else %}<span class="text-muted-soft">-</span>{% endif %}</td>
+                    <td>
+                        {% if item.writable %}
+                        <form class="inline-form" method="post" action="{{ url_for('update_incident') }}">
+                            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+                            {{ kept_fields() }}
+                            <input type="hidden" name="incident_address" value="{{ item.address }}"><input type="hidden" name="incident_direction" value="{{ item.direction }}"><input type="hidden" name="first" value="{{ item.first_at }}"><input type="hidden" name="last" value="{{ item.last_at }}">
+                            {% if item.open_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Acknowledged" aria-label="Acknowledge all {{ item.alerts }} alerts from {{ item.address }}">Acknowledge all</button>{% endif %}
+                            {% if item.open_alerts or item.acknowledged_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Resolved" aria-label="Resolve all {{ item.alerts }} alerts from {{ item.address }}">Resolve all</button>{% else %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Open" aria-label="Reopen all {{ item.alerts }} alerts from {{ item.address }}">Reopen all</button>{% endif %}
+                        </form>
+                        {% else %}<span class="text-muted-soft" title="Review these alerts on the computer that recorded them">View only</span>{% endif %}
+                    </td>
+                    <td class="incident-actions">
+                        <a class="btn btn-sm btn-outline-light" href="{{ item.alerts_url }}"><i class="bi bi-list-ul" aria-hidden="true"></i> Show alerts</a>
+                        {% if item.block %}{{ block_button(item.address, outgoing=item.direction == 'outgoing') }}{% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="8"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2><p>{% if direction != 'all' %}No {{ direction }} alerts match. Other alerts may be under All.{% else %}Alerts appear here after their records upload.{% endif %} Alerts recorded before 0.8, and Manual Prediction results, are shown under Each alert.</p></div></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="pagination-bar">
+        {% if offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=[offset - page_size, 0]|max, view=view, direction=direction, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}"><i class="bi bi-chevron-left" aria-hidden="true"></i> Newer</a>{% endif %}
+        {% if next_offset %}<a class="btn btn-sm btn-outline-light" href="{{ url_for('alert_history', offset=next_offset, view=view, direction=direction, alert_status=alert_status or none, node=scope.value or none, date_from=dates.date_from or none, date_to=dates.date_to or none, attack_type=attack_type or none) }}">Older <i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}
+    </div>
+</section>

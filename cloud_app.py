@@ -26,16 +26,17 @@ import hmac
 import json
 import secrets
 import socket
+import threading
 from collections import namedtuple
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import cast
 from urllib.parse import urlsplit
 from uuid import UUID, uuid4, uuid5
 
-from flask import Flask, flash, g, jsonify, redirect, render_template, request, url_for
+from flask import Flask, abort, flash, g, jsonify, redirect, render_template, request, url_for
 from flask import session as flask_session
 
 from app_version import app_version
@@ -46,6 +47,7 @@ from cloud_monitor import (
     attack_scores_supported,
     attack_types_supported,
     deployment_summary,
+    directions_supported,
     flow_event,
 )
 from cloud_outbox import Outbox, restrict_owner
@@ -54,9 +56,13 @@ from cloud_sync import SyncWorker, audit
 from model_delivery import ActiveModelStore
 from model_runtime import ModelDeliveryError, verify_manifest
 from node_enrollment import local_node_id
+from services.address_book import NAME_LENGTH, AddressBook
 from services.alert_policy import ALERT_STATUSES
 from services.attack_types import ATTACK_TYPES, TYPE_FIELDS, UNAVAILABLE, UNCLEAR, load_type_part
+from services.firewall import Firewall
 from services.live_monitor_service import get_options
+from services.network_side import parse as parse_address
+from services.network_side import place, remote_address
 from services.password_policy import PASSWORD_RULE_TEXT, password_is_strong
 from services.response_guide import LEVEL_OF, cloud_addresses, guide
 from services.simulation_service import (
@@ -127,6 +133,9 @@ class CloudServices:
     sync: SyncWorker
     models: ActiveModelStore
     monitor: CloudMonitor
+    # Release 0.8: this PC's names for addresses, and its Windows Firewall blocks.
+    address_book: AddressBook
+    firewall: Firewall
 
     def close(self):
         self.monitor.shutdown()
@@ -144,7 +153,9 @@ def build_services(cfg):
     models = ActiveModelStore(state_dir / "models")
     monitor = CloudMonitor(auth, outbox, sync, models)
     sync.health = lambda context: node_health_report(context, outbox, models, monitor)
-    return CloudServices(node_id, auth, outbox, sync, models, monitor)
+    book = AddressBook(state_dir / "address-book.json")
+    monitor.address_name = lambda address: (book.get(address) or {}).get("name") or None
+    return CloudServices(node_id, auth, outbox, sync, models, monitor, book, Firewall())
 
 
 def node_health_report(context, outbox, models, monitor):
@@ -260,6 +271,25 @@ def _date_bounds(values):
 
 
 TYPE_FILTERS = ATTACK_TYPES + (UNCLEAR,)
+# Release 0.8 (spec 2026-11-30 sections 4.6 and 6.2).
+ALERT_VIEWS = ("grouped", "list")
+DIRECTION_TABS = ("incoming", "outgoing", "all")
+SCAN_PORTS = 20  # an incident that touched this many ports looks like a port scan
+ADDRESS_PERIODS = {"1": 1, "7": 7, "30": 30}  # days shown on the Addresses page
+BLOCK_OUTCOMES = {
+    "done": "blocked on this PC, both ways. Undo it on the Blocked page.",
+    "declined": "Windows did not get permission, so nothing was blocked.",
+    "failed": "Windows Firewall did not take the rule, so nothing was blocked.",
+    "refused": "AlgoGuard does not block this address.",
+    "unavailable": "blocking works on Windows only.",
+}
+UNBLOCK_OUTCOMES = {
+    "done": "unblocked on this PC.",
+    "declined": "Windows did not get permission, so the block stays.",
+    "failed": "Windows Firewall did not remove the rule, so the block stays.",
+    "refused": "that is not an IP address.",
+    "unavailable": "blocking works on Windows only.",
+}
 
 
 def _list_view(values):
@@ -283,6 +313,14 @@ def _list_view(values):
         except ValueError:
             continue
         kept[key] = value
+    # Release 0.8: the view, the direction tab and an address filter come back too.
+    for key, allowed in (("view", ALERT_VIEWS), ("direction", DIRECTION_TABS)):
+        value = (values.get(key) or "").strip()
+        if value in allowed:
+            kept[key] = value
+    address = parse_address((values.get("address") or "").strip() or None)
+    if address is not None:
+        kept["address"] = str(address)
     return kept
 
 
@@ -310,6 +348,9 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
     if start_workers:
         services.sync.start()
         atexit.register(services.close)
+        # Release 0.8: reading Windows Firewall takes a few seconds the first time.
+        threading.Thread(target=services.firewall.warm, name="firewall-warm",
+                         daemon=True).start()
 
     def csrf_token():
         token = session.get("_csrf_token")
@@ -828,10 +869,65 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
         return jsonify({"status": "success", "event_uuid": event_uuid, **state,
                         "synced": state["persistence"] == "synced"})
 
+    def scope_node(scope):
+        """The node argument of the 0.8 cloud functions for a node_scope choice (None = all)."""
+        if scope["value"] == "all":
+            return None
+        return UUID(scope["value"]) if scope["value"] else services.node_id
+
+    def alert_row(row, scope, names, cloud, supported):
+        """One alert for the list view: computer, direction, this PC's name for the other side,
+        and its guide with a Block button where Block may act (release 0.8)."""
+        local = str(services.node_id)
+        writable = row["node_id"] == local
+        way = row.get("direction")
+        remote = remote_address(way, row.get("source_ip"), row.get("destination_ip"))
+        entry = names.get(remote) if remote and writable else None
+        live = (row.get("dataset_source") == "live_capture") if "dataset_source" in row else None
+        # Block acts on this installation's own live alerts only, and refuses some addresses
+        # (this PC, the router, DNS servers, the cloud): the guide then offers no Block at all.
+        refusal = (services.firewall.refusal(remote, live=True, cloud=cloud)
+                   if remote and writable and supported and live else None)
+        advice = guide(row.get("attack_type"), row.get("attack_type_guess_1"),
+                       row.get("attack_type_guess_2"), row.get("source_ip"),
+                       row.get("destination_ip"), cloud=cloud, direction=way, live=live,
+                       book_entry=entry,
+                       blockable=bool(remote and writable and supported and refusal is None))
+        advice["block"] = bool(remote and advice["command"])
+        advice["refusal"] = refusal
+        return {
+            **row, "computer": scope["names"].get(row["node_id"]),
+            "received_at": _utc_text(row.get("created_at")),
+            "upload_delay": _upload_delay(row.get("detected_at"), row.get("created_at")),
+            "writable": writable, "remote": remote, "place": place(remote) if remote else None,
+            "name": (entry or {}).get("name"), "trusted": bool((entry or {}).get("trusted")),
+            "guide": advice,
+        }
+
+    def incident_row(row, scope, names, cloud):
+        local = str(services.node_id)
+        writable = row["node_id"] == local
+        entry = names.get(row["address"]) if writable else None
+        refusal = (services.firewall.refusal(row["address"], live=bool(row.get("live")),
+                                             cloud=cloud) if writable else None)
+        return {
+            **row, "computer": scope["names"].get(row["node_id"]), "writable": writable,
+            "place": place(row["address"]), "name": (entry or {}).get("name"),
+            "trusted": bool((entry or {}).get("trusted")),
+            "scan": (row.get("port_count") or 0) >= SCAN_PORTS,
+            "block": writable and refusal is None, "refusal": refusal,
+            "alerts_url": url_for(
+                "alert_history", view="list", direction=row["direction"], address=row["address"],
+                node=None if writable else row["node_id"], date_from=row["first_at"][:10],
+                date_to=row["last_at"][:10]),
+        }
+
     @app.get("/alerts")
     def alert_history():
         offset = _offset()
         alert_status = request.args.get("alert_status", "").strip()[:40]
+        if alert_status not in ALERT_STATUSES:
+            alert_status = ""
         attack_type = request.args.get("attack_type", "").strip()[:40]
         if attack_type not in TYPE_FILTERS:
             attack_type = ""
@@ -839,33 +935,223 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
         between = _date_bounds(dates)
         repo = g.repo
         scope = node_scope(repo)
-        filters = {key: value for key, value in (("alert_status", alert_status),
-                                                 ("attack_type", attack_type)) if value}
-        page = repo.list_records(
-            "alert_detail", offset=offset, page_size=PAGE_SIZE, descending=True,
-            filters=filters or None, between=between, **scope["query"])
-        local = str(services.node_id)
+        # Release 0.8: Incoming first, grouped by address; both need the cloud's 0.8 update.
+        supported = directions_supported(repo)
+        view = request.args.get("view", "grouped")
+        view = view if view in ALERT_VIEWS else "grouped"
+        direction = request.args.get("direction", "incoming")
+        direction = direction if direction in DIRECTION_TABS else "incoming"
+        parsed = parse_address(request.args.get("address", "").strip() or None)
+        address = str(parsed) if parsed is not None else ""
+        if not supported:
+            view, direction = "list", "all"
         # Release 0.7: each alert's response guide; the cloud's own addresses never get a
         # block command, and while they are unknown no command is offered.
         cloud = cloud_addresses(cfg.supabase_url)
-        # Changes stay local (6B.1): a review goes to this installation's own alerts only, so
-        # another computer's alerts are view only here, even for a member of that computer.
-        alerts = [
-            {**row, "computer": scope["names"].get(row["node_id"]),
-             "received_at": _utc_text(row.get("created_at")),
-             "upload_delay": _upload_delay(row.get("detected_at"), row.get("created_at")),
-             "writable": row["node_id"] == local,
-             "guide": guide(row.get("attack_type"), row.get("attack_type_guess_1"),
-                            row.get("attack_type_guess_2"), row.get("source_ip"),
-                            row.get("destination_ip"), cloud=cloud)}
-            for row in page.rows
-        ]
+        names = services.address_book.all()
+        alerts, incidents, next_offset = [], [], None
+        type_status = {key: value for key, value in (("alert_status", alert_status),
+                                                     ("attack_type", attack_type)) if value}
+        # Alerts recorded before 0.8, and manual predictions, have no direction: the Incoming and
+        # Outgoing tabs never show them, so the page says when some exist instead of hiding them.
+        undirected = supported and direction != "all" and not address and bool(
+            repo.list_records("alert_detail", page_size=1, filters={**type_status,
+                                                                    "direction": None},
+                              between=between, **scope["query"]).rows)
+        if view == "grouped" and not address:
+            rows = repo.alert_incidents(
+                scope_node(scope), between[0] if between else None,
+                between[1] if between else None, alert_status or None, attack_type or None,
+                None if direction == "all" else direction, PAGE_SIZE + 1, offset)
+            next_offset = offset + PAGE_SIZE if len(rows) > PAGE_SIZE else None
+            incidents = [incident_row(row, scope, names, cloud) for row in rows[:PAGE_SIZE]]
+        else:
+            view = "list"
+            filters = dict(type_status)
+            if supported and direction != "all":
+                filters["direction"] = direction
+            page = repo.list_records(
+                "alert_detail", offset=offset, page_size=PAGE_SIZE, descending=True,
+                filters=filters or None, between=between, address=address or None,
+                **scope["query"])
+            next_offset = page.next_offset
+            # Changes stay local (6B.1): a review goes to this installation's own alerts only, so
+            # another computer's alerts are view only here, even for a member of that computer.
+            alerts = [alert_row(row, scope, names, cloud, supported) for row in page.rows]
         return render_template(
-            "alerts.html", alerts=alerts, next_offset=page.next_offset, offset=offset,
-            page_size=PAGE_SIZE, alert_status=alert_status, report_request_id=str(uuid4()),
-            node_id=str(services.node_id), alert_statuses=ALERT_STATUSES, scope=scope,
-            dates=dates, attack_type=attack_type, attack_type_options=TYPE_FILTERS,
+            "alerts.html", alerts=alerts, incidents=incidents, next_offset=next_offset,
+            offset=offset, page_size=PAGE_SIZE, alert_status=alert_status,
+            report_request_id=str(uuid4()), node_id=str(services.node_id),
+            alert_statuses=ALERT_STATUSES, scope=scope, dates=dates, attack_type=attack_type,
+            attack_type_options=TYPE_FILTERS, view=view, direction=direction, address=address,
+            directions_supported=supported, scan_ports=SCAN_PORTS, undirected=undirected,
         )
+
+    @app.post("/alerts/incident")
+    def update_incident():
+        """Review every alert of one incident at once (release 0.8)."""
+        form = request.form
+        back = url_for("alert_history", **_list_view(form))
+        alert_status = form.get("alert_status", "")
+        if alert_status not in ALERT_STATUSES:
+            flash("Choose Open, Acknowledged, or Resolved.", "danger")
+            return redirect(back)
+        address = parse_address(form.get("incident_address"))
+        try:
+            changed = g.repo.set_incident_status(
+                str(address) if address is not None else "", form.get("incident_direction", ""),
+                form.get("first", ""), form.get("last", ""), alert_status)
+        except RepositoryError as error:
+            if error.category not in ("validation", "not_found", "permission"):
+                raise
+            flash("That incident is unavailable on this installation.", "warning")
+            return redirect(back)
+        audit(services.outbox, g.repo.context, "Alerts", "incident_status_changed", "Success",
+              f"{changed} alerts from {address} ({form.get('first')} to {form.get('last')} UTC) "
+              f"marked {alert_status}.")
+        flash(f"{changed} alert{'' if changed == 1 else 's'} from {address} marked "
+              f"{alert_status}.", "success")
+        return redirect(back)
+
+    # -- release 0.8: addresses, names and Block (spec 2026-11-30 sections 5 and 7) ------------
+
+    def address_row(row, scope, names):
+        writable = row["node_id"] == str(services.node_id)
+        entry = names.get(row["address"]) if writable else None
+        return {**row, "computer": scope["names"].get(row["node_id"]), "writable": writable,
+                "place": place(row["address"]), "name": (entry or {}).get("name"),
+                "trusted": bool((entry or {}).get("trusted"))}
+
+    def address_or_404(address):
+        parsed = parse_address(address)
+        if parsed is None:
+            abort(404)
+        return str(parsed)
+
+    @app.get("/addresses")
+    def addresses():
+        repo = g.repo
+        scope = node_scope(repo)
+        period = request.args.get("period", "7")
+        period = period if period in ADDRESS_PERIODS else "7"
+        order = request.args.get("order", "attacks")
+        order = order if order in ("attacks", "recent") else "attacks"
+        offset = _offset()
+        supported = directions_supported(repo)
+        rows, next_offset = [], None
+        if supported:
+            since = (datetime.now(timezone.utc) - timedelta(days=ADDRESS_PERIODS[period])
+                     ).strftime("%Y-%m-%d %H:%M:%S")
+            found = repo.address_summary(scope_node(scope), since, None, order, PAGE_SIZE + 1,
+                                         offset)
+            next_offset = offset + PAGE_SIZE if len(found) > PAGE_SIZE else None
+            names = services.address_book.all()
+            rows = [address_row(row, scope, names) for row in found[:PAGE_SIZE]]
+        blocked = {rule["address"] for rule in services.firewall.blocked()} if rows else set()
+        return render_template(
+            "addresses.html", rows=rows, scope=scope, period=period, order=order, offset=offset,
+            next_offset=next_offset, page_size=PAGE_SIZE, supported=supported, blocked=blocked,
+            periods=ADDRESS_PERIODS, scan_ports=SCAN_PORTS)
+
+    @app.get("/addresses/<address>")
+    def address_detail(address):
+        text = address_or_404(address)
+        repo = g.repo
+        scope = node_scope(repo)
+        supported = directions_supported(repo)
+        names = services.address_book.all()
+        summary = ([address_row(row, scope, names) for row in repo.address_summary(
+            scope_node(scope), None, text, "attacks", 100, 0)] if supported else [])
+        cloud = cloud_addresses(cfg.supabase_url)
+        alerts = [alert_row(row, scope, names, cloud, supported) for row in repo.list_records(
+            "alert_detail", page_size=PAGE_SIZE, descending=True, address=text,
+            **scope["query"]).rows]
+        local = next((row for row in summary if row["writable"]), None)
+        rules = services.firewall.blocked()
+        return render_template(
+            "address.html", address=text, place=place(text), summary=summary, local=local,
+            entry=names.get(text) or {}, alerts=alerts, scope=scope, supported=supported,
+            blocked=any(rule["address"] == text for rule in rules),
+            refusal=services.firewall.refusal(text, live=bool(local and local["live"]),
+                                              cloud=cloud),
+            firewall_available=services.firewall.available, scan_ports=SCAN_PORTS,
+            name_length=NAME_LENGTH)
+
+    @app.post("/addresses/<address>/name")
+    def name_address(address):
+        text = address_or_404(address)
+        try:
+            entry = services.address_book.set(text, request.form.get("name", ""),
+                                              request.form.get("trusted") == "on")
+        except ValueError as error:
+            flash(str(error), "danger")
+            return redirect(url_for("address_detail", address=text))
+        if entry is None:
+            message = f"The name for {text} was removed."
+        else:
+            message = (f"{text} is now called {entry['name'] or 'nothing'}"
+                       + (" and marked trusted." if entry["trusted"] else "."))
+        audit(services.outbox, g.repo.context, "Addresses", "address_named", "Success", message)
+        flash(message, "success")
+        return redirect(url_for("address_detail", address=text))
+
+    def seen_live(text):
+        """Whether this installation saw the address in live capture (the cloud says so)."""
+        if not directions_supported(g.repo):
+            return False
+        rows = g.repo.address_summary(services.node_id, None, text, "attacks", 1, 0)
+        return bool(rows and rows[0].get("live"))
+
+    def back_from(form, fallback):
+        target = form.get("next") or ""
+        return _safe_next_url(target) if target else url_for(fallback)
+
+    @app.get("/blocked")
+    def blocked():
+        names = services.address_book.all()
+        rules = [{**rule, "name": (names.get(rule["address"]) or {}).get("name")}
+                 for rule in services.firewall.blocked()]
+        return render_template("blocked.html", rules=rules,
+                               available=services.firewall.available)
+
+    @app.post("/blocked")
+    def block_address():
+        back = back_from(request.form, "blocked")
+        parsed = parse_address(request.form.get("address"))
+        if parsed is None:
+            flash("That is not an IP address.", "danger")
+            return redirect(back)
+        text = str(parsed)
+        live = seen_live(text)
+        cloud = cloud_addresses(cfg.supabase_url)
+        reason = services.firewall.refusal(text, live=live, cloud=cloud)
+        if reason:
+            audit(services.outbox, g.repo.context, "Firewall", "block_refused", "Failure",
+                  f"{text} was not blocked: {reason}")
+            flash(f"AlgoGuard did not block {text}. {reason}", "warning")
+            return redirect(back)
+        outcome = services.firewall.block(text, by=g.identity.username, live=live, cloud=cloud)
+        audit(services.outbox, g.repo.context, "Firewall", f"block_{outcome}",
+              "Success" if outcome == "done" else "Failure",
+              f"Block {text} on this PC: {BLOCK_OUTCOMES[outcome]}")
+        flash(f"{text}: {BLOCK_OUTCOMES[outcome]}", "success" if outcome == "done" else "warning")
+        return redirect(back)
+
+    @app.post("/blocked/remove")
+    def unblock_address():
+        back = back_from(request.form, "blocked")
+        parsed = parse_address(request.form.get("address"))
+        if parsed is None:
+            flash("That is not an IP address.", "danger")
+            return redirect(back)
+        text = str(parsed)
+        outcome = services.firewall.unblock(text)
+        audit(services.outbox, g.repo.context, "Firewall", f"unblock_{outcome}",
+              "Success" if outcome == "done" else "Failure",
+              f"Unblock {text} on this PC: {UNBLOCK_OUTCOMES[outcome]}")
+        flash(f"{text}: {UNBLOCK_OUTCOMES[outcome]}",
+              "success" if outcome == "done" else "warning")
+        return redirect(back)
 
     @app.post("/alerts/<int:alert_id>/status")
     def update_alert(alert_id):

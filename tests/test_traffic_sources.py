@@ -16,6 +16,7 @@ from services import live_monitor_service as monitor
 from services import traffic_source_service as traffic_sources
 from services.deployment_service import load_active_artifact
 from services.flow_tracker_service import PacketInfo
+from services.network_side import REPLAY_DEVICES, REPLAY_PC
 from services.traffic_source_service import (
     CsvReplaySource,
     PcapReplaySource,
@@ -183,8 +184,29 @@ def test_csv_source_replays_rows_with_labels(tmp_path, trained_bundle):
 
     event = source.next_event()
     assert event["actual"] in {"Normal", "Attack"}
-    assert event["source_ip"].startswith("10.")
+    assert event["source_ip"] in REPLAY_DEVICES and event["destination_ip"] == REPLAY_PC
     assert event["end_reason"] == "replay"
+
+
+def test_csv_replay_sends_every_flow_from_one_of_twelve_made_up_devices(tmp_path):
+    """Release 0.8: a small simulated network, so the address page and incidents mean something
+    in a replay. Which device sends a row is chosen at random, never from its label."""
+    rows = 400
+    frame = pd.DataFrame({"value": range(rows), "label": ["Attack", "Normal"] * (rows // 2)})
+    flipped = frame.assign(label=["Normal", "Attack"] * (rows // 2))
+    sources = []
+    for data in (frame, flipped):
+        path = tmp_path / f"replay_{len(sources)}.csv"
+        data.to_csv(path, index=False)
+        replay = CsvReplaySource(str(path))
+        replay._rng.seed(8)
+        replay.prepare()
+        events = [replay.next_event() for _ in range(rows)]
+        assert {event["destination_ip"] for event in events} == {REPLAY_PC}
+        assert {event["source_port"] for event in events} == {0}
+        sources.append([event["source_ip"] for event in events])
+    assert set(sources[0]) == set(REPLAY_DEVICES)  # all twelve take part
+    assert sources[0] == sources[1]  # the same draw whatever the labels say
 
 
 @pytest.mark.parametrize(
