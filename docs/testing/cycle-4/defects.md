@@ -172,9 +172,9 @@ lookups. This is deduced from the counts: the report keeps no addresses.
 | Severity / Priority | Low / Medium (wording only: nothing changes without the person's OK) |
 | Build | cdcadaa (main, the code of release 0.8.1, 73bb830) |
 | Environment | PC A, Windows 11, AlgoGuard from the repository folder started as administrator (the launcher's Restart as administrator) with live capture, signed in to the hosted pilot |
-| Status | Fixed: release 0.8.2, merged into main as 8790741 and pushed (2026-12-01); closes with the check on PC A |
+| Status | Closed (2026-12-01): release 0.8.2, merged into main as 8790741 and pushed; the check on PC A passed (Test Log v1.1 row 85) |
 | Fixed in commit | 4cd784a (branch `fix/0.8.2`), merged as 8790741: the question and the address page mention Windows' permission only when Windows will ask (`Firewall.asks_permission()`, given to the pages as `windows_asks`); otherwise the page says AlgoGuard is running as administrator, so Windows will not ask |
-| Re-test | On the branch: `tests/test_release_0_8_2.py`, both ways (written first; the runs-as-administrator case failed on the old wording, then passed). On PC A after the merge: the page of a live address says "It is running as administrator, so Windows will not ask for permission." when AlgoGuard runs as administrator |
+| Re-test | On the branch: `tests/test_release_0_8_2.py`, both ways (written first; the runs-as-administrator case failed on the old wording, then passed). On PC A after the merge (0.8.3+3383af8, row 85): the page of a live address says "It is running as administrator, so Windows will not ask for permission." with AlgoGuard running as administrator: Pass |
 
 **Steps to reproduce:** start AlgoGuard as administrator (the launcher's Restart as administrator),
 run live capture, open the page of an address seen in it, press Block.

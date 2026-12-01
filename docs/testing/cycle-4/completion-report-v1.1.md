@@ -60,7 +60,9 @@ and at 1366 px the Live Monitor's feed hid its Saved column, and for the sample 
 Actual, behind a sideways scroll (DEF-48). The Lead Architect chose to fix them before the package
 goes to respondents. The browser walk was given two checks first (every table cell laid out as a
 cell, and no sideways scroll in the feed at 1366 px); both failed on 0.8.2 and pass on 0.8.3,
-committed on main as 3afb525 (rows 77 to 83).
+committed on main as 3afb525 (rows 77 to 83), pushed, with CI passed (row 84). Last, DEF-44 was
+checked on PC A with 0.8.3 running as administrator (row 85). All ten defects of the cycle,
+DEF-39 to DEF-48, are closed.
 
 The analyst package for respondents is 0.8.3+3afb525
 (`C:\Users\Public\Downloads\AlgoGuard-analyst-0.8.3+3afb525.zip`, 90 files, SHA-256
@@ -86,7 +88,7 @@ home network, and no flow at all counted as incoming from the internet (62 of 32
 | C4-INT-01 Integration | TC4-07, TC4-08 | Pass on main (73bb830): 124 passed, 6 skipped (opt-in and capture tests). The sustained-load test, which skipped itself on 6b0b7d3 because the PC was busy, passed on an idle PC on 6b0b7d3, on the branch and on 73bb830. Release 0.8.2 on its branch and 0.8.3 on main: 124 passed, 6 skipped, the sustained-load test among the passed |
 | C4-SYS-01 Directions | TC4-09 to TC4-11, TC4-27 | Pass. TC4-11 with 0.8.1, on the branch and again on main: 119 alerts, 4 on the Incoming tab, none of this PC's own connections incoming. TC4-27 on main (73bb830): 268 live flows, every one with a direction, none incoming from the internet (62 of 323 with 0.8.0) and none between other devices; all 57 records of the test's own connections outgoing. On PC A's own installation in the hosted pilot (main cdcadaa, 0.8.1): the 300 stored live flows all with a direction, none incoming from the internet, the 4 live false alarms all typed. DEF-41, DEF-42 and DEF-43 found here, all closed |
 | C4-SYS-02 The 0.8 pages | TC4-12 to TC4-16 | Pass |
-| C4-SEC-01 Block safety | TC4-17 to TC4-20, TC4-25 | Pass. TC4-17 to TC4-20 with a fake PowerShell; TC4-25 a real Block and Unblock on PC A (2026-12-01): two rules added and removed, both recorded in the pilot's audit log. DEF-44 found (wording), fixed in 0.8.2, merged and pushed; it closes with the check on PC A |
+| C4-SEC-01 Block safety | TC4-17 to TC4-20, TC4-25 | Pass. TC4-17 to TC4-20 with a fake PowerShell; TC4-25 a real Block and Unblock on PC A (2026-12-01): two rules added and removed, both recorded in the pilot's audit log. DEF-44 found (wording), fixed in 0.8.2 and checked on PC A with 0.8.3: closed |
 | C4-USE-01 Usability | TC4-21 | Pass on main (73bb830): 81 pages at 1366 and 390 px, 0 problems, 0 overflow. DEF-39 found and fixed. Release 0.8.2 on its branch (e868f49): 83 pages, 0 problems, 0 overflow, and the new check that a success message stays while pointed at and then fades, at both widths; DEF-45 (the check's own flaw) found and fixed. The Lead Architect's request that success messages fade is in 0.8.2. The review of the pages on main found DEF-47 and DEF-48 (layout, since 0.8.0); the walk was given checks for both, which failed on 0.8.2 and pass on 0.8.3 (3afb525): 83 pages, 0 problems, 0 overflow, no cell out of the table layout, the Live Monitor's feed without a sideways scroll at 1366 px |
 | C4-REG-01 Regression and compatibility | TC4-22 to TC4-24, TC4-26 | Pass: 0.7 uploads accepted by the 0.8 database; the switch-on applied and checked (TC4-26); clean install of the package for respondents, 0.8.1+73bb830, with the real bundle; the guide without a direction unchanged. Clean install of 0.8.2+4cd784a from its branch, and of 0.8.3+3afb525, the package for respondents, on main |
 
@@ -99,7 +101,7 @@ home network, and no flow at all counted as incoming from the internet (62 of 32
 | DEF-41 This PC's own connections count as incoming when a record starts with the server's packet | Medium | TC4-27 | 2651970, fe9f0c6, 06d9067 (release 0.8.1), merged as 73bb830 | Closed |
 | DEF-42 On Windows this PC's broadcast addresses are unknown, so a device's broadcast to the network counts as between other devices | Low | TC4-27 (DEF-41's re-test) | 06d9067, merged as 73bb830 | Closed |
 | DEF-43 The live check matches the test's connections by the local port alone | Low (test only) | TC4-27 (DEF-41's re-test) | 5160f7d, merged as 73bb830 | Closed |
-| DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator | Low (wording only) | TC4-25 | 4cd784a (release 0.8.2), merged as 8790741 | Fixed, merged and pushed; closes with the check on PC A |
+| DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator | Low (wording only) | TC4-25 | 4cd784a (release 0.8.2), merged as 8790741 | Closed |
 | DEF-45 The walk's new fade check leaves a page while the browser still fetches its icon | Low (test only) | TC4-21 on 4cd784a | e868f49, merged as 8790741 | Closed |
 | DEF-46 Two evidence scripts in the records have lines longer than the lint allows | Low (records only) | TC4-04 on main after 0.8.2's merge, and CI | 25e0e3a | Closed |
 | DEF-47 In the grouped Alerts view the Act column does not fill its row | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Closed |
@@ -150,9 +152,9 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
    77 to 83); pushed with the records at the Lead Architect's "Push now" (25e0e3a..3383af8), CI
    run 46552171393 passed on both Pythons (row 84). Respondents get
    `AlgoGuard-analyst-0.8.3+3afb525.zip`. No cloud change.
-9. On PC A, start AlgoGuard from the repository folder as administrator and open the page of an
-   address seen in live capture: it should say "It is running as administrator, so Windows will
-   not ask for permission." This closes DEF-44.
+9. **Done (2026-12-01).** On PC A, AlgoGuard 0.8.3 started as administrator: the page of an
+   address seen in live capture says "It is running as administrator, so Windows will not ask for
+   permission." DEF-44 closed (row 85).
 
 ## 5. Limits and risks
 
@@ -183,7 +185,7 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 
 ## 6. Evidence
 
-- Test Log v1.1 rows 1 to 84 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
+- Test Log v1.1 rows 1 to 85 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
   DEF-39 to DEF-48.
 - `test-results/release_0_8/measure_directions.md` and `.json` (TC4-11 with 0.8.0).
 - `test-results/release_0_8/ui/` (walk report and screenshots on fb33aca, TC4-21) and
@@ -221,4 +223,4 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 
 Draft for the Lead Architect. Accepting it closes cycle 4's records as version 1.1, tagged
 `test-cycle-4-v1.1`. TC4-25 is in (rows 64 and 65). Releases 0.8.2 and 0.8.3 are merged and
-pushed, with CI passed; DEF-44 waits only for the check on PC A (section 4, step 9).
+pushed, with CI passed, and every defect of the cycle, DEF-39 to DEF-48, is closed.
