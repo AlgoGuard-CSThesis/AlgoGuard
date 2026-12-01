@@ -223,11 +223,25 @@ def record(page, viewport, role, name, status, output, pages):
             .map(element => element.tagName.toLowerCase() + '.' + [...element.classList].join('.')
                  + ' ' + Math.round(element.getBoundingClientRect().width) + 'px');
     }""") if overflow > 0 else []
+    desktop = viewport == "desktop"
+    # Release 0.8.3: at the desktop width every table cell is laid out as a cell; a cell made
+    # a flex box no longer fills its row (DEF-47). Hidden cells are fine.
+    loose_cells = page.evaluate("""() => [...document.querySelectorAll('td, th')]
+        .filter(cell => !['table-cell', 'none'].includes(getComputedStyle(cell).display))
+        .slice(0, 5)
+        .map(cell => cell.tagName.toLowerCase() + '.' + [...cell.classList].join('.') + ' '
+             + getComputedStyle(cell).display)""") if desktop else []
+    # ... and the Live Monitor's feed fits its panel without a sideways scroll (DEF-48).
+    feed_overflow = page.evaluate("""() => {
+        const feed = document.querySelector('.monitor-feed-scroll');
+        return feed ? feed.scrollWidth - feed.clientWidth : 0;
+    }""") if desktop and name.startswith("monitor") else 0
     shot = output / f"{viewport}-{role}-{name}.jpg"
     page.screenshot(path=str(shot), type="jpeg", quality=55, full_page=True)
     pages.append({"viewport": viewport, "role": role, "page": name, "status": status,
                   "url": page.url, "title": page.title(), "overflow_px": overflow,
-                  "overflowing_elements": wide, "screenshot": shot.name})
+                  "overflowing_elements": wide, "loose_cells": loose_cells,
+                  "feed_overflow_px": feed_overflow, "screenshot": shot.name})
 
 
 def wait_state(page, accept, seconds):

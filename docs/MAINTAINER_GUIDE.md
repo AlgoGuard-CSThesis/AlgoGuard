@@ -326,7 +326,9 @@ Two release checks are opt-in because they take longer and need more than the la
   `CLEAN_INSTALL_REPORT=<file>` are optional).
 - `set RUN_UI_WALK=1` with `UI_WALK_PYTHON=<python.exe of an environment with playwright>` walks
   every page in Microsoft Edge at 1366 px and 390 px (`tests/integration/test_ui_walk.py`;
-  `UI_WALK_OUTPUT=<folder>` keeps the report and screenshots).
+  `UI_WALK_OUTPUT=<folder>` keeps the report and screenshots). Besides errors and pages wider
+  than the screen it checks that a success message fades, and at 1366 px that every table cell
+  is laid out as a cell and that the Live Monitor's feed needs no sideways scroll.
 - `set RUN_LIVE_DIRECTIONS=1` captures this PC's own traffic on the adapter that carries the route
   to the internet for a few minutes, while the test opens a few public web sites, and checks
   each flow's direction end to end (`tests/integration/test_live_directions.py`, release 0.8;

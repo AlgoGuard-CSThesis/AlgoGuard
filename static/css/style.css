@@ -800,10 +800,12 @@ code {
     margin-top: 1.25rem;
 }
 
-/* The timeline chart needs more room than the dashboard's narrow side column. */
+/* The timeline chart beside the feed. Release 0.8.3 (DEF-48): the chart takes a fixed share of
+   the row (it took 1.35 to 1 before), so the feed, with its direction and Saved columns, fits a
+   1366 px screen without a sideways scroll. */
 @media (min-width: 1101px) {
     .monitor-layout {
-        grid-template-columns: minmax(0, 1.35fr) minmax(340px, 1fr);
+        grid-template-columns: minmax(0, 1fr) minmax(280px, 26%);
     }
 }
 
@@ -1031,10 +1033,15 @@ code {
     font-size: 0.82rem;
 }
 
-/* The cloud feed adds a Saved column; endpoints wrap at the arrow to make room. */
+/* The cloud feed adds a Saved column; endpoints wrap at the arrow to make room, and so does
+   the direction under them when space is short (release 0.8.3, DEF-48). */
 .feed-table.cloud-feed .feed-endpoints {
     white-space: normal;
     line-height: 1.25;
+}
+
+.feed-table.cloud-feed .endpoint-side .status-badge {
+    white-space: normal;
 }
 
 .feed-table.cloud-feed td,

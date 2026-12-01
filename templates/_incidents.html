@@ -26,9 +26,12 @@
                         </form>
                         {% else %}<span class="text-muted-soft" title="Review these alerts on the computer that recorded them">View only</span>{% endif %}
                     </td>
-                    <td class="incident-actions">
-                        <a class="btn btn-sm btn-outline-light" href="{{ item.alerts_url }}"><i class="bi bi-list-ul" aria-hidden="true"></i> Show alerts</a>
-                        {% if item.block %}{{ block_button(item.address, outgoing=item.direction == 'outgoing') }}{% endif %}
+                    <td>
+                        {# Release 0.8.3 (DEF-47): the buttons share a box inside the cell, so the cell stays a table cell and lines up with its row. #}
+                        <div class="incident-actions">
+                            <a class="btn btn-sm btn-outline-light" href="{{ item.alerts_url }}"><i class="bi bi-list-ul" aria-hidden="true"></i> Show alerts</a>
+                            {% if item.block %}{{ block_button(item.address, outgoing=item.direction == 'outgoing') }}{% endif %}
+                        </div>
                     </td>
                 </tr>
                 {% else %}
