@@ -1,7 +1,7 @@
-# AlgoGuard test cycle 4: Test Completion Report (release 0.8, 0.8.1 and 0.8.2)
+# AlgoGuard test cycle 4: Test Completion Report (release 0.8 to 0.8.3)
 
 Version 1.1 · 2026-12-01 · Status: **draft, for the Lead Architect** · Plan: `test-plan.md` ·
-Log: `test-log-v1.1.md` · Defects: `defects.md` · Board: Testing Kanban, cards C4-*, DEF-39 to DEF-45
+Log: `test-log-v1.1.md` · Defects: `defects.md` · Board: Testing Kanban, cards C4-*, DEF-39 to DEF-48
 
 Version 1.0, accepted on 2026-11-30 and tagged `test-cycle-4-v1.0`, stays unchanged in
 `completion-report.md`.
@@ -11,11 +11,12 @@ Version 1.0, accepted on 2026-11-30 and tagged `test-cycle-4-v1.0`, stays unchan
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-30 | The cycle on the branch and on main, up to DEF-41 (Test Log rows 1-39); accepted |
-| 1.1 | 2026-12-01 | The switch-on applied on the hosted pilot and checked; the sustained-load test on an idle PC; DEF-41 fixed as release 0.8.1, merged into main as 73bb830 at the Lead Architect's decision and re-tested on main; DEF-42 and DEF-43 found and fixed; the 0.8.1 package for respondents (Test Log v1.1 rows 40 on); on PC A's own installation the live session in the hosted pilot and a real Block and Unblock (TC4-25), which found DEF-44; release 0.8.2 (DEF-44's fix and the Lead Architect's request that success messages fade) on branch `fix/0.8.2` (rows 63 on) |
+| 1.1 | 2026-12-01 | The switch-on applied on the hosted pilot and checked; the sustained-load test on an idle PC; DEF-41 fixed as release 0.8.1, merged into main as 73bb830 at the Lead Architect's decision and re-tested on main; DEF-42 and DEF-43 found and fixed; the 0.8.1 package for respondents (Test Log v1.1 rows 40 on); on PC A's own installation the live session in the hosted pilot and a real Block and Unblock (TC4-25), which found DEF-44; release 0.8.2 (DEF-44's fix and the Lead Architect's request that success messages fade) on branch `fix/0.8.2`, DEF-45 found and fixed there, merged into main as 8790741 and pushed, DEF-46 found and fixed on main; the review of the pages at the Lead Architect's request found DEF-47 and DEF-48, fixed on main as release 0.8.3 (rows 63 on) |
 
 ## 1. Verdict
 
-Release 0.8.1 is on main and is the release for respondents. Release 0.8 (who is connecting:
+Release 0.8.3 is on main and is the release for respondents; it waits for the Lead Architect's
+push (section 4). Release 0.8 (who is connecting:
 directions, grouped alerts, addresses and Block, in a left-menu layout) passed its cycle and was
 merged as 6b0b7d3 on 2026-11-30. The Lead Architect switched it on in the hosted pilot the same
 day (TC4-26), and the read-only checks after it passed: the pilot has 0.8's database and lost no
@@ -46,14 +47,26 @@ change, not a defect, row 66).
 permission only when Windows will ask) and makes a message that something worked fade after eight
 seconds, held while pointed at; warnings and errors stay until closed. Its lanes passed on the
 branch (rows 67 to 72); the browser walk now also checks the fading in a real browser, and its
-first run found a flaw in that new check (DEF-45, test only), fixed on the branch. 0.8.2 waits
-for the Lead Architect's merge, after which it replaces 0.8.1 as the release for respondents
-(section 4).
+first run found a flaw in that new check (DEF-45, test only), fixed on the branch. With AlgoGuard
+closed on PC A, the Lead Architect chose "Merge and push": 0.8.2 was merged as 8790741 and pushed.
+Its first CI run stopped at the lint step on three long lines in two evidence scripts of that
+day's records (DEF-46, records only), fixed in 25e0e3a; CI then passed on both Pythons, and the
+offline suite passed on main (a first run lost the launcher window's logo once, a passing fault
+of this PC's test environment; rows 73 to 76).
 
-The analyst package is 0.8.1+73bb830 (`C:\Users\Public\Downloads\AlgoGuard-analyst-0.8.1+73bb830.zip`,
-90 files, SHA-256 3AEF9A839436A5CF827A080ABF8AF2E460B4E272AA030676DAFF704154185C1F). It replaces
-0.8.0+6b0b7d3 for respondents; against it, only BUILD, the version, the analyst guide and the three
-changed services differ. 0.8.1 needs no cloud change: the hosted pilot already has 0.8's database.
+**Release 0.8.3.** Asked to check the UI, the review of the pages found two layout faults, both
+older than 0.8.2: in the grouped Alerts view the Act column's cell did not fill its row (DEF-47),
+and at 1366 px the Live Monitor's feed hid its Saved column, and for the sample replay also
+Actual, behind a sideways scroll (DEF-48). The Lead Architect chose to fix them before the package
+goes to respondents. The browser walk was given two checks first (every table cell laid out as a
+cell, and no sideways scroll in the feed at 1366 px); both failed on 0.8.2 and pass on 0.8.3,
+committed on main as 3afb525 (rows 77 to 83).
+
+The analyst package for respondents is 0.8.3+3afb525
+(`C:\Users\Public\Downloads\AlgoGuard-analyst-0.8.3+3afb525.zip`, 90 files, SHA-256
+F8B4EE073A790CC638471D8A366BC90435620564680CFBC3E638B654D3F8E7AB), passed by a clean install from
+the same commit (row 83). It replaces 0.8.1+73bb830, which was built but never sent. No 0.8 release
+needs a cloud change beyond 0.8's migration, which the hosted pilot already has.
 
 **What it changes for a person (TC4-11 and TC4-27).** On four recordings of PC A's own browsing
 (9.6 minutes, 2,326 flows) the active model raised 115 alerts with 0.8.0 and 119 with 0.8.1, all
@@ -69,13 +82,13 @@ home network, and no flow at all counted as incoming from the internet (62 of 32
 |---|---|---|
 | C4-DOC-01 Test plan | plan v1.0 | Done |
 | C4-ENV-01 Environment | TC4-01, TC4-02 | Pass |
-| C4-UNT-01 Unit, lint, type check | TC4-03 to TC4-06 | Pass on main (73bb830, release 0.8.1): 1,027 passed, ruff clean, pyright 0, node 11; CI on Python 3.14.6 and 3.14.10. Before: on main 6b0b7d3 (0.8.0) and on the branch (fe9f0c6, 06d9067). DEF-40 found and fixed. Release 0.8.2 on branch `fix/0.8.2` (4cd784a): 1,030 passed, ruff clean, pyright 0, node 16 (5 new for the fading messages) |
-| C4-INT-01 Integration | TC4-07, TC4-08 | Pass on main (73bb830): 124 passed, 6 skipped (opt-in and capture tests). The sustained-load test, which skipped itself on 6b0b7d3 because the PC was busy, passed on an idle PC on 6b0b7d3, on the branch and on 73bb830. Release 0.8.2 on its branch: 124 passed, 6 skipped, the sustained-load test among the passed |
+| C4-UNT-01 Unit, lint, type check | TC4-03 to TC4-06 | Pass on main (73bb830, release 0.8.1): 1,027 passed, ruff clean, pyright 0, node 11; CI on Python 3.14.6 and 3.14.10. Before: on main 6b0b7d3 (0.8.0) and on the branch (fe9f0c6, 06d9067). DEF-40 found and fixed. Release 0.8.2 on branch `fix/0.8.2` (4cd784a): 1,030 passed, ruff clean, pyright 0, node 16 (5 new for the fading messages); on main 25e0e3a 1,030 passed and CI passed on both Pythons, after DEF-46 (lint on records) was found and fixed. Release 0.8.3 (3afb525): 1,030 passed, ruff clean, pyright 0, node 16 |
+| C4-INT-01 Integration | TC4-07, TC4-08 | Pass on main (73bb830): 124 passed, 6 skipped (opt-in and capture tests). The sustained-load test, which skipped itself on 6b0b7d3 because the PC was busy, passed on an idle PC on 6b0b7d3, on the branch and on 73bb830. Release 0.8.2 on its branch and 0.8.3 on main: 124 passed, 6 skipped, the sustained-load test among the passed |
 | C4-SYS-01 Directions | TC4-09 to TC4-11, TC4-27 | Pass. TC4-11 with 0.8.1, on the branch and again on main: 119 alerts, 4 on the Incoming tab, none of this PC's own connections incoming. TC4-27 on main (73bb830): 268 live flows, every one with a direction, none incoming from the internet (62 of 323 with 0.8.0) and none between other devices; all 57 records of the test's own connections outgoing. On PC A's own installation in the hosted pilot (main cdcadaa, 0.8.1): the 300 stored live flows all with a direction, none incoming from the internet, the 4 live false alarms all typed. DEF-41, DEF-42 and DEF-43 found here, all closed |
 | C4-SYS-02 The 0.8 pages | TC4-12 to TC4-16 | Pass |
-| C4-SEC-01 Block safety | TC4-17 to TC4-20, TC4-25 | Pass. TC4-17 to TC4-20 with a fake PowerShell; TC4-25 a real Block and Unblock on PC A (2026-12-01): two rules added and removed, both recorded in the pilot's audit log. DEF-44 found (wording), fixed in 0.8.2 on the branch |
-| C4-USE-01 Usability | TC4-21 | Pass on main (73bb830): 81 pages at 1366 and 390 px, 0 problems, 0 overflow. DEF-39 found and fixed. Release 0.8.2 on its branch (e868f49): 83 pages, 0 problems, 0 overflow, and the new check that a success message stays while pointed at and then fades, at both widths; DEF-45 (the check's own flaw) found and fixed. The Lead Architect's request that success messages fade is in 0.8.2 |
-| C4-REG-01 Regression and compatibility | TC4-22 to TC4-24, TC4-26 | Pass: 0.7 uploads accepted by the 0.8 database; the switch-on applied and checked (TC4-26); clean install of the package for respondents, 0.8.1+73bb830, with the real bundle; the guide without a direction unchanged. Clean install of 0.8.2+4cd784a from its branch |
+| C4-SEC-01 Block safety | TC4-17 to TC4-20, TC4-25 | Pass. TC4-17 to TC4-20 with a fake PowerShell; TC4-25 a real Block and Unblock on PC A (2026-12-01): two rules added and removed, both recorded in the pilot's audit log. DEF-44 found (wording), fixed in 0.8.2, merged and pushed; it closes with the check on PC A |
+| C4-USE-01 Usability | TC4-21 | Pass on main (73bb830): 81 pages at 1366 and 390 px, 0 problems, 0 overflow. DEF-39 found and fixed. Release 0.8.2 on its branch (e868f49): 83 pages, 0 problems, 0 overflow, and the new check that a success message stays while pointed at and then fades, at both widths; DEF-45 (the check's own flaw) found and fixed. The Lead Architect's request that success messages fade is in 0.8.2. The review of the pages on main found DEF-47 and DEF-48 (layout, since 0.8.0); the walk was given checks for both, which failed on 0.8.2 and pass on 0.8.3 (3afb525): 83 pages, 0 problems, 0 overflow, no cell out of the table layout, the Live Monitor's feed without a sideways scroll at 1366 px |
+| C4-REG-01 Regression and compatibility | TC4-22 to TC4-24, TC4-26 | Pass: 0.7 uploads accepted by the 0.8 database; the switch-on applied and checked (TC4-26); clean install of the package for respondents, 0.8.1+73bb830, with the real bundle; the guide without a direction unchanged. Clean install of 0.8.2+4cd784a from its branch, and of 0.8.3+3afb525, the package for respondents, on main |
 
 ## 3. Defects
 
@@ -86,8 +99,11 @@ home network, and no flow at all counted as incoming from the internet (62 of 32
 | DEF-41 This PC's own connections count as incoming when a record starts with the server's packet | Medium | TC4-27 | 2651970, fe9f0c6, 06d9067 (release 0.8.1), merged as 73bb830 | Closed |
 | DEF-42 On Windows this PC's broadcast addresses are unknown, so a device's broadcast to the network counts as between other devices | Low | TC4-27 (DEF-41's re-test) | 06d9067, merged as 73bb830 | Closed |
 | DEF-43 The live check matches the test's connections by the local port alone | Low (test only) | TC4-27 (DEF-41's re-test) | 5160f7d, merged as 73bb830 | Closed |
-| DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator | Low (wording only) | TC4-25 | 4cd784a (branch `fix/0.8.2`, release 0.8.2) | Fixed and re-tested on the branch; waits for the merge |
-| DEF-45 The walk's new fade check leaves a page while the browser still fetches its icon | Low (test only) | TC4-21 on 4cd784a | e868f49 (branch `fix/0.8.2`) | Fixed and re-tested on the branch (row 72); waits for the merge |
+| DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator | Low (wording only) | TC4-25 | 4cd784a (release 0.8.2), merged as 8790741 | Fixed, merged and pushed; closes with the check on PC A |
+| DEF-45 The walk's new fade check leaves a page while the browser still fetches its icon | Low (test only) | TC4-21 on 4cd784a | e868f49, merged as 8790741 | Closed |
+| DEF-46 Two evidence scripts in the records have lines longer than the lint allows | Low (records only) | TC4-04 on main after 0.8.2's merge, and CI | 25e0e3a | Closed |
+| DEF-47 In the grouped Alerts view the Act column does not fill its row | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Fixed and re-tested on main; waits for the push |
+| DEF-48 At 1366 px the Live Monitor's feed hides its Saved column behind a sideways scroll | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Fixed and re-tested on main; waits for the push |
 
 Not a defect: after TC4-25 the Lead Architect asked that the messages at the top of a page
 disappear after a while (Test Log v1.1 row 66). Release 0.8.2 makes a message that something
@@ -110,7 +126,7 @@ Incoming tab. Variant B (turning those records round entirely) also gave 119 ale
 records of this PC's own connections incoming. The Lead Architect chose variant C, as release
 0.8.1, on 2026-12-01.
 
-## 4. Switching 0.8.1 and 0.8.2 on
+## 4. Switching 0.8.1 to 0.8.3 on
 
 1. **Done.** `feature/0.8` merged into main as 6b0b7d3 and pushed; CI run 46345681219 passed.
 2. **Done.** The Lead Architect applied 0.8's migration on the hosted pilot (2026-11-30 15:53).
@@ -119,18 +135,23 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
    (83d3276..73bb830); CI run 46473469685 passed on Python 3.14.6 and 3.14.10. 0.8.1 needs no
    cloud change. PC A runs the repository folder, so AlgoGuard is 0.8.1 the next time it starts
    there.
-4. The 0.8.1+73bb830 package is ready for respondents and was not sent before 0.8.2; once 0.8.2 is
-   merged, its package replaces it (step 7). Until a computer runs 0.8 or later, its flows have no
-   direction, so its alerts appear under All, and the Incoming tab says so.
+4. The 0.8.1+73bb830 package was built but not sent; 0.8.3's replaces it (step 8). Until a
+   computer runs 0.8 or later, its flows have no direction, so its alerts appear under All, and
+   the Incoming tab says so.
 5. **Done (2026-12-01).** TC4-25 on PC A: Block and Unblock of an address seen in live capture,
    with AlgoGuard running as administrator, so without Windows' prompt; the rules checked in
    Windows Firewall and in the pilot's audit log (Test Log v1.1 row 64). DEF-44 found (row 65).
 6. **Done (2026-12-01).** PC A's own installation in the hosted pilot: every stored live flow with
    its direction, the live false alarms typed (row 63; cycle 3's TC3-27 and TC3-28's in-app part).
-7. Release 0.8.2: with the Lead Architect's OK, merge `fix/0.8.2` into main and push; CI; the
-   lanes again on main; the 0.8.2 package for respondents. 0.8.2 needs no cloud change. PC A gets
-   it the next time AlgoGuard starts from the repository folder after the merge (close AlgoGuard
-   before the merge, since the files change under it).
+7. **Done (2026-12-01).** Release 0.8.2: with AlgoGuard closed on PC A, `fix/0.8.2` merged into
+   main as 8790741 and pushed; DEF-46 fixed in 25e0e3a, pushed; CI run 46541964855 passed on both
+   Pythons; the offline suite passed on main (rows 73 to 76).
+8. Release 0.8.3, committed on main as 3afb525, every lane passed (rows 77 to 83): with the Lead
+   Architect's OK, push it with the records; CI; then respondents get
+   `AlgoGuard-analyst-0.8.3+3afb525.zip`. No cloud change.
+9. On PC A, start AlgoGuard from the repository folder as administrator and open the page of an
+   address seen in live capture: it should say "It is running as administrator, so Windows will
+   not ask for permission." This closes DEF-44.
 
 ## 5. Limits and risks
 
@@ -154,11 +175,15 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
   person who looks away may miss it. Warnings and errors, which matter more, stay until closed.
 - **Wide screens and long names.** With the walk's 30-character test computer names, Each alert
   still scrolls its Description column sideways at 1366 px, as before 0.7.
+- **The Live Monitor at other widths** (0.8.3). The walk measures the feed at 1366 px only. From
+  1440 px the menu stays open and the content is narrower, so the sample replay's widest rows may
+  still need a short sideways scroll there; and a long IPv6 address can widen the feed at any
+  width. Beside the feed, the chart panel is narrower than before, and its cards wrap their text.
 
 ## 6. Evidence
 
-- Test Log v1.1 rows 1 to 72 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
-  DEF-39 to DEF-45.
+- Test Log v1.1 rows 1 to 83 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
+  DEF-39 to DEF-48.
 - `test-results/release_0_8/measure_directions.md` and `.json` (TC4-11 with 0.8.0).
 - `test-results/release_0_8/ui/` (walk report and screenshots on fb33aca, TC4-21) and
   `ui_walk_main_6b0b7d3.json` (the walk on main with 0.8.0).
@@ -182,14 +207,18 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
   `pilot_live_pc_a.py` and `.json` (the live session in the hosted pilot, counts only);
   `tc4_25_firewall_watch.ps1` and `.log` (Windows Firewall during TC4-25, address and account
   replaced), `tc4_25_firewall_audit.py` and `.txt` (the pilot's audit entries).
-- Release 0.8.2, `test-results/release_0_8_2/` on branch `fix/0.8.2`: the walks
+- Release 0.8.2, `test-results/release_0_8_2/` (on main since the merge): the walks
   `ui_walk_4cd784a.json` (DEF-45) and `ui_walk_e868f49.json`, and the clean install
   `clean_install_4cd784a.json`, with its app log.
+- Release 0.8.3, `test-results/release_0_8_3/`: the walks `ui_walk_before_fix_25e0e3a.json`
+  (the new checks failing on 0.8.2), `ui_walk_with_fix_before_commit.json` and
+  `ui_walk_3afb525.json`, and the clean install `clean_install_3afb525.json`, with its app log.
 - Board change logs `test-results/board_updates_20261130_*.json` and
   `board_updates_20261201_*.json`.
 
 ## 7. Acceptance
 
 Draft for the Lead Architect. Accepting it closes cycle 4's records as version 1.1, tagged
-`test-cycle-4-v1.1`. TC4-25 is in (rows 64 and 65). Release 0.8.2 waits for the Lead Architect's
-merge; its re-test on main and the package for respondents follow the merge (section 4, step 7).
+`test-cycle-4-v1.1`. TC4-25 is in (rows 64 and 65). Release 0.8.2 is merged and pushed; release
+0.8.3 waits for the Lead Architect's push, and DEF-44 for the check on PC A (section 4, steps 8
+and 9).

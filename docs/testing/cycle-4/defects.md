@@ -2,8 +2,10 @@
 
 Numbering continues from cycle 3 (DEF-34 to DEF-38). Each defect also has a card on the Testing
 Kanban. DEF-41 is in version 1.0 of the records, open; its fix, DEF-42 and DEF-43 belong to
-version 1.1 (`test-log-v1.1.md`), in which all three are closed. DEF-44, found by TC4-25, and
-DEF-45, found by the walk of release 0.8.2, also belong to version 1.1.
+version 1.1 (`test-log-v1.1.md`), in which all three are closed. DEF-44, found by TC4-25,
+DEF-45, found by the walk of release 0.8.2, DEF-46, found by the lint on main after 0.8.2's
+merge, and DEF-47 and DEF-48, found by the review of the pages on main, also belong to version
+1.1.
 
 ## DEF-39 The left menu leaves the one-by-one Alerts table too narrow at 1366 px
 
@@ -170,8 +172,8 @@ lookups. This is deduced from the counts: the report keeps no addresses.
 | Severity / Priority | Low / Medium (wording only: nothing changes without the person's OK) |
 | Build | cdcadaa (main, the code of release 0.8.1, 73bb830) |
 | Environment | PC A, Windows 11, AlgoGuard from the repository folder started as administrator (the launcher's Restart as administrator) with live capture, signed in to the hosted pilot |
-| Status | Fixed on branch `fix/0.8.2` (release 0.8.2), waiting for the Lead Architect's merge |
-| Fixed in commit | 4cd784a (branch `fix/0.8.2`): the question and the address page mention Windows' permission only when Windows will ask (`Firewall.asks_permission()`, given to the pages as `windows_asks`); otherwise the page says AlgoGuard is running as administrator, so Windows will not ask |
+| Status | Fixed: release 0.8.2, merged into main as 8790741 and pushed (2026-12-01); closes with the check on PC A |
+| Fixed in commit | 4cd784a (branch `fix/0.8.2`), merged as 8790741: the question and the address page mention Windows' permission only when Windows will ask (`Firewall.asks_permission()`, given to the pages as `windows_asks`); otherwise the page says AlgoGuard is running as administrator, so Windows will not ask |
 | Re-test | On the branch: `tests/test_release_0_8_2.py`, both ways (written first; the runs-as-administrator case failed on the old wording, then passed). On PC A after the merge: the page of a live address says "It is running as administrator, so Windows will not ask for permission." when AlgoGuard runs as administrator |
 
 **Steps to reproduce:** start AlgoGuard as administrator (the launcher's Restart as administrator),
@@ -195,9 +197,9 @@ added and removed as designed (Test Log v1.1 row 64).
 | Severity / Priority | Low / Medium (test only: the app was right) |
 | Build | 4cd784a (branch `fix/0.8.2`, release 0.8.2) |
 | Environment | PC A, Windows 11, Python 3.14.6, headless Microsoft Edge through Playwright 1.65.2; local Supabase stack; deployment 5's bundle |
-| Status | Fixed on branch `fix/0.8.2`, waiting for the Lead Architect's merge with release 0.8.2 |
-| Fixed in commit | e868f49 (branch `fix/0.8.2`): like the walk's other steps, the check waits 0.8 s after each page loads, and it moves the pointer to the far corner of the screen instead of over the menu, which opens on hover |
-| Re-test | The walk on e868f49 (Test Log v1.1 row 72): 83 pages, 0 problems, 0 overflow, the fade check passed at both widths: Pass |
+| Status | Closed (2026-12-01): merged into main as 8790741 with release 0.8.2 |
+| Fixed in commit | e868f49 (branch `fix/0.8.2`), merged as 8790741: like the walk's other steps, the check waits 0.8 s after each page loads, and it moves the pointer to the far corner of the screen instead of over the menu, which opens on hover |
+| Re-test | The walk on e868f49 (Test Log v1.1 row 72): 83 pages, 0 problems, 0 overflow, the fade check passed at both widths: Pass. Again on main's code (rows 78 and 79): no failed request |
 
 **Expected:** the walk records only problems of the pages it visits.
 
@@ -207,3 +209,64 @@ request at 1366 px as the analyst: the tab icon (`/static/Algoguard_Logo.png`, n
 A browser fetches a page's tab icon just after the page has loaded. The walk's other steps wait
 0.8 s after each page; the new check left the address page at once after its last form, so the
 icon's request was cut off. At 390 px the timing happened not to catch it.
+
+## DEF-46 Two evidence scripts in the records have lines longer than the lint allows
+
+| Field | Value |
+|---|---|
+| Found by | TC4-04 (C4-UNT-01, Cel Hendrix N. San Miguel): Ruff on main after 0.8.2's merge, on PC A and in CI run 46541756703 |
+| Date found | 2026-12-01 |
+| Severity / Priority | Low / High (records only, but it stopped CI on main before its tests) |
+| Build | 8790741 (main); the scripts came with the records commit a9514a7 |
+| Environment | PC A, and GitHub Actions on Windows with Python 3.14.6 and 3.14.10 |
+| Status | Closed (2026-12-01): CI run 46541964855 on 25e0e3a passed on both Pythons (Test Log v1.1 row 76) |
+| Fixed in commit | 25e0e3a (main): the three lines wrapped; the audit script's note names its Test Log row correctly (64). The scripts' commands and output are unchanged |
+| Re-test | Ruff on main 25e0e3a: all checks passed (row 74) |
+
+**Expected:** every Python file in the repository passes the lint (Ruff, at most 100 characters a
+line), which CI checks on every push.
+
+**Actual:** Ruff found three lines of 101 and 102 characters, two in
+`test-results/release_0_8_1/pilot_live_pc_a.py` and one in `tc4_25_firewall_audit.py`. Both were
+written for the records commit a9514a7, which was not linted before it was committed. CI run
+46541756703 on 8790741 stopped at its lint step on both Pythons, so its tests did not run.
+
+## DEF-47 In the grouped Alerts view the Act column does not fill its row
+
+| Field | Value |
+|---|---|
+| Found by | Review of the pages of release 0.8.2 on main, from the walk's screenshots (C4-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-12-01 |
+| Severity / Priority | Low / Low (layout only: the buttons work) |
+| Build | e868f49 and 8790741 (0.8.2); in every 0.8 release, since 1e26a1d |
+| Environment | Headless Microsoft Edge at 1366 px (the browser walk) |
+| Status | Fixed and re-tested on main as release 0.8.3 (3afb525), at the Lead Architect's decision ("Fix now as 0.8.3"); waits for the push |
+| Cause | `static/css/style.css` makes the Act column's table cell itself a flex box (`.incident-actions { display: flex }`), so it is no longer laid out as a table cell: it does not stretch to its row's height or sit in its middle |
+| Fixed in commit | 3afb525 (main): the buttons share a box inside a plain cell (`templates/_incidents.html`) |
+| Re-test | The browser walk's new check (every table cell laid out as a cell at 1366 px) failed on 0.8.2 on the Act cells of the three Alerts pages (Test Log v1.1 row 78) and passes with the fix (row 79); screenshot: Show alerts in the middle of its row |
+
+**Expected:** every cell of a grouped row lines up, with Show alerts and Block in the middle of
+the row like the other columns.
+
+**Actual:** at 1366 px Show alerts (and Block, for a live address) sit at the top of each row, and
+the cell's lower border runs above the row's, one short line under the buttons in every row.
+
+## DEF-48 At 1366 px the Live Monitor's feed hides its Saved column behind a sideways scroll
+
+| Field | Value |
+|---|---|
+| Found by | Review of the pages of release 0.8.2 on main, from the walk's screenshots (C4-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-12-01 |
+| Severity / Priority | Low / Low (the column is one sideways scroll away) |
+| Build | e868f49 and 8790741 (0.8.2); the Live Monitor and its styles are unchanged since 0.8.1 |
+| Environment | Headless Microsoft Edge at 1366 px (the browser walk) |
+| Status | Fixed and re-tested on main as release 0.8.3 (3afb525), at the Lead Architect's decision ("Fix now as 0.8.3"); waits for the push |
+| Fixed in commit | 3afb525 (main): from 1101 px the chart beside the feed takes 26% of the row (at least 280 px) instead of 1.35 to 1, and in the cloud feed the direction under an address may wrap (`static/css/style.css`) |
+| Re-test | The browser walk's new check (the feed needs no sideways scroll at 1366 px) failed on 0.8.2 by 30 px with no rows, 58 px with live capture, 89 px with the packet file and 142 px with the sample replay (Test Log v1.1 row 78), and passes with the fix: 0 px on all 8 Live Monitor pages (row 79); screenshot: Actual and Saved visible |
+
+**Expected:** at 1366 px the feed shows all its columns, as 0.7 did after DEF-34.
+
+**Actual:** the feed shows Time, Source → Destination (with the direction), Proto, Service,
+Verdict, Confidence, Attack score and Actual; the last column, Saved, is cut off at the panel's edge
+and needs a sideways scroll inside the feed. The walk's own check passes, because the page itself
+is not wider than the screen.
