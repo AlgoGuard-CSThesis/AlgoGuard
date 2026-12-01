@@ -1,7 +1,8 @@
 # AlgoGuard test cycle 3: Test Log (release 0.7)
 
-Version 1.1 (draft) · Plan: `test-plan.md` · Version 1.0 (rows 1-58), accepted with the
-completion report and tagged `test-cycle-3-v1.0`, stays unchanged in `test-log.md`.
+Version 1.1, accepted with the completion report on 2026-12-01 and tagged `test-cycle-3-v1.1` ·
+Plan: `test-plan.md` · Version 1.0 (rows 1-58), accepted with the completion report and tagged
+`test-cycle-3-v1.0`, stays unchanged in `test-log.md`.
 
 Plan: `test-plan.md`. Times are Asia/Manila, 2026-11-27. "Build" is the commit on
 `feature/attack-types` (Plan A's model work is on main: 1767c85 to 2158dc5).
@@ -11,7 +12,7 @@ Plan: `test-plan.md`. Times are Asia/Manila, 2026-11-27. "Build" is the commit o
 | Version | Date | Rows | Change |
 |---|---|---|---|
 | 1.0 | 2026-11-30 | 1-58 | The cycle, the switch-on of 0.7 in the hosted pilot and DEF-36 to DEF-38; accepted with the completion report |
-| 1.1 | 2026-12-01 | 59-60 | The two items carried forward, TC3-27 and TC3-28's in-app part, run on PC A's own installation with release 0.8.1, whose attack types are 0.7's (`services/attack_types.py` unchanged since 0.7's merge, cccca78) with the same bundle, deployment 5 |
+| 1.1 | 2026-12-01 | 59-60 | The two items carried forward, TC3-27 and TC3-28's in-app part, run on PC A's own installation with release 0.8.1, whose attack types are 0.7's (`services/attack_types.py` unchanged since 0.7's merge, cccca78) with the same bundle, deployment 5; accepted with the completion report |
 
 ## Rows
 

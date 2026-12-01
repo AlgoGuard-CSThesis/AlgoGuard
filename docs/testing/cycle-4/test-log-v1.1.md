@@ -1,6 +1,7 @@
 # AlgoGuard test cycle 4: Test Log (release 0.8)
 
-Version 1.1 (in progress) · Plan: `test-plan.md` · Version 1.0 (rows 1-39), accepted with the
+Version 1.1 (rows 1-85), accepted with the completion report on 2026-12-01 and tagged
+`test-cycle-4-v1.1` · Plan: `test-plan.md` · Version 1.0 (rows 1-39), accepted with the
 completion report and tagged `test-cycle-4-v1.0`, stays unchanged in `test-log.md`.
 
 Times are Asia/Manila, 2026-11-30 up to row 54 and 2026-12-01 from row 55. "Build" is the commit
@@ -23,7 +24,7 @@ were written with the code (test first) and are recorded against the final offli
 | Version | Date | Rows | Change |
 |---|---|---|---|
 | 1.0 | 2026-11-30 | 1-39 | The cycle on the branch and on main, up to DEF-41; accepted with the completion report |
-| 1.1 | 2026-11-30 to 2026-12-01 (in progress) | 40- | After acceptance: the switch-on applied on the hosted pilot and checked (TC4-26), the sustained-load test on an idle PC (TC4-07); DEF-41's fix on branch `fix/def-41` as release 0.8.1 (variants A and C measured), DEF-42 and DEF-43 found and fixed there, every lane run on the branch; variant C merged into main as 73bb830 at the Lead Architect's decision, every lane run again on main, DEF-41 to DEF-43 closed, the 0.8.1 package for respondents; on PC A's own installation, the live session in the hosted pilot and a real Block and Unblock (TC4-25), DEF-44 found there; the Lead Architect's request that success messages fade; both in release 0.8.2 on branch `fix/0.8.2`, DEF-45 found and fixed there; 0.8.2 merged into main as 8790741 and pushed, DEF-46 found and fixed on main; the review of the pages found DEF-47 and DEF-48, fixed on main as release 0.8.3 |
+| 1.1 | 2026-11-30 to 2026-12-01 | 40-85 | After acceptance: the switch-on applied on the hosted pilot and checked (TC4-26), the sustained-load test on an idle PC (TC4-07); DEF-41's fix on branch `fix/def-41` as release 0.8.1 (variants A and C measured), DEF-42 and DEF-43 found and fixed there, every lane run on the branch; variant C merged into main as 73bb830 at the Lead Architect's decision, every lane run again on main, DEF-41 to DEF-43 closed, the 0.8.1 package for respondents; on PC A's own installation, the live session in the hosted pilot and a real Block and Unblock (TC4-25), DEF-44 found there; the Lead Architect's request that success messages fade; both in release 0.8.2 on branch `fix/0.8.2`, DEF-45 found and fixed there; 0.8.2 merged into main as 8790741 and pushed, DEF-46 found and fixed on main; the review of the pages found DEF-47 and DEF-48, fixed on main as release 0.8.3 and pushed; DEF-44 checked on PC A, all defects closed; accepted with the completion report |
 
 ## Rows
 

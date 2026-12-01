@@ -1,6 +1,6 @@
 # AlgoGuard test cycle 3: Test Completion Report (release 0.7)
 
-Version 1.1 · 2026-12-01 · Status: **draft, for the Lead Architect** · Plan: `test-plan.md` · Log:
+Version 1.1 · 2026-12-01 · Status: **accepted by the Lead Architect** · Plan: `test-plan.md` · Log:
 `test-log-v1.1.md` · Defects: `defects.md` · Board: Testing Kanban, cards C3-*, DEF-34 to DEF-38
 
 Version 1.0, accepted on 2026-11-30 and tagged `test-cycle-3-v1.0`, stays unchanged in
@@ -11,7 +11,7 @@ Version 1.0, accepted on 2026-11-30 and tagged `test-cycle-3-v1.0`, stays unchan
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 2026-11-30 (drafted 2026-11-27) | The cycle, the switch-on and DEF-34 to DEF-38 (Test Log rows 1-58); accepted |
-| 1.1 | 2026-12-01 | The two items carried forward passed on PC A's own installation with release 0.8.1: TC3-27 and TC3-28's in-app part (Test Log v1.1 rows 59 and 60) |
+| 1.1 | 2026-12-01 | The two items carried forward passed on PC A's own installation with release 0.8.1: TC3-27 and TC3-28's in-app part (Test Log v1.1 rows 59 and 60); accepted |
 
 ## 1. Verdict
 
@@ -134,5 +134,6 @@ Version 1.0 was accepted by the Lead Architect on 2026-11-30 ("accept") and tagg
 `test-cycle-3-v1.0`, with two items carried forward: TC3-27, the live browsing capture, and
 TC3-28's in-app part on PC A (a type on the pages and a typed prediction in the cloud).
 
-Version 1.1 is a draft for the Lead Architect: it records those two items, both passed. Accepting
-it closes cycle 3's records as version 1.1, tagged `test-cycle-3-v1.1`.
+Version 1.1 records those two items, both passed. It was accepted by the Lead Architect on
+2026-12-01 ("accept"), which closes cycle 3's records as version 1.1, tagged `test-cycle-3-v1.1`.
+Every test case of the cycle is executed.
