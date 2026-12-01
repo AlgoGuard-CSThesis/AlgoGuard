@@ -1,9 +1,9 @@
 """Read-only: one computer's Firewall audit entries on the hosted pilot since a Manila time
-(TC4-25, cycle 4 Test Log v1.1 row 65). Prints module, action, status and times only, plus whether
+(TC4-25, cycle 4 Test Log v1.1 row 64). Prints module, action, status and times only, plus whether
 each message names the address given, so the output holds no address or account name. The output
 of 2026-12-01 07:04 is tc4_25_firewall_audit.txt.
 
-    venv\\Scripts\\python.exe tc4_25_firewall_audit.py <repository folder> <node id> <address> [since]
+    venv\\Scripts\\python.exe tc4_25_firewall_audit.py <repository> <node id> <address> [since]
 """
 import os
 import sys

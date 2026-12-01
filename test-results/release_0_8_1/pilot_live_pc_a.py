@@ -47,8 +47,8 @@ try:
     with connection:
         with connection.cursor() as cursor:
             cursor.execute(
-                "select app_version, deployment_id, capture_status, pending_events, dropped_events, "
-                "rejected_events, to_char(received_at at time zone 'Asia/Manila', "
+                "select app_version, deployment_id, capture_status, pending_events, "
+                "dropped_events, rejected_events, to_char(received_at at time zone 'Asia/Manila', "
                 "'YYYY-MM-DD HH24:MI:SS') from public.node_health where node_id = %s", (NODE,))
             row = cursor.fetchone()
             report["pc_a_health"] = dict(zip(
@@ -91,7 +91,8 @@ try:
             cursor.execute(f"select p.predicted_label, coalesce(p.attack_type, '(untyped)'), "
                            f"count(*) {join} group by 1, 2 order by 1, 3 desc", (NODE, SINCE))
             report["pc_a_predictions"] = [
-                {"label": label, "type": kind_, "count": n} for label, kind_, n in cursor.fetchall()]
+                {"label": label, "type": kind_, "count": n}
+                for label, kind_, n in cursor.fetchall()]
             cursor.execute(f"select p.deployment_id, count(*) {join} group by 1 order by 1",
                            (NODE, SINCE))
             report["pc_a_predictions_by_deployment"] = {
