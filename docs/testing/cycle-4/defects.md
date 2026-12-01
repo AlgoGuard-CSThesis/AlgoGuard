@@ -240,7 +240,7 @@ written for the records commit a9514a7, which was not linted before it was commi
 | Severity / Priority | Low / Low (layout only: the buttons work) |
 | Build | e868f49 and 8790741 (0.8.2); in every 0.8 release, since 1e26a1d |
 | Environment | Headless Microsoft Edge at 1366 px (the browser walk) |
-| Status | Fixed and re-tested on main as release 0.8.3 (3afb525), at the Lead Architect's decision ("Fix now as 0.8.3"); waits for the push |
+| Status | Closed (2026-12-01): release 0.8.3 (3afb525), made at the Lead Architect's decision ("Fix now as 0.8.3"), pushed; CI run 46552171393 passed (Test Log v1.1 row 84) |
 | Cause | `static/css/style.css` makes the Act column's table cell itself a flex box (`.incident-actions { display: flex }`), so it is no longer laid out as a table cell: it does not stretch to its row's height or sit in its middle |
 | Fixed in commit | 3afb525 (main): the buttons share a box inside a plain cell (`templates/_incidents.html`) |
 | Re-test | The browser walk's new check (every table cell laid out as a cell at 1366 px) failed on 0.8.2 on the Act cells of the three Alerts pages (Test Log v1.1 row 78) and passes with the fix (row 79); screenshot: Show alerts in the middle of its row |
@@ -260,7 +260,7 @@ the cell's lower border runs above the row's, one short line under the buttons i
 | Severity / Priority | Low / Low (the column is one sideways scroll away) |
 | Build | e868f49 and 8790741 (0.8.2); the Live Monitor and its styles are unchanged since 0.8.1 |
 | Environment | Headless Microsoft Edge at 1366 px (the browser walk) |
-| Status | Fixed and re-tested on main as release 0.8.3 (3afb525), at the Lead Architect's decision ("Fix now as 0.8.3"); waits for the push |
+| Status | Closed (2026-12-01): release 0.8.3 (3afb525), made at the Lead Architect's decision ("Fix now as 0.8.3"), pushed; CI run 46552171393 passed (Test Log v1.1 row 84) |
 | Fixed in commit | 3afb525 (main): from 1101 px the chart beside the feed takes 26% of the row (at least 280 px) instead of 1.35 to 1, and in the cloud feed the direction under an address may wrap (`static/css/style.css`) |
 | Re-test | The browser walk's new check (the feed needs no sideways scroll at 1366 px) failed on 0.8.2 by 30 px with no rows, 58 px with live capture, 89 px with the packet file and 142 px with the sample replay (Test Log v1.1 row 78), and passes with the fix: 0 px on all 8 Live Monitor pages (row 79); screenshot: Actual and Saved visible |
 

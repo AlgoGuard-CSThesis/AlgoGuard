@@ -15,8 +15,8 @@ Version 1.0, accepted on 2026-11-30 and tagged `test-cycle-4-v1.0`, stays unchan
 
 ## 1. Verdict
 
-Release 0.8.3 is on main and is the release for respondents; it waits for the Lead Architect's
-push (section 4). Release 0.8 (who is connecting:
+Release 0.8.3 is on main, pushed, with CI passed, and is the release for respondents (section
+4). Release 0.8 (who is connecting:
 directions, grouped alerts, addresses and Block, in a left-menu layout) passed its cycle and was
 merged as 6b0b7d3 on 2026-11-30. The Lead Architect switched it on in the hosted pilot the same
 day (TC4-26), and the read-only checks after it passed: the pilot has 0.8's database and lost no
@@ -102,8 +102,8 @@ home network, and no flow at all counted as incoming from the internet (62 of 32
 | DEF-44 The question before Block and Unblock says Windows will ask for permission when AlgoGuard runs as administrator | Low (wording only) | TC4-25 | 4cd784a (release 0.8.2), merged as 8790741 | Fixed, merged and pushed; closes with the check on PC A |
 | DEF-45 The walk's new fade check leaves a page while the browser still fetches its icon | Low (test only) | TC4-21 on 4cd784a | e868f49, merged as 8790741 | Closed |
 | DEF-46 Two evidence scripts in the records have lines longer than the lint allows | Low (records only) | TC4-04 on main after 0.8.2's merge, and CI | 25e0e3a | Closed |
-| DEF-47 In the grouped Alerts view the Act column does not fill its row | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Fixed and re-tested on main; waits for the push |
-| DEF-48 At 1366 px the Live Monitor's feed hides its Saved column behind a sideways scroll | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Fixed and re-tested on main; waits for the push |
+| DEF-47 In the grouped Alerts view the Act column does not fill its row | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Closed |
+| DEF-48 At 1366 px the Live Monitor's feed hides its Saved column behind a sideways scroll | Low (layout) | Review of the pages on main | 3afb525 (release 0.8.3) | Closed |
 
 Not a defect: after TC4-25 the Lead Architect asked that the messages at the top of a page
 disappear after a while (Test Log v1.1 row 66). Release 0.8.2 makes a message that something
@@ -146,8 +146,9 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 7. **Done (2026-12-01).** Release 0.8.2: with AlgoGuard closed on PC A, `fix/0.8.2` merged into
    main as 8790741 and pushed; DEF-46 fixed in 25e0e3a, pushed; CI run 46541964855 passed on both
    Pythons; the offline suite passed on main (rows 73 to 76).
-8. Release 0.8.3, committed on main as 3afb525, every lane passed (rows 77 to 83): with the Lead
-   Architect's OK, push it with the records; CI; then respondents get
+8. **Done (2026-12-01).** Release 0.8.3, committed on main as 3afb525, every lane passed (rows
+   77 to 83); pushed with the records at the Lead Architect's "Push now" (25e0e3a..3383af8), CI
+   run 46552171393 passed on both Pythons (row 84). Respondents get
    `AlgoGuard-analyst-0.8.3+3afb525.zip`. No cloud change.
 9. On PC A, start AlgoGuard from the repository folder as administrator and open the page of an
    address seen in live capture: it should say "It is running as administrator, so Windows will
@@ -182,7 +183,7 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 
 ## 6. Evidence
 
-- Test Log v1.1 rows 1 to 83 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
+- Test Log v1.1 rows 1 to 84 (rows 1 to 39 are also version 1.0, `test-log.md`); defects
   DEF-39 to DEF-48.
 - `test-results/release_0_8/measure_directions.md` and `.json` (TC4-11 with 0.8.0).
 - `test-results/release_0_8/ui/` (walk report and screenshots on fb33aca, TC4-21) and
@@ -219,6 +220,5 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 ## 7. Acceptance
 
 Draft for the Lead Architect. Accepting it closes cycle 4's records as version 1.1, tagged
-`test-cycle-4-v1.1`. TC4-25 is in (rows 64 and 65). Release 0.8.2 is merged and pushed; release
-0.8.3 waits for the Lead Architect's push, and DEF-44 for the check on PC A (section 4, steps 8
-and 9).
+`test-cycle-4-v1.1`. TC4-25 is in (rows 64 and 65). Releases 0.8.2 and 0.8.3 are merged and
+pushed, with CI passed; DEF-44 waits only for the check on PC A (section 4, step 9).
