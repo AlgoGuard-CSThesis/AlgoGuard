@@ -77,13 +77,17 @@ def test_every_page_and_source_at_desktop_and_phone_widths(
         "pages_visited": len(result["pages"]),
         "distinct_pages": sorted({(item["role"], item["page"]) for item in result["pages"]}),
         "problems": result["problems"], "overflowing": overflowing,
-        "sessions": result["sessions"], "pages": result["pages"],
+        "sessions": result["sessions"], "fades": result["fades"], "pages": result["pages"],
     }
     output.mkdir(parents=True, exist_ok=True)
     (output / "ui_walk.json").write_text(json.dumps(summary, indent=2, default=list) + "\n",
                                          encoding="utf-8")
     assert not result["problems"], result["problems"]
     assert not overflowing, overflowing
+    # Release 0.8.2: at both widths a success message stayed while pointed at, then faded.
+    assert len(result["fades"]) == 2 and all(
+        item and item["held_while_pointed"] and item["gone_after_leaving"]
+        for item in result["fades"]), result["fades"]
     for item in result["sessions"]:
         assert "error" not in item["state"].lower() and item["state"] != "not started", item
         if item["source"] != "live":

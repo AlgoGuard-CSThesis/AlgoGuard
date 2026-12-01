@@ -11,7 +11,7 @@ AlgoGuard detects anomalies in network traffic: flows that look like the attacks
 
 From release 0.7 a second model names the **attack type** of each flow called Attack (one of UNSW-NB15's nine types, or "Type unclear"), and every alert has a **What to do** guide in three levels: block the address, block it and check this PC, or isolate this PC; see [Attack Types and What to Do](#attack-types-and-what-to-do).
 
-From release 0.8 AlgoGuard says **who is connecting**: every flow is Incoming, Outgoing or between other devices, seen from this computer, and its other side is on your network or the internet. Alerts open on Incoming, grouped by address; an **Addresses** page shows what each address did, lets you name it and mark it trusted; and a **Block** button adds a Windows Firewall rule when a person presses it (Windows asks for administrator permission, and this PC, the router, DNS servers and the cloud are refused). The menu moved to the left, grouped by task. See [Directions, Addresses and Block](#directions-addresses-and-block). Release 0.8.1 reads every flow from the side that started its connection, so this PC's own connections no longer count as incoming after a quiet spell (DEF-41).
+From release 0.8 AlgoGuard says **who is connecting**: every flow is Incoming, Outgoing or between other devices, seen from this computer, and its other side is on your network or the internet. Alerts open on Incoming, grouped by address; an **Addresses** page shows what each address did, lets you name it and mark it trusted; and a **Block** button adds a Windows Firewall rule when a person presses it (Windows asks for administrator permission unless AlgoGuard already runs as administrator, and this PC, the router, DNS servers and the cloud are refused). The menu moved to the left, grouped by task. See [Directions, Addresses and Block](#directions-addresses-and-block). Release 0.8.1 reads every flow from the side that started its connection, so this PC's own connections no longer count as incoming after a quiet spell (DEF-41). Release 0.8.2 fades a message that something worked after eight seconds (it stays while pointed at; warnings and errors stay until closed), and the question before a Block or Unblock mentions Windows' permission only when Windows will ask (DEF-44).
 
 The Live Monitor accepts three traffic sources through one pipeline: **live packet capture** from a network interface (packets are grouped into flows in real time and each flow is classified when it ends), **recorded packet captures** (`.pcap` files replayed through the same flow tracker), and **labelled CSV replay** of bundled UNSW-NB15 samples, which keeps ground-truth labels visible for demonstrations. Live capture needs the Npcap driver and administrator rights on Windows; without them both replay sources keep working. AlgoGuard observes and classifies traffic; it never blocks it, and it stores flow metadata only, never packet payloads. Capture live traffic only on networks you are authorized to monitor. (From 0.8 it blocks an address only when a person presses Block.)
 
@@ -375,8 +375,9 @@ venv\Scripts\python.exe -m ruff check .
 venv\Scripts\python.exe -m pytest -q
 ```
 
-The browser polling checks use Node.js's built-in test runner (no npm packages):
-`node --test tests/monitor_poll.test.cjs`.
+The browser script checks (the Live Monitor's polling and the fading messages) use Node.js's
+built-in test runner (no npm packages):
+`node --test tests/monitor_poll.test.cjs tests/flash_messages.test.cjs`.
 
 GitHub Actions (`.github/workflows/ci.yml`) runs the same lint, type, unit, and
 polling checks on Windows for every push to `main` and every pull request. The

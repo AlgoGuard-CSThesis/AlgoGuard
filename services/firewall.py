@@ -166,6 +166,11 @@ class Firewall:
             self._protected = (time.monotonic(), value)
         return value
 
+    def asks_permission(self) -> bool:
+        """Whether Windows asks for administrator permission before a change: not when AlgoGuard
+        already runs as administrator (DEF-44)."""
+        return self.available and not self._is_admin()
+
     # -- what may be blocked ---------------------------------------------------------------------
 
     def refusal(self, address, *, live, cloud: frozenset | None = frozenset()) -> str | None:

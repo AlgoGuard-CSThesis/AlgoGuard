@@ -315,7 +315,8 @@ of this, its recent alerts, and to:
 **Block.** Block adds two Windows Firewall rules (inbound and outbound) named "AlgoGuard block"
 and the address. AlgoGuard never blocks by itself: each block is a person pressing Block, and
 Windows asks for administrator permission first (unless AlgoGuard already runs as
-administrator). Block refuses, with the reason: this computer's own addresses; your router
+administrator; from release 0.8.2 the question before a Block or Unblock only mentions Windows'
+permission when Windows will ask). Block refuses, with the reason: this computer's own addresses; your router
 (the default gateway) and DNS servers, because blocking them would cut this computer off; the
 cloud project, because AlgoGuard would stop working; broadcast and multicast addresses; the
 sample replay's made-up addresses; and any address not seen in live capture. An outgoing alert's
@@ -329,6 +330,10 @@ From release 0.8 the menu is on the left, grouped by task: **Overview** (Dashboa
 (Live Monitor, Predict), **Investigate** (Alerts, Addresses, Logs), **Respond** (Blocked),
 **Cloud** (Reports, Nodes, and Computers for administrators) and **Admin** (Retention, Accounts).
 On a narrow window it opens from the menu button at the top.
+
+From release 0.8.2 a green message at the top of a page (something worked) fades after eight
+seconds, and stays while the mouse is on it or the keyboard is in it. Yellow and red messages
+(something did not work) stay until you close them.
 
 - **Alerts**: every attack verdict that was stored, with its score and addresses, grouped by
   address and opened on Incoming (section 8). Mark alerts Acknowledged or Resolved, or reopen

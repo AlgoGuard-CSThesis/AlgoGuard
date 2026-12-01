@@ -124,7 +124,7 @@
                 {% if messages %}
                 <div class="flash-stack">
                     {% for category, message in messages %}
-                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                    <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert"{% if category in ('success', 'info') %} data-autohide{% endif %}>
                         {{ message }}
                         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
@@ -168,6 +168,37 @@
     </script>
     {% endif %}
     <script nonce="{{ csp_nonce() }}" src="{{ url_for('static', filename='vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
+    <script nonce="{{ csp_nonce() }}">
+        // Release 0.8.2: a message that something worked (green, or blue for information) fades
+        // after eight seconds; warnings and errors stay until closed. Pointing at a message or
+        // moving the keyboard into it holds it. Run by tests/flash_messages.test.cjs.
+        function fadeSuccessMessages(root) {
+            const FADE_AFTER_MS = 8000;
+            root.querySelectorAll(".flash-stack .alert[data-autohide]").forEach(function (message) {
+                let timer = null;
+                let pointed = false;
+                let focused = false;
+                function close() {
+                    const bootstrap = window.bootstrap;
+                    if (bootstrap && bootstrap.Alert) {
+                        bootstrap.Alert.getOrCreateInstance(message).close();
+                    } else {
+                        message.remove();
+                    }
+                }
+                function wait() {
+                    window.clearTimeout(timer);
+                    timer = pointed || focused ? null : window.setTimeout(close, FADE_AFTER_MS);
+                }
+                message.addEventListener("mouseenter", function () { pointed = true; wait(); });
+                message.addEventListener("mouseleave", function () { pointed = false; wait(); });
+                message.addEventListener("focusin", function () { focused = true; wait(); });
+                message.addEventListener("focusout", function () { focused = false; wait(); });
+                wait();
+            });
+        }
+        fadeSuccessMessages(document);
+    </script>
     {% block scripts %}{% endblock %}
 </body>
 </html>

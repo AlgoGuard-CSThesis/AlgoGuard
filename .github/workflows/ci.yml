@@ -57,5 +57,5 @@ jobs:
       - name: Unit tests
         run: .\venv\Scripts\python.exe -m pytest -q
 
-      - name: Browser polling tests
-        run: node --test tests/monitor_poll.test.cjs
+      - name: Browser polling and message tests
+        run: node --test tests/monitor_poll.test.cjs tests/flash_messages.test.cjs

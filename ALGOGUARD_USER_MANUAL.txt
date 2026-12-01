@@ -115,9 +115,9 @@ and an Administrator terminal on Windows (see section 4). Without them the
 two replay sources still work, so a demo never depends on the driver.
 AlgoGuard observes traffic and never blocks anything by itself: from release
 0.8 it blocks an address in Windows Firewall only when a person presses
-Block, and Windows asks for administrator permission first. It stores flow
-metadata only, never packet contents. Capture only on networks you are
-authorized to monitor.
+Block, and Windows asks for administrator permission first (unless AlgoGuard
+already runs as administrator). It stores flow metadata only, never packet
+contents. Capture only on networks you are authorized to monitor.
 
 
 2. HOW TO RUN ALGOGUARD
@@ -447,8 +447,13 @@ your own network its own advice (find it in the router's list of connected
 devices, disconnect it, scan it), and offers a Block button for live alerts on
 this computer. Block refuses this computer, the router, DNS servers, the cloud
 and made-up replay addresses, and Windows asks for permission before it adds
-the rule. The Alerts page opens on Incoming alerts grouped by address:
-Resolve all reviews a whole group at once.
+the rule (unless AlgoGuard already runs as administrator). The Alerts page
+opens on Incoming alerts grouped by address: Resolve all reviews a whole group
+at once.
+
+From release 0.8.2 a green message at the top of a page (something worked)
+fades after eight seconds; it stays while the mouse is on it. Yellow and red
+messages (something did not work) stay until you close them with x.
 
 Every alert starts Open. Press Acknowledge when you start looking into it and
 Resolve when it is handled; Reopen puts it back. The dashboard's Open Alerts

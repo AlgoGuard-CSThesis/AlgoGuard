@@ -286,7 +286,7 @@ step. Imports keep the original identities and evidence. Afterwards the installa
 venv\Scripts\python.exe -m ruff check .
 npm run typecheck
 venv\Scripts\python.exe -m pytest -q
-node --test tests\monitor_poll.test.cjs
+node --test tests\monitor_poll.test.cjs tests\flash_messages.test.cjs
 ```
 
 The offline suite uses a fake cloud service and temporary paths and never touches `database/`,
