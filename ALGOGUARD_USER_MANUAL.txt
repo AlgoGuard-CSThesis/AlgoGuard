@@ -125,9 +125,10 @@ contents. Capture only on networks you are authorized to monitor.
 
 The full steps are in docs/ANALYST_GUIDE.md. In short, on each computer:
 
-1. Unzip the package first (right-click it, Extract All...); opened inside
-   the zip, ALGOGUARD.cmd only says to extract it. The package holds one
-   folder named AlgoGuard. Double-click ALGOGUARD.cmd inside it. AlgoGuard runs on Python 3.14.6 or a later 3.14
+1. Download AlgoGuard from its GitHub page (Code, then Download ZIP) and
+   unzip it first (right-click it, Extract All...); opened inside the zip,
+   ALGOGUARD.cmd only says to extract it. The zip holds one folder named
+   AlgoGuard-main. Double-click ALGOGUARD.cmd inside it. AlgoGuard runs on Python 3.14.6 or a later 3.14
    release. If there is none, it offers to install Python 3.14.10: press Y,
    and it downloads the official installer from python.org, checks it is the
    genuine file and installs Python for your Windows account only (a Python
@@ -291,7 +292,9 @@ While a session runs you will see:
     - A feed table of the most recent flows, newest at the top, showing the
       time, source and destination, protocol, service, verdict, the model's
       confidence, the attack score, the attack type of each Attack (release
-      0.7; "Type unclear" when no type is likely enough), and (for sample
+      0.7; "Type unclear" when no type is likely enough, with its two
+      closest types from release 0.8.4), the model's estimate for all nine
+      types under "All 9 types" (release 0.8.4), and (for sample
       replay) the true label recorded in the dataset. A true label shown in
       amber means the model got that one wrong. Packet sources show real
       addresses and ports and a dash for Actual.
@@ -433,6 +436,10 @@ From release 0.7 each alert also shows its attack type, and "What to do"
 opens a short guide in three levels: block the address (Reconnaissance,
 Analysis, Fuzzers, DoS, Generic), block it and check this PC (Exploits,
 Shellcode, and every "Type unclear"), or isolate this PC (Backdoor, Worms).
+From release 0.8.4 a "Type unclear" alert names its two closest types with
+the model's estimate, for example "DoS 41% or Exploits 38%". These are
+estimates, not certainties; Manual Prediction shows all nine as "Type
+estimates".
 When one end of the flow is a public address, the guide shows a Windows
 Firewall command to block it and the command to remove the block; you run
 them yourself in PowerShell as administrator. AlgoGuard never blocks anything

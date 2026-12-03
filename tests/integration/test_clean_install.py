@@ -6,15 +6,18 @@ environment (several minutes):
     set RUN_CLEAN_INSTALL=1
     set CLEAN_INSTALL_MODEL=saved_models\\run_10\\stacking.joblib   (optional; a real model)
     set CLEAN_INSTALL_REPORT=test-results\\iter6_6d\\clean_install.json   (optional)
+    set CLEAN_INSTALL_SOURCE=github   (optional, release 0.8.4: install the GitHub download)
     pytest -m integration tests\\integration\\test_clean_install.py
 
 The package is built from the last commit, unpacked into an empty folder outside the
-repository, and set up with SETUP_ALGOGUARD.cmd. The installed app then runs as its own process
-against the local stack, exactly as `START_ALGOGUARD.cmd` starts it, and is driven over HTTP the
-way its pages are: sign-in, enrollment and approval by an administrator, model download, manual
-prediction, every traffic source, restart with cache reuse, a cloud outage during a capture, and
-attempts to reach another installation's data or create privileged accounts. Maintenance SQL
-only creates fixtures and observes results.
+repository, and set up with SETUP_ALGOGUARD.cmd. With CLEAN_INSTALL_SOURCE=github it is instead
+the whole repository at the last commit, as GitHub's Download ZIP gives it (folder
+AlgoGuard-main), which is how respondents get AlgoGuard from release 0.8.4. The installed app
+then runs as its own process against the local stack, exactly as `START_ALGOGUARD.cmd` starts
+it, and is driven over HTTP the way its pages are: sign-in, enrollment and approval by an
+administrator, model download, manual prediction, every traffic source, restart with cache reuse,
+a cloud outage during a capture, and attempts to reach another installation's data or create
+privileged accounts. Maintenance SQL only creates fixtures and observes results.
 """
 
 import json
@@ -195,12 +198,20 @@ def _session_report(final, events, seconds, cloud):
             "score_bands_seen": bands, "seconds": round(seconds, 1)}
 
 
-def _installed_secrets_scan(folder: Path, secrets: dict[str, str]):
-    """Search every installed file except third-party packages for privileged values."""
+def _installed_secrets_scan(folder: Path, secrets: dict[str, str], shipped=None):
+    """Search every installed file except third-party packages for privileged values.
+
+    ``shipped`` (the GitHub download) maps each file the download brought to its bytes: those
+    files are skipped while unchanged, because the repository's own test records name the local
+    stack's development values on purpose. Everything the setup and the run wrote is searched.
+    """
     found, scanned = [], 0
     site_packages = folder / "venv" / "Lib" / "site-packages"
     for path in folder.rglob("*"):
         if not path.is_file() or site_packages in path.parents:
+            continue
+        relative = path.relative_to(folder).as_posix()
+        if shipped is not None and shipped.get(relative) == path.read_bytes():
             continue
         scanned += 1
         content = path.read_bytes()
@@ -234,13 +245,31 @@ def test_a_clean_install_reaches_monitoring_without_training_or_privileged_keys(
     report: dict = {"date": time.strftime("%Y-%m-%d %H:%M")}
     work = tmp_path / "clean"
     work.mkdir()
-    package = build(work / "AlgoGuard-analyst.zip")
-    with zipfile.ZipFile(package) as archive:
-        archive.extractall(work / "install")
-        report["package"] = {"build": archive.read("AlgoGuard/BUILD").decode().strip(),
-                             "files": len(archive.namelist()),
-                             "zip_kib": round(package.stat().st_size / 1024)}
-    folder = work / "install" / "AlgoGuard"
+    github = os.environ.get("CLEAN_INSTALL_SOURCE") == "github"
+    shipped = None
+    if github:
+        # Release 0.8.4: what GitHub's Download ZIP gives for the last commit.
+        package = work / "AlgoGuard-main.zip"
+        commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, check=True,
+                                capture_output=True, text=True).stdout.strip()
+        subprocess.run(["git", "archive", "--format=zip", "--prefix=AlgoGuard-main/", "-o",
+                        str(package), "HEAD"], cwd=ROOT, check=True)
+        with zipfile.ZipFile(package) as archive:
+            archive.extractall(work / "install")
+            shipped = {name.removeprefix("AlgoGuard-main/"): archive.read(name)
+                       for name in archive.namelist() if not name.endswith("/")}
+            report["package"] = {"source": "github download", "commit": commit,
+                                 "files": len(shipped),
+                                 "zip_kib": round(package.stat().st_size / 1024)}
+        folder = work / "install" / "AlgoGuard-main"
+    else:
+        package = build(work / "AlgoGuard-analyst.zip")
+        with zipfile.ZipFile(package) as archive:
+            archive.extractall(work / "install")
+            report["package"] = {"build": archive.read("AlgoGuard/BUILD").decode().strip(),
+                                 "files": len(archive.namelist()),
+                                 "zip_kib": round(package.stat().st_size / 1024)}
+        folder = work / "install" / "AlgoGuard"
 
     # -- 1. Setup, as the analyst guide describes, with the two values filled in --------------
     template = (folder / ".env.example").read_text(encoding="utf-8")
@@ -262,7 +291,11 @@ def test_a_clean_install_reaches_monitoring_without_training_or_privileged_keys(
                        "npcap_note": "needs Npcap" in setup.stdout}
     assert setup.returncode == 0, setup.stdout[-3000:] + setup.stderr[-2000:]
     assert report["setup"]["settings_ok"]
-    assert not (folder / "database").exists() and not (folder / "saved_models").exists()
+    # Setup creates no database and no model folder (the GitHub download has both folders,
+    # holding only their placeholder files).
+    for name in ("database", "saved_models"):
+        assert not [path for path in (folder / name).rglob("*")
+                    if path.name not in (".gitkeep", ".gitignore")], name
 
     # -- 2. Accounts and the published model, made by the administrator and maintainer ---------
     analyst = make_account(cloud, local_stack, local_http, "clean_analyst")
@@ -494,11 +527,19 @@ def test_a_clean_install_reaches_monitoring_without_training_or_privileged_keys(
             "administrator password": admin.password,
             "access token": tokens["access_token"],
             "refresh token": tokens["refresh_token"],
-        })
+        }, shipped)
         assert not report["secrets_scan"]["found"]
-        report["no_training_files"] = not any(
-            (folder / name).exists() for name in ("train.py", "database", "saved_models"))
-        assert report["no_training_files"]
+        if github:
+            # The whole repository comes with its training tools; the installation never uses
+            # them, and it still holds no model and no database of its own.
+            report["no_models_or_databases"] = not any(
+                path.suffix in (".joblib", ".db", ".sqlite3")
+                for name in ("saved_models", "database") for path in (folder / name).rglob("*"))
+            assert report["no_models_or_databases"]
+        else:
+            report["no_training_files"] = not any(
+                (folder / name).exists() for name in ("train.py", "database", "saved_models"))
+            assert report["no_training_files"]
         report["environment"] = _environment(folder)
     finally:
         app.stop()
