@@ -107,7 +107,9 @@ def test_the_type_estimates_heading_is_sized_like_the_guide_title():
     panel = next(body for selector, body in rules.items()
                  if ".type-estimates-panel .guide-title" in selector.split(","))
     size = re.compile(r"font-size:\s*([^;]+);")
-    assert size.search(panel).group(1) == size.search(guide).group(1)
+    panel_size, guide_size = size.search(panel), size.search(guide)
+    assert panel_size and guide_size, (panel, guide)
+    assert panel_size.group(1) == guide_size.group(1)
 
 
 def _text(html):
