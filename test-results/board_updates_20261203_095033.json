@@ -1,0 +1,42 @@
+{
+  "applied": "2026-12-03 09:50",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C4-UNT-01",
+      "action": "0.8.4 results"
+    },
+    {
+      "card": "C4-INT-01",
+      "action": "0.8.4 results"
+    },
+    {
+      "card": "C4-USE-01",
+      "action": "0.8.4 results"
+    },
+    {
+      "card": "C4-REG-01",
+      "action": "0.8.4 results"
+    },
+    {
+      "card": "C4-LOG-01",
+      "action": "0.8.4 results"
+    },
+    {
+      "card": "C4-DOC-02",
+      "action": "0.8.4: completion report v1.2 waits for acceptance"
+    },
+    {
+      "card": "DEF-49",
+      "action": "create card; Status Done, Priority Low, Phase M4, Test Type Defect, Owner Brynt M. Timtiman"
+    },
+    {
+      "card": "DEF-50",
+      "action": "create card; Status Done, Priority Low, Phase M4, Test Type Defect, Owner Brynt M. Timtiman"
+    },
+    {
+      "card": "DEF-51",
+      "action": "create card; Status Done, Priority Low, Phase M4, Test Type Defect, Owner Cel Hendrix N. San Miguel"
+    }
+  ]
+}

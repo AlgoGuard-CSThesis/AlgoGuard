@@ -1,0 +1,24 @@
+Release 0.8.4: the new tests against the code without the feature (red check), 2026-12-03, PC A.
+
+Copy: git archive of main (5e47374, release 0.8.3's code) in the test scratchpad, with the test
+files of 015808b put in (tests/test_release_0_8_4.py, tests/test_attack_types.py,
+tests/test_response_guide.py, tests/type_estimates.test.cjs). Run with the repository's venv.
+
+1. As is: the two Python files that import TYPE_SCORES do not load ("cannot import name
+   'TYPE_SCORES' from 'services.attack_types'"); node --test tests/type_estimates.test.cjs:
+   0 pass, 2 fail (the Live Monitor page has no typePercent or typeEstimates script).
+
+2. With only the name added to services/attack_types.py (TYPE_SCORES = "attack_type_scores",
+   no behaviour), pytest -q tests/test_release_0_8_4.py tests/test_attack_types.py
+   tests/test_response_guide.py: 6 failed, 45 passed in 16.65 s.
+     FAILED tests/test_release_0_8_4.py::test_the_live_feed_carries_every_type_estimate
+     FAILED tests/test_release_0_8_4.py::test_manual_prediction_shows_every_type_estimate
+     FAILED tests/test_release_0_8_4.py::test_an_unclear_alert_shows_its_closest_guesses_with_their_percentages
+     FAILED tests/test_attack_types.py::test_the_most_likely_type_is_named_when_it_reaches_its_line
+       (its field-set check now expects the estimates in the result)
+     FAILED tests/test_attack_types.py::test_every_type_has_its_estimate_most_likely_first
+     FAILED tests/test_response_guide.py::test_unclear_shows_its_closest_guesses_with_their_percentages
+   test_the_upload_never_carries_the_type_estimates passes on 0.8.3 as well: it guards what
+   0.8.3 already did (only the two closest types are uploaded) and must stay true in 0.8.4.
+
+On 015808b (the feature) all of them pass: offline suite 1,036 passed (row 86).

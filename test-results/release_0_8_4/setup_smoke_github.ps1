@@ -1,0 +1,47 @@
+# Release 0.8.4: GitHub's real Download ZIP of main, as a respondent gets it:
+#   1. ALGOGUARD.cmd taken out of the zip alone, as Windows runs it when it is opened inside the
+#      zip: only the "extract the zip" message, nothing downloaded;
+#   2. the zip extracted as the guide says: SETUP_ALGOGUARD.cmd passes its check and sets up with
+#      this computer's Python (new venv, packages); placeholder cloud settings so no Notepad.
+# The test folder is deleted afterwards (the computer is low on storage).
+# Usage: powershell -File setup_smoke_github.ps1 -Zip <AlgoGuard-main.zip> [-Work <folder>]
+# (run on 2026-12-03 with the test scratchpad as the work folder).
+param([string]$Zip, [string]$Work = $env:TEMP)
+$ErrorActionPreference = 'Continue'
+$s = $Work
+$t = "$s\setup_smoke_github"
+if (Test-Path $t) { cmd /c rmdir /s /q "$t" }
+New-Item -ItemType Directory $t | Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+"zip: $Zip, $((Get-Item $Zip).Length) bytes, SHA-256 $((Get-FileHash $Zip -Algorithm SHA256).Hash)"
+
+"===== 1. ALGOGUARD.cmd opened inside the zip (taken out alone)"
+$alone = "$t\Temp1_AlgoGuard-main.zip\AlgoGuard-main"
+New-Item -ItemType Directory $alone | Out-Null
+$archive = [System.IO.Compression.ZipFile]::OpenRead($Zip)
+try {
+    $entry = $archive.Entries | Where-Object { $_.FullName -eq 'AlgoGuard-main/ALGOGUARD.cmd' }
+    [System.IO.Compression.ZipFileExtensions]::ExtractToFile($entry, "$alone\ALGOGUARD.cmd")
+} finally { $archive.Dispose() }
+$out = cmd /d /c "`"$alone\ALGOGUARD.cmd`" <nul 2>&1"
+"exit code $LASTEXITCODE"
+$out | Where-Object { $_ -and $_ -notmatch '^\s*$' }
+"installer downloaded: $([bool](Get-ChildItem $env:TEMP -Filter 'AlgoGuard-python*' -ErrorAction SilentlyContinue))"
+
+"===== 2. the zip extracted, SETUP_ALGOGUARD.cmd"
+$full = "$t\extracted"
+Expand-Archive $Zip $full
+$app = "$full\AlgoGuard-main"
+"files: $((Get-ChildItem $app -Recurse -File | Measure-Object).Count)"
+(Get-Content "$app\.env.example") -replace '^NEXT_PUBLIC_SUPABASE_URL=.*', 'NEXT_PUBLIC_SUPABASE_URL=https://placeholder.supabase.co' `
+  -replace '^NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=.*', 'NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_placeholder' | Set-Content "$app\.env" -Encoding Ascii
+$start = Get-Date
+$out = cmd /d /c "`"$app\SETUP_ALGOGUARD.cmd`" <nul 2>&1"
+$code = $LASTEXITCODE
+$out | Where-Object { $_ -match '^\[|Setup|needs Python|venv folder|failed|Created|Settings|Live capture|zip file|error' -and $_ -notmatch '^\s*$' }
+"exit code $code; venv Python: $(& "$app\venv\Scripts\python.exe" -c 'import platform; print(platform.python_version())' 2>&1); $([int]((Get-Date) - $start).TotalSeconds) s"
+Push-Location $app
+"version the app reports: $(& "$app\venv\Scripts\python.exe" -c 'import app_version; print(app_version.app_version())' 2>&1)"
+Pop-Location
+cmd /c rmdir /s /q "$t"
+"test folder removed: $(-not (Test-Path $t))"

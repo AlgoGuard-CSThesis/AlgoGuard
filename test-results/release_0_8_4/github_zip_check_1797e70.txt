@@ -1,0 +1,30 @@
+{
+  "zip": "AlgoGuard-main.zip",
+  "bytes": 44684938,
+  "sha256": "26742135AB7938EF976B60824534CD5AF679DE41C6D51518A876227B86CCE0C8",
+  "folder": "AlgoGuard-main",
+  "zip_comment_commit": "1797e70ce7c73b6176a42b6c8360e9b7f167f722",
+  "commit": "1797e70ce7c73b6176a42b6c8360e9b7f167f722",
+  "zip_is_commit": true,
+  "files": 1283,
+  "tracked_files": 1283,
+  "missing": [],
+  "extra": [],
+  "content_differs": [],
+  "cmd_files": [
+    "ALGOGUARD.cmd",
+    "SETUP_ALGOGUARD.cmd",
+    "START_ALGOGUARD.cmd",
+    "find_python.cmd",
+    "scripts/RUN_TESTS.cmd",
+    "scripts/START_APP.cmd"
+  ],
+  "cmd_without_crlf": [],
+  "release_line": "RELEASE = \"0.8.4\"",
+  "models_or_databases": [],
+  "env_files": [
+    ".env.example",
+    ".env.maintainer.example"
+  ]
+}
+OK

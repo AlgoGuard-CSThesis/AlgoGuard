@@ -5,7 +5,8 @@ Kanban. DEF-41 is in version 1.0 of the records, open; its fix, DEF-42 and DEF-4
 version 1.1 (`test-log-v1.1.md`), in which all three are closed. DEF-44, found by TC4-25,
 DEF-45, found by the walk of release 0.8.2, DEF-46, found by the lint on main after 0.8.2's
 merge, and DEF-47 and DEF-48, found by the review of the pages on main, also belong to version
-1.1.
+1.1. DEF-49 and DEF-50, found by the review of release 0.8.4's pages on its branch, and DEF-51,
+found by the type check there, belong to version 1.2 (`test-log-v1.2.md`).
 
 ## DEF-39 The left menu leaves the one-by-one Alerts table too narrow at 1366 px
 
@@ -270,3 +271,62 @@ the cell's lower border runs above the row's, one short line under the buttons i
 Verdict, Confidence, Attack score and Actual; the last column, Saved, is cut off at the panel's edge
 and needs a sideways scroll inside the feed. The walk's own check passes, because the page itself
 is not wider than the screen.
+
+## DEF-49 Manual Prediction's "Type estimates" heading is drawn at the browser's default size
+
+| Field | Value |
+|---|---|
+| Found by | Review of release 0.8.4's pages on branch `feature/0.8.4`: Manual Prediction with an Attack, rendered in Microsoft Edge, because the walk's own Manual Prediction gives Normal (C4-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-12-03 |
+| Severity / Priority | Low / Low (layout only: the list and its caption are right) |
+| Build | 015808b and 24716df (`feature/0.8.4`); never on main |
+| Environment | Microsoft Edge (Playwright) at 1366 and 390 px |
+| Status | Closed (2026-12-03): release 0.8.4 merged into main as 1797e70 and pushed; CI run 47013283145 passed (Test Log v1.2 row 99) |
+| Cause | The heading uses the guide's title class (`guide-title`), which `static/css/style.css` sizes only inside the What to do guide (`.response-guide .guide-title`); outside it the heading kept the browser's h3 size |
+| Fixed in commit | 484200d (`feature/0.8.4`): `.type-estimates-panel .guide-title` is sized like the guide's title (1rem) |
+| Re-test | Test Log v1.2 rows 93 and 94: `test_the_type_estimates_heading_is_sized_like_the_guide_title` failed before the fix (no rule sized it) and passes; the panel's screenshot shows the heading at the size of the panel's other headings (`test-results/release_0_8_4/def49_before_24716df.png`, `def49_after_484200d.png`) |
+
+**Expected:** the Type estimates heading is the size of the panel's other headings, such as
+Detection Result and the guide's title.
+
+**Actual:** it is drawn at Bootstrap's h3 size (1.75rem on a 1366 px screen, against the guide
+title's 1rem), larger than the page's panel titles: the largest text in the result panel after the
+confidence.
+
+## DEF-50 A "Type unclear" alert's closest guesses wrap between a type and its estimate
+
+| Field | Value |
+|---|---|
+| Found by | Review of release 0.8.4's pages on branch `feature/0.8.4`: Alerts with a Type unclear alert, rendered in Microsoft Edge (C4-USE-01, Brynt M. Timtiman) |
+| Date found | 2026-12-03 |
+| Severity / Priority | Low / Low (layout only: the text is right) |
+| Build | 015808b and 24716df (`feature/0.8.4`); never on main |
+| Environment | Microsoft Edge (Playwright) at 1366 px |
+| Status | Closed (2026-12-03): release 0.8.4 merged into main as 1797e70 and pushed; CI run 47013283145 passed (Test Log v1.2 row 99) |
+| Cause | The guesses wrap inside a capped width (12rem, so the table keeps its width), and a line could break anywhere, also between a type and its estimate |
+| Fixed in commit | 484200d (`feature/0.8.4`): each guess, a type with its estimate, is kept on one line (`templates/_attack_type.html`, `.type-guess` in `static/css/style.css`), so the guesses wrap only at "or" |
+| Re-test | Test Log v1.2 rows 93 and 94: `test_a_guess_keeps_its_percentage_on_its_line` failed before the fix and passes; screenshot: "DoS 41% or" over "Exploits 38%" (`test-results/release_0_8_4/def50_before_24716df.png`, `def50_after_484200d.png`) |
+
+**Expected:** each closest guess reads as one piece, a type with its estimate, as on the address
+page, where the line is wide enough: "DoS 41% or Exploits 38%".
+
+**Actual:** in the Alerts table at 1366 px the cell shows "DoS 41% or Exploits" and, alone on the
+next line, "38%".
+
+## DEF-51 DEF-49's test reads a regular-expression match without checking that one was found
+
+| Field | Value |
+|---|---|
+| Found by | TC4-05, Pyright on 484200d, in the final run on the branch (C4-UNT-01, Cel Hendrix N. San Miguel) |
+| Date found | 2026-12-03 |
+| Severity / Priority | Low (test only; it would have stopped CI at the type check) / High |
+| Build | 484200d (`feature/0.8.4`); never on main |
+| Environment | PC A, Pyright 1.1.414 as `npm run typecheck` runs it |
+| Status | Closed (2026-12-03): release 0.8.4 merged into main as 1797e70 and pushed; CI run 47013283145 passed (Test Log v1.2 row 99) |
+| Cause | `test_the_type_estimates_heading_is_sized_like_the_guide_title` called `.group(1)` on the result of `re.search`, which is `None` when nothing matches; only Ruff had been run on the fix commit, not Pyright |
+| Fixed in commit | c03379f (`feature/0.8.4`): the test asserts both matches before reading them |
+| Re-test | Pyright: 0 errors (2 before, `reportOptionalMemberAccess` at `tests/test_release_0_8_4.py` line 110); the test passes; the offline suite, Ruff and Node on c03379f passed (Test Log v1.2 row 98) |
+
+**Expected:** Pyright reports 0 errors, as CI requires.
+
+**Actual:** 2 errors, "group" is not a known attribute of "None", in the new test.
