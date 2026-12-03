@@ -28,10 +28,13 @@ monitor.**
 
 ## 2. Install (once per computer)
 
-1. Unzip the AlgoGuard package to a folder you own, for example `C:\AlgoGuard`: right-click the
-   zip file and choose **Extract All...**. Do not run it from a USB stick or a network drive,
-   nor from inside the zip: opened there, `ALGOGUARD.cmd` only says to extract the zip first.
-   The zip holds one folder named `AlgoGuard`; the files named below are inside it.
+1. Download AlgoGuard from <https://github.com/AlgoGuard-CSThesis/AlgoGuard>: press the green
+   **Code** button, then **Download ZIP**. Unzip it to a folder you own, for example
+   `C:\AlgoGuard`: right-click the zip file and choose **Extract All...**. Do not run it from a
+   USB stick or a network drive, nor from inside the zip: opened there, `ALGOGUARD.cmd` only says
+   to extract the zip first. The zip holds one folder named `AlgoGuard-main`; the files named
+   below are inside it. (It is the whole project, with the maintainer's tools and test records
+   too; AlgoGuard uses only its own files.)
 2. Double-click **`ALGOGUARD.cmd`**. If the computer has a Python it can use (3.14.6 or a later
    3.14), the AlgoGuard window opens at once. If there is no Python 3.14, it asks
    `Install Python 3.14.10 and set up AlgoGuard now? [Y/N]`. Press **Y**:
@@ -232,8 +235,12 @@ Alerts recorded before scores existed show **Not scored** with their old severit
 From release 0.7 a second model names the **type** of each flow called Attack, in the Live
 Monitor's Type column, on Manual Prediction, on Alerts and in reports. It is one of the nine
 UNSW-NB15 attack types with how likely it is (for example "Reconnaissance · 88%"), or **Type
-unclear** when no type is likely enough; hold the pointer over "Type unclear" to see the two
-closest guesses. Normal flows have no type, and alerts recorded before 0.7 show a dash.
+unclear** when no type is likely enough, shown with its two closest guesses (for example "DoS
+41% or Exploits 38%"). From release 0.8.4 the Live Monitor and Manual Prediction also list all
+nine types with the model's estimate for each: open **All 9 types** under an attack in the feed,
+or see **Type estimates** under a manual prediction. These are the model's estimates, not
+certainties, and they stay on your computer (the cloud keeps the two closest). Normal flows have
+no type, and alerts recorded before 0.7 show a dash.
 
 The types it names well are the common ones: Fuzzers, Reconnaissance, Exploits and Generic.
 DoS, Analysis and Backdoor flows usually look exactly like other types in the data, and
@@ -375,7 +382,7 @@ Administrators also see:
 | **Model not available**: `No model is published for this project yet.` | Tell your administrator; the maintainer publishes models. |
 | `Model download failed.` | Check the internet connection and reload the page. |
 | `The model copy saved on this computer is corrupt.` | Close AlgoGuard, delete the folder named in the message, and start again; the model downloads afresh. |
-| `The published model does not match this version of AlgoGuard.` | Ask your administrator for the current AlgoGuard package (section 11). |
+| `The published model does not match this version of AlgoGuard.` | Download the current AlgoGuard from GitHub and update (section 11). |
 | `The published model file is unavailable.` or another model message ending "tell your administrator" | Tell your administrator; this is fixed in the cloud, not on your computer. |
 | Live capture is listed as unavailable | Install Npcap with the window's **Install Npcap** button (the message says if it is missing), then press **Stop** and **Start**. Or press **Stop**, then **Restart as administrator** in the AlgoGuard window and start again, then reload the Live Monitor. |
 | A live session shows no rows | Pick the network card that carries your traffic. Rows appear when flows end, not on their first packet. |
@@ -394,10 +401,13 @@ Administrators also see:
 
 ## 11. Updating and removing AlgoGuard
 
-**Update:** close AlgoGuard, unzip the new package over the same folder (replace files when
-asked), then double-click `ALGOGUARD.cmd` and press **Set up** again (or run
-`SETUP_ALGOGUARD.cmd`). Your settings, the `.algoguard` folder and any records waiting to upload
-are kept, so the computer stays approved.
+**Update:** close AlgoGuard and download the current version from GitHub (**Code**, then
+**Download ZIP**, as in section 2). Unzip it somewhere new, then copy everything inside its
+`AlgoGuard-main` folder into your AlgoGuard folder (replace files when asked). Double-click
+`ALGOGUARD.cmd` and press **Set up** again (or run `SETUP_ALGOGUARD.cmd`). Your settings, the
+`.algoguard` folder and any records waiting to upload are kept, so the computer stays approved.
+Installing into a new folder instead counts as a new computer: you enter the two settings again
+and your administrator approves it again.
 
 **Remove:** first make sure the Dashboard shows nothing pending, or use **Export pending
 records**, and unblock anything on the **Blocked** page you no longer want blocked: blocks are

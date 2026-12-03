@@ -194,7 +194,12 @@ venv\Scripts\python.exe cleanup_model_objects.py --yes
 
 ## 6. Analyst packages
 
-Build the zip that analysts install:
+From release 0.8.4 analysts download AlgoGuard from GitHub (**Code**, then **Download ZIP**):
+the whole repository at the newest commit of `main`, so `main` only ever gets tested releases.
+The clean install checks that download (`CLEAN_INSTALL_SOURCE=github`, section 9). The slim
+package below can still be built when a smaller zip is wanted.
+
+Build the slim zip:
 
 ```bat
 venv\Scripts\python.exe scripts\build_analyst_package.py
@@ -286,7 +291,7 @@ step. Imports keep the original identities and evidence. Afterwards the installa
 venv\Scripts\python.exe -m ruff check .
 npm run typecheck
 venv\Scripts\python.exe -m pytest -q
-node --test tests\monitor_poll.test.cjs tests\flash_messages.test.cjs
+node --test tests\monitor_poll.test.cjs tests\flash_messages.test.cjs tests\type_estimates.test.cjs
 ```
 
 The offline suite uses a fake cloud service and temporary paths and never touches `database/`,
@@ -323,7 +328,9 @@ Two release checks are opt-in because they take longer and need more than the la
 - `set RUN_CLEAN_INSTALL=1` builds the analyst package from the last commit, installs it into an
   empty folder with `SETUP_ALGOGUARD.cmd` (packages from the internet) and uses it as an analyst
   would (`tests/integration/test_clean_install.py`; `CLEAN_INSTALL_MODEL=<model .joblib>` and
-  `CLEAN_INSTALL_REPORT=<file>` are optional).
+  `CLEAN_INSTALL_REPORT=<file>` are optional). `CLEAN_INSTALL_SOURCE=github` installs the whole
+  repository at the last commit instead, as GitHub's Download ZIP gives it: what analysts get
+  from release 0.8.4.
 - `set RUN_UI_WALK=1` with `UI_WALK_PYTHON=<python.exe of an environment with playwright>` walks
   every page in Microsoft Edge at 1366 px and 390 px (`tests/integration/test_ui_walk.py`;
   `UI_WALK_OUTPUT=<folder>` keeps the report and screenshots). Besides errors and pages wider

@@ -41,6 +41,18 @@ def test_unclear_gets_level_two_never_isolation():
         assert advice["guesses"] == list(guesses)
 
 
+def test_unclear_shows_its_closest_guesses_with_their_percentages():
+    """Release 0.8.4: the two closest guesses are shown with the model's estimates."""
+    advice = guide("Unclear", "DoS", "Exploits", p1=0.41, p2=0.38)
+    assert advice["guesses"] == ["DoS", "Exploits"]
+    assert advice["guess_labels"] == ["DoS 41%", "Exploits 38%"]
+    assert guide("Unclear", "DoS", "Worms", p1=0.5, p2=0.004)["guess_labels"] == [
+        "DoS 50%", "Worms <1%"]
+    # Rows without estimates (older uploads) keep the plain names; a named type has no guesses.
+    assert guide("Unclear", "DoS", "Exploits")["guess_labels"] == ["DoS", "Exploits"]
+    assert guide("Exploits", "Exploits", "DoS", p1=0.6, p2=0.2)["guess_labels"] == []
+
+
 def test_unclear_with_a_serious_guess_says_tell_the_administrator():
     assert "Backdoor" in guide("Unclear", "Backdoor", "DoS")["serious_note"]
     assert guide("Unclear", "DoS", "Exploits")["serious_note"] is None

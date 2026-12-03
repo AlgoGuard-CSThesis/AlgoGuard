@@ -236,12 +236,20 @@ def record(page, viewport, role, name, status, output, pages):
         const feed = document.querySelector('.monitor-feed-scroll');
         return feed ? feed.scrollWidth - feed.clientWidth : 0;
     }""") if desktop and name.startswith("monitor") else 0
+    # Release 0.8.4: every typed attack in the feed lists all nine estimates (closed at first).
+    type_estimates = page.evaluate("""() => {
+        const toggles = [...document.querySelectorAll('#feedBody details.type-estimates')];
+        return {typed_rows: document.querySelectorAll('#feedBody .feed-type').length,
+                toggles: toggles.length, open: toggles.filter(item => item.open).length,
+                items: toggles.length ? toggles[0].querySelectorAll('li').length : 0};
+    }""") if desktop and name.startswith("monitor") else None
     shot = output / f"{viewport}-{role}-{name}.jpg"
     page.screenshot(path=str(shot), type="jpeg", quality=55, full_page=True)
     pages.append({"viewport": viewport, "role": role, "page": name, "status": status,
                   "url": page.url, "title": page.title(), "overflow_px": overflow,
                   "overflowing_elements": wide, "loose_cells": loose_cells,
-                  "feed_overflow_px": feed_overflow, "screenshot": shot.name})
+                  "feed_overflow_px": feed_overflow, "type_estimates": type_estimates,
+                  "screenshot": shot.name})
 
 
 def wait_state(page, accept, seconds):

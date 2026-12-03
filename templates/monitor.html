@@ -400,6 +400,35 @@
         return cell;
     }
 
+    // Release 0.8.4: an estimate as a whole percentage; under half a percent reads "<1%".
+    // Run by tests/type_estimates.test.cjs.
+    function typePercent(probability) {
+        const value = Number(probability);
+        if (probability === null || probability === undefined || !Number.isFinite(value)) {
+            return "";
+        }
+        return value > 0 && value < 0.005 ? "<1%" : (value * 100).toFixed(0) + "%";
+    }
+
+    // Every attack type with the model's estimate, most likely first, closed until opened so
+    // the feed keeps its row height. The estimates stay on this computer: never uploaded.
+    function typeEstimates(scores) {
+        const details = document.createElement("details");
+        details.className = "type-estimates";
+        const summary = document.createElement("summary");
+        summary.textContent = "All " + scores.length + " types";
+        details.appendChild(summary);
+        const list = document.createElement("ol");
+        scores.forEach(function (pair) {
+            const item = document.createElement("li");
+            item.textContent = String(pair[0]) + " " + typePercent(pair[1]);
+            list.appendChild(item);
+        });
+        details.appendChild(list);
+        return details;
+    }
+    // End of the type estimates.
+
     function addFeedRows(events) {
         if (!events.length) {
             return;
@@ -498,6 +527,9 @@
                         ? " · " + (typeProbability * 100).toFixed(0) + "%" : "");
                 }
                 scoreCell.appendChild(typeLine);
+                if (Array.isArray(event.attack_type_scores) && event.attack_type_scores.length) {
+                    scoreCell.appendChild(typeEstimates(event.attack_type_scores));
+                }
             }
             row.appendChild(scoreCell);
 
