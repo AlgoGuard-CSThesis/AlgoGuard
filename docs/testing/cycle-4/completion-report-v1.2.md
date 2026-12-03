@@ -1,8 +1,8 @@
 # AlgoGuard test cycle 4: Test Completion Report (release 0.8 to 0.8.4)
 
-Version 1.2 · 2026-12-03 · Status: **waits for the Lead Architect's acceptance** · Plan:
-`test-plan.md` · Log: `test-log-v1.2.md` · Defects: `defects.md` · Board: Testing Kanban, cards
-C4-*, DEF-39 to DEF-51
+Version 1.2 · 2026-12-03 · Status: **accepted by the Lead Architect** · Plan: `test-plan.md` ·
+Log: `test-log-v1.2.md` · Defects: `defects.md` · Board: Testing Kanban, cards C4-*, DEF-39 to
+DEF-51
 
 Version 1.1, accepted on 2026-12-01 and tagged `test-cycle-4-v1.1`, stays unchanged in
 `completion-report-v1.1.md`; version 1.0, tagged `test-cycle-4-v1.0`, in `completion-report.md`.
@@ -13,7 +13,7 @@ Version 1.1, accepted on 2026-12-01 and tagged `test-cycle-4-v1.1`, stays unchan
 |---|---|---|
 | 1.0 | 2026-11-30 | The cycle on the branch and on main, up to DEF-41 (Test Log rows 1-39); accepted |
 | 1.1 | 2026-12-01 | The switch-on applied on the hosted pilot and checked; the sustained-load test on an idle PC; DEF-41 fixed as release 0.8.1, merged into main as 73bb830 at the Lead Architect's decision and re-tested on main; DEF-42 and DEF-43 found and fixed; the 0.8.1 package for respondents (Test Log v1.1 rows 40 on); on PC A's own installation the live session in the hosted pilot and a real Block and Unblock (TC4-25), which found DEF-44; release 0.8.2 (DEF-44's fix and the Lead Architect's request that success messages fade) on branch `fix/0.8.2`, DEF-45 found and fixed there, merged into main as 8790741 and pushed, DEF-46 found and fixed on main; the review of the pages at the Lead Architect's request found DEF-47 and DEF-48, fixed on main as release 0.8.3, pushed; DEF-44 checked on PC A; all defects closed (rows 63 to 85); accepted |
-| 1.2 | 2026-12-03 | Release 0.8.4 (Test Log v1.2 rows 86 to 100): the attack-type model's estimate for all nine types, and the closest two with their estimates for "Type unclear", at the Lead Architect's request; respondents download AlgoGuard from GitHub instead of an analyst zip; the clean install now of the GitHub download; the review of 0.8.4's pages found DEF-49 and DEF-50, and the type check DEF-51 in one of their tests, all fixed on the branch; every lane passed again; merged into main and pushed, CI passed; GitHub's Download ZIP checked |
+| 1.2 | 2026-12-03 | Release 0.8.4 (Test Log v1.2 rows 86 to 100): the attack-type model's estimate for all nine types, and the closest two with their estimates for "Type unclear", at the Lead Architect's request; respondents download AlgoGuard from GitHub instead of an analyst zip; the clean install now of the GitHub download; the review of 0.8.4's pages found DEF-49 and DEF-50, and the type check DEF-51 in one of their tests, all fixed on the branch; every lane passed again; merged into main and pushed, CI passed; GitHub's Download ZIP checked; accepted |
 
 ## 1. Verdict
 
@@ -273,10 +273,10 @@ records of this PC's own connections incoming. The Lead Architect chose variant 
 
 ## 7. Acceptance
 
-Version 1.2 waits for the Lead Architect's acceptance; then the records are tagged
-`test-cycle-4-v1.2`. Every test case of release 0.8.4 is executed, it is merged and pushed with CI
-passed, and every defect of the cycle, DEF-39 to DEF-51, is closed. Respondents download AlgoGuard
-0.8.4 from GitHub.
+Accepted by the Lead Architect on 2026-12-03 ("accept"). Cycle 4's records close as version 1.2,
+tagged `test-cycle-4-v1.2`: every test case of release 0.8.4 executed, 0.8.4 merged and pushed
+with CI passed, GitHub's Download ZIP checked, and every defect of the cycle, DEF-39 to DEF-51,
+closed. Respondents download AlgoGuard 0.8.4 from GitHub.
 
 Version 1.1:
 
