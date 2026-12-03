@@ -7,6 +7,8 @@ Against the offline fake Supabase service, like tests/test_release_0_8.py.
 """
 
 import json
+import re
+from pathlib import Path
 
 import pytest
 
@@ -16,6 +18,7 @@ from services.attack_types import ATTACK_TYPES, TYPE_FIELDS, TYPE_SCORES
 from tests.cloud_support import ANALYST, monitor_until, post_json, signed_in
 from tests.test_cloud_app import _attack_result
 
+ROOT = Path(__file__).resolve().parents[1]
 ADDRESS = "45.33.32.156"
 UNCLEAR_FIELDS = {"attack_type": "Unclear", "attack_type_guess_1": "DoS", "attack_type_p1": 0.41,
                   "attack_type_guess_2": "Exploits", "attack_type_p2": 0.38,
@@ -94,11 +97,40 @@ def test_manual_prediction_shows_every_type_estimate(typed_cloud):
     assert "51%" in estimates and "20%" in estimates and "4%" in estimates
 
 
+def test_the_type_estimates_heading_is_sized_like_the_guide_title():
+    """DEF-49: the heading uses the guide's title class outside the guide, where nothing sized it,
+    so browsers drew it at their default h3 size, larger than the panel's own title."""
+    css = (ROOT / "static" / "css" / "style.css").read_text(encoding="utf-8")
+    rules = {selector.strip(): body for selector, body in
+             re.findall(r"([^{}]+)\{([^{}]*)\}", css)}
+    guide = rules[".response-guide .guide-title"]
+    panel = next(body for selector, body in rules.items()
+                 if ".type-estimates-panel .guide-title" in selector.split(","))
+    size = re.compile(r"font-size:\s*([^;]+);")
+    assert size.search(panel).group(1) == size.search(guide).group(1)
+
+
+def _text(html):
+    return re.sub(r"<[^>]+>", "", html)
+
+
 def test_an_unclear_alert_shows_its_closest_guesses_with_their_percentages(cloud):
     _unclear_alert(cloud)
     client = signed_in(cloud.app)
     alerts = client.get("/alerts?view=list&direction=all").get_data(as_text=True)
-    assert "Type unclear" in alerts and "DoS 41% or Exploits 38%" in alerts
+    assert "Type unclear" in alerts and "DoS 41% or Exploits 38%" in _text(alerts)
     assert "Closest: DoS 41% or Exploits 38%." in alerts  # the guide
     address = client.get(f"/addresses/{ADDRESS}").get_data(as_text=True)
-    assert "DoS 41% or Exploits 38%" in address
+    assert "DoS 41% or Exploits 38%" in _text(address)
+
+
+def test_a_guess_keeps_its_percentage_on_its_line(cloud):
+    """DEF-50: in a narrow cell the guesses wrapped between a type and its estimate
+    ("DoS 41% or Exploits" and "38%" on the next line); now they wrap only at "or"."""
+    _unclear_alert(cloud)
+    client = signed_in(cloud.app)
+    alerts = client.get("/alerts?view=list&direction=all").get_data(as_text=True)
+    assert ('<span class="type-guess">DoS 41%</span> or '
+            '<span class="type-guess">Exploits 38%</span>') in alerts
+    css = (ROOT / "static" / "css" / "style.css").read_text(encoding="utf-8")
+    assert re.search(r"\.type-guess\s*\{[^}]*white-space:\s*nowrap", css)

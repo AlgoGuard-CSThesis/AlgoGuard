@@ -12,7 +12,7 @@
 {%- if item.attack_type == 'Unclear' -%}
 <span class="status-badge type-unclear" title="Closest: {{ item.attack_type_guess_1 }} or {{ item.attack_type_guess_2 }}">Type unclear</span>
 {%- if item.attack_type_guess_1 -%}
-<small class="type-guesses">{{ item.attack_type_guess_1 }}{% if item.attack_type_p1 is not none %} {{ type_percent(item.attack_type_p1) }}{% endif %} or {{ item.attack_type_guess_2 }}{% if item.attack_type_p2 is not none %} {{ type_percent(item.attack_type_p2) }}{% endif %}</small>
+<small class="type-guesses"><span class="type-guess">{{ item.attack_type_guess_1 }}{% if item.attack_type_p1 is not none %} {{ type_percent(item.attack_type_p1) }}{% endif %}</span> or <span class="type-guess">{{ item.attack_type_guess_2 }}{% if item.attack_type_p2 is not none %} {{ type_percent(item.attack_type_p2) }}{% endif %}</span></small>
 {%- endif -%}
 {%- elif item.attack_type -%}
 <span class="status-badge type-named">{{ item.attack_type }} &middot; {{ '%.0f'|format((item.attack_type_p1 or 0) * 100) }}%</span>
