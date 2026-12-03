@@ -30,7 +30,7 @@ from cloud_sync import audit
 from model_runtime import ModelDeliveryError
 from services import live_monitor_service as legacy
 from services.alert_policy import attack_score_fields, severity_for_confidence
-from services.attack_types import TYPE_FIELDS, UNAVAILABLE, load_type_part
+from services.attack_types import TYPE_FIELDS, TYPE_SCORES, UNAVAILABLE, load_type_part
 from services.inference_worker import LiveScorer
 from services.network_side import REPLAY_PC, direction, place, remote_address, this_pc_addresses
 from services.scoring_service import score_batch
@@ -791,6 +791,7 @@ class CloudMonitor:
                 "attack_probability": result.get("attack_probability"),
                 "attack_score_band": result.get("attack_score_band"),
                 **{key: result.get(key) for key in TYPE_FIELDS[:5]},
+                TYPE_SCORES: result.get(TYPE_SCORES),  # release 0.8.4: shown here, not uploaded
                 "latency_ms": result["latency_ms"],
                 "detection_lag_ms": round(lag_ms, 1) if lag_ms is not None else None,
                 "actual": actual,

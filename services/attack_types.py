@@ -19,6 +19,9 @@ ATTACK_TYPES = ("Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic",
 UNCLEAR = "Unclear"
 TYPE_FIELDS = ("attack_type", "attack_type_guess_1", "attack_type_p1", "attack_type_guess_2",
                "attack_type_p2", "attack_type_policy")
+# Release 0.8.4: every type with its estimate, most likely first, for this computer's own pages
+# (the Live Monitor and Manual Prediction). It is never uploaded: the cloud keeps the two above.
+TYPE_SCORES = "attack_type_scores"
 UNAVAILABLE = "Attack types are not available with this model."
 
 
@@ -52,13 +55,15 @@ def _problem(part):
 
 
 def name_attack_frame(part, frame):
-    """The six type fields for each row of ``frame`` (rows the detector called Attack)."""
+    """The six type fields for each row of ``frame`` (rows the detector called Attack), and
+    ``TYPE_SCORES``: every type with its estimate, most likely first (release 0.8.4)."""
     if len(frame) == 0:
         return []
     classes = list(part["classes"])
     named = []
     for row in part["pipeline"].predict_proba(frame):
-        first, second = sorted(range(len(classes)), key=lambda index: -row[index])[:2]
+        order = sorted(range(len(classes)), key=lambda index: -row[index])
+        first, second = order[:2]
         top, p1 = classes[first], float(row[first])
         line = part["lines"].get(top)
         named.append({
@@ -66,8 +71,17 @@ def name_attack_frame(part, frame):
             "attack_type_guess_1": top, "attack_type_p1": p1,
             "attack_type_guess_2": classes[second], "attack_type_p2": float(row[second]),
             "attack_type_policy": TYPE_POLICY,
+            TYPE_SCORES: [[classes[index], float(row[index])] for index in order],
         })
     return named
+
+
+def percent_text(probability) -> str:
+    """An estimate as a whole percentage ("41%"); under half a percent reads "<1%"."""
+    if probability is None:
+        return ""
+    value = float(probability)
+    return "<1%" if 0 < value < 0.005 else f"{value * 100:.0f}%"
 
 
 def name_attack_types(part, rows, feature_columns):

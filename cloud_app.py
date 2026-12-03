@@ -58,7 +58,14 @@ from model_runtime import ModelDeliveryError, verify_manifest
 from node_enrollment import local_node_id
 from services.address_book import NAME_LENGTH, AddressBook
 from services.alert_policy import ALERT_STATUSES
-from services.attack_types import ATTACK_TYPES, TYPE_FIELDS, UNAVAILABLE, UNCLEAR, load_type_part
+from services.attack_types import (
+    ATTACK_TYPES,
+    TYPE_FIELDS,
+    TYPE_SCORES,
+    UNAVAILABLE,
+    UNCLEAR,
+    load_type_part,
+)
 from services.firewall import Firewall
 from services.live_monitor_service import get_options
 from services.network_side import parse as parse_address
@@ -658,9 +665,11 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             # Release 0.7: the attack type and what to do (manual entries have no endpoints,
             # so the guide offers no command).
             **{key: outcome.get(key) for key in TYPE_FIELDS},
+            TYPE_SCORES: outcome.get(TYPE_SCORES),  # release 0.8.4: shown here, not uploaded
             "types_note": None if types else (type_problem or UNAVAILABLE),
             "guide": guide(outcome.get("attack_type"), outcome.get("attack_type_guess_1"),
-                           outcome.get("attack_type_guess_2"))
+                           outcome.get("attack_type_guess_2"), p1=outcome.get("attack_type_p1"),
+                           p2=outcome.get("attack_type_p2"))
             if outcome["prediction"] == "Attack" else None,
         }
 
@@ -897,7 +906,8 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
                        row.get("attack_type_guess_2"), row.get("source_ip"),
                        row.get("destination_ip"), cloud=cloud, direction=way, live=live,
                        book_entry=entry,
-                       blockable=bool(remote and writable and supported and refusal is None))
+                       blockable=bool(remote and writable and supported and refusal is None),
+                       p1=row.get("attack_type_p1"), p2=row.get("attack_type_p2"))
         advice["block"] = bool(remote and advice["command"])
         advice["refusal"] = refusal
         return {

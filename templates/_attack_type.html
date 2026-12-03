@@ -1,11 +1,33 @@
 {# Release 0.7: the attack type of an Attack, "Type unclear" with its two closest guesses, or a
-   dash when the record has no type (recorded before types existed or by a model without them). #}
+   dash when the record has no type (recorded before types existed or by a model without them).
+   Release 0.8.4: the two closest guesses are shown with their estimates, not only on hover. #}
+{% macro type_percent(p) -%}
+{%- if p is none -%}
+{%- elif p > 0 and p < 0.005 -%}&lt;1%
+{%- else -%}{{ '%.0f'|format(p * 100) }}%
+{%- endif -%}
+{%- endmacro %}
+
 {% macro attack_type_label(item) -%}
 {%- if item.attack_type == 'Unclear' -%}
 <span class="status-badge type-unclear" title="Closest: {{ item.attack_type_guess_1 }} or {{ item.attack_type_guess_2 }}">Type unclear</span>
+{%- if item.attack_type_guess_1 -%}
+<small class="type-guesses">{{ item.attack_type_guess_1 }}{% if item.attack_type_p1 is not none %} {{ type_percent(item.attack_type_p1) }}{% endif %} or {{ item.attack_type_guess_2 }}{% if item.attack_type_p2 is not none %} {{ type_percent(item.attack_type_p2) }}{% endif %}</small>
+{%- endif -%}
 {%- elif item.attack_type -%}
 <span class="status-badge type-named">{{ item.attack_type }} &middot; {{ '%.0f'|format((item.attack_type_p1 or 0) * 100) }}%</span>
 {%- else -%}
 <span class="text-muted-soft">&mdash;</span>
 {%- endif -%}
+{%- endmacro %}
+
+{# Release 0.8.4: every attack type with the model's estimate, most likely first (this
+   computer's own results only: the cloud keeps the two closest). #}
+{% macro type_estimates(scores) -%}
+<ol class="type-estimates-list">
+    {% for name, p in scores %}
+    <li><span class="type-estimate-name">{{ name }}</span><span class="type-estimate-bar" aria-hidden="true"><span style="width: {{ '%.1f'|format(p * 100) }}%"></span></span><span class="type-estimate-value">{{ type_percent(p) }}</span></li>
+    {% endfor %}
+</ol>
+<p class="page-meta">The model's estimate, not a certainty. A type is named only when its estimate reaches that type's confidence line; Backdoor, Shellcode and Worms are never named, because the model cannot tell them apart reliably.</p>
 {%- endmacro %}

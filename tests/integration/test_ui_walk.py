@@ -95,6 +95,15 @@ def test_every_page_and_source_at_desktop_and_phone_widths(
     feeds = [(item["page"], item["feed_overflow_px"]) for item in result["pages"]
              if item["feed_overflow_px"] > 1]
     assert not feeds, feeds
+    # Release 0.8.4: every typed attack in the feed has its closed list of all nine estimates;
+    # with a model that names types (CLEAN_INSTALL_MODEL), the sample replay shows some.
+    estimates = [(item["page"], item["type_estimates"]) for item in result["pages"]
+                 if item["type_estimates"]]
+    assert all(found["toggles"] == found["typed_rows"] and found["open"] == 0
+               and (found["toggles"] == 0 or found["items"] == 9)
+               for _, found in estimates), estimates
+    if model_path:
+        assert any(found["toggles"] for _, found in estimates), estimates
     # Release 0.8.2: at both widths a success message stayed while pointed at, then faded.
     assert len(result["fades"]) == 2 and all(
         item and item["held_while_pointed"] and item["gone_after_leaving"]

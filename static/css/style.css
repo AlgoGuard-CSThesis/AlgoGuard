@@ -1103,6 +1103,21 @@ code {
 .feed-type { display: block; margin-top: .15rem; font-size: .75rem; opacity: .85; white-space: nowrap; }
 .alert-type { margin-top: .3rem; }
 .score-cell .response-guide { max-width: 22rem; white-space: normal; }
+
+/* Release 0.8.4: the closest guesses with their estimates under "Type unclear" (they wrap inside
+   a capped width, so the tables keep theirs), and every type's estimate on this computer's own
+   results: closed under each attack in the feed, a list with bars on Manual Prediction. */
+.type-guesses { display: block; margin-top: .15rem; max-width: 12rem; font-size: .75rem; opacity: .85; white-space: normal; }
+.type-estimates { margin-top: .15rem; font-size: .75rem; }
+.type-estimates summary { cursor: pointer; opacity: .85; }
+.type-estimates ol { margin: .2rem 0 0; padding-left: 1.1rem; }
+.type-estimates li { white-space: nowrap; }
+.type-estimates-panel { margin-top: 1rem; }
+.type-estimates-list { list-style: none; margin: .5rem 0; padding: 0; max-width: 32rem; }
+.type-estimates-list li { display: grid; grid-template-columns: 9rem minmax(0, 1fr) 3rem; align-items: center; gap: .6rem; padding: .15rem 0; font-size: .85rem; }
+.type-estimate-bar { display: block; height: .45rem; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; }
+.type-estimate-bar span { display: block; height: 100%; background: var(--cyan); }
+.type-estimate-value { text-align: right; font-variant-numeric: tabular-nums; }
 @media (min-width: 1321px) {
     .filter-grid.filter-grid-alerts {
         grid-template-columns: minmax(220px, 1.6fr) repeat(4, minmax(125px, 0.75fr)) auto;

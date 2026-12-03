@@ -8,7 +8,7 @@
     {% if g.trusted_note %}<p class="guide-serious">{{ g.trusted_note }}</p>{% endif %}
     <h3 class="guide-title">Level {{ g.level }}: {{ g.title }}{% if g.meaning %} &middot; {{ g.type }}{% endif %}</h3>
     {% if g.meaning %}<p>{{ g.meaning }}</p>{% endif %}
-    {% if g.unclear_note %}<p>{{ g.unclear_note }}{% if g.guesses %} Closest: {{ g.guesses|join(' or ') }}.{% endif %}</p>{% endif %}
+    {% if g.unclear_note %}<p>{{ g.unclear_note }}{% if g.guesses %} Closest: {{ (g.guess_labels or g.guesses)|join(' or ') }}.{% endif %}</p>{% endif %}
     {% if g.serious_note %}<p class="guide-serious">{{ g.serious_note }}</p>{% endif %}
     <ol>{% for step in g.steps %}<li>{{ step }}</li>{% endfor %}</ol>
     {% if g.command and g.block %}

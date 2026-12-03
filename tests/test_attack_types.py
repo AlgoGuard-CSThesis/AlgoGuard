@@ -10,6 +10,7 @@ from services.attack_types import (
     ATTACK_TYPES,
     TYPE_FIELDS,
     TYPE_PART_VERSION,
+    TYPE_SCORES,
     UNCLEAR,
     load_type_part,
     name_attack_types,
@@ -59,7 +60,7 @@ def test_a_part_that_is_not_a_dictionary_is_reported():
 def test_the_most_likely_type_is_named_when_it_reaches_its_line():
     part = prior_part({"Exploits": 50, "DoS": 20}, {"Exploits": 0.4})
     named = name_attack_types(part, [[1.0, "tcp"], [2.0, "udp"]], COLUMNS)
-    assert len(named) == 2 and set(named[0]) == set(TYPE_FIELDS)
+    assert len(named) == 2 and set(named[0]) == set(TYPE_FIELDS) | {TYPE_SCORES}
     first = named[0]
     assert first["attack_type"] == "Exploits" == first["attack_type_guess_1"]
     assert first["attack_type_guess_2"] == "DoS"
@@ -75,6 +76,21 @@ def test_below_its_line_or_without_a_line_the_type_is_unclear():
         named = name_attack_types(part, [[1.0, "tcp"]], COLUMNS)[0]
         assert named["attack_type"] == UNCLEAR
         assert (named["attack_type_guess_1"], named["attack_type_guess_2"]) == ("Exploits", "DoS")
+
+
+def test_every_type_has_its_estimate_most_likely_first():
+    """Release 0.8.4: all nine estimates, not only the two closest, for this computer's pages."""
+    named = name_attack_types(prior_part({"Exploits": 50, "DoS": 20}, {"Exploits": 0.4}),
+                              [[1.0, "tcp"]], COLUMNS)[0]
+    scores = named[TYPE_SCORES]
+    rest = ["Analysis", "Backdoor", "Fuzzers", "Generic", "Reconnaissance", "Shellcode", "Worms"]
+    assert [name for name, _ in scores] == ["Exploits", "DoS", *rest]
+    assert [probability for _, probability in scores] == pytest.approx(
+        [50 / 98, 20 / 98] + [4 / 98] * 7)
+    assert scores[0] == [named["attack_type_guess_1"], named["attack_type_p1"]]
+    assert scores[1] == [named["attack_type_guess_2"], named["attack_type_p2"]]
+    assert all(isinstance(probability, float) and not isinstance(probability, np.floating)
+               for _, probability in scores)
 
 
 def test_no_rows_give_no_names():

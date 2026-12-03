@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "_attack_score.html" import attack_score, attack_score_note %}
-{% from "_attack_type.html" import attack_type_label %}
+{% from "_attack_type.html" import attack_type_label, type_estimates %}
 {% from "_response_guide.html" import response_guide %}
 
 {% block title %}Manual Prediction | AlgoGuard{% endblock %}
@@ -97,6 +97,12 @@
                 <div><dt>Alert</dt><dd>{% if result.alert_id %}Created #{{ result.alert_id }}{% elif result.prediction == 'Attack' and result.persistence in ('in_memory', 'durable_pending') %}Created when the record uploads{% else %}Not created{% endif %}</dd></div>
             </dl>
             {% if result.types_note %}<p class="monitor-hint">{{ result.types_note }}</p>{% endif %}
+            {% if result.prediction == 'Attack' and result.attack_type_scores %}
+            <section class="type-estimates-panel" aria-labelledby="typeEstimatesTitle">
+                <h3 class="guide-title" id="typeEstimatesTitle">Type estimates</h3>
+                {{ type_estimates(result.attack_type_scores) }}
+            </section>
+            {% endif %}
             {% if result.guide %}{{ response_guide(result.guide, open=true) }}{% endif %}
             <p class="monitor-hint">Records are committed in the cloud only after upload. Queued records stay on this computer if the connection drops.</p>
             {% else %}

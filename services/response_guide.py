@@ -11,6 +11,7 @@ import socket
 import threading
 from urllib.parse import urlsplit
 
+from services.attack_types import percent_text
 from services.network_side import is_made_up, parse, place, remote_address
 
 GUIDE_VERSION = "response-guide-v2"
@@ -143,7 +144,7 @@ def _first_step(direction, where, remote, command) -> str:
 
 def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_ip=None,
           cloud: frozenset | None = frozenset(), direction=None, live=None, book_entry=None,
-          blockable=True):
+          blockable=True, p1=None, p2=None):
     """The response guide for one Attack.
 
     ``cloud`` is ``cloud_addresses(...)``: an address in it never gets a command, and ``None``
@@ -151,11 +152,14 @@ def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_i
     ``direction`` the remote address is the one to act on; ``live`` False (a replay or a manual
     entry) never gets a command; ``book_entry`` is this PC's name and trusted mark for it;
     ``blockable`` False (Block refuses it, or the alert is another computer's) offers no Block.
+    Release 0.8.4: ``p1`` and ``p2`` are the closest guesses' estimates, shown with them.
     """
     typed = attack_type in LEVEL_OF
     level = LEVEL_OF[attack_type] if typed else 2
     steps = list(STEPS[level]) + ([TYPE_STEPS[attack_type]] if attack_type in TYPE_STEPS else [])
-    guesses = [name for name in (guess_1, guess_2) if name] if not typed else []
+    pairs = [(name, p) for name, p in ((guess_1, p1), (guess_2, p2)) if name] if not typed else []
+    guesses = [name for name, _ in pairs]
+    guess_labels = [f"{name} {percent_text(p)}" if p is not None else name for name, p in pairs]
     serious = [name for name in guesses if name in SERIOUS]
     false_alarm = FALSE_ALARM
     remote = remote_address(direction, source_ip, destination_ip)
@@ -184,7 +188,7 @@ def guide(attack_type, guess_1=None, guess_2=None, source_ip=None, destination_i
         "version": GUIDE_VERSION, "type": attack_type, "level": level, "title": TITLES[level],
         "meaning": MEANINGS[attack_type] if typed else None,
         "unclear_note": None if typed else (UNCLEAR_NOTE if attack_type else UNTYPED_NOTE),
-        "guesses": guesses,
+        "guesses": guesses, "guess_labels": guess_labels,
         "serious_note": SERIOUS_NOTE.format(names=" or ".join(serious)) if serious else None,
         "false_alarm": false_alarm, "steps": steps, "command": command,
         "endpoints": endpoints, "after": AFTER,

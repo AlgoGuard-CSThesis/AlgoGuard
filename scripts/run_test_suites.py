@@ -5,7 +5,7 @@ Runs, in order, and records each tool's full output, exit code and duration:
   2. Lint                         python -m ruff check .
   3. Type check                   npm run typecheck   (Pyright)
   4. Browser script tests         node --test tests/monitor_poll.test.cjs
-                                  tests/flash_messages.test.cjs
+                                  tests/flash_messages.test.cjs tests/type_estimates.test.cjs
   5. Integration tests (optional) python -m pytest -q -m integration   (needs `supabase start`)
   6. Dependency scan (optional)   python -m pip_audit -r requirements.txt
   7. Static security scan (opt.)  python -m bandit on the application code only
@@ -88,7 +88,8 @@ def build_steps(args: argparse.Namespace) -> list[tuple[str, list[str], int]]:
         ("ruff-lint", [PY, "-m", "ruff", "check", "."], 300),
         ("pyright-typecheck", ["npm", "run", "typecheck"], 600),
         ("node-monitor-poll", ["node", "--test", "tests/monitor_poll.test.cjs",
-                               "tests/flash_messages.test.cjs"], 300),
+                               "tests/flash_messages.test.cjs",
+                               "tests/type_estimates.test.cjs"], 300),
     ]
     if args.integration or args.all:
         steps.append(("pytest-integration", [PY, "-m", "pytest", "-q", "-m", "integration"], 3600))
