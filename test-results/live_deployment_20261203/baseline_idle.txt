@@ -1,0 +1,9 @@
+Live deployment test, step 1 (idle hour), PC A
+Baseline taken from the online (Supabase) database before the hour started:
+  server time      2026-12-03 05:34:25 UTC (1:34 PM local)
+  max traffic_id   15502
+  max prediction   15502
+  max alert_id     9784
+  max capture_id   97
+PC A node id: d535e2fd-8392-4876-a945-c8d9c5184049
+Everything with a higher id, from PC A's node, belongs to this test.

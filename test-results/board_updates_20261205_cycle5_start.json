@@ -1,0 +1,12 @@
+{
+  "applied": "2026-12-05",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C5-DOC-01", "action": "created; test plan v1.0 written; Review"},
+    {"card": "C5-SYS-01", "action": "created; TC5-01 idle PC A Pass (2.05% false alarms); In Progress"},
+    {"card": "C5-SYS-02", "action": "created; To Do"},
+    {"card": "C5-PRF-01", "action": "created; TC5-05 idle session Pass; In Progress"},
+    {"card": "C5-LOG-01", "action": "created; Test Log v1.0 rows 1-2; In Progress"},
+    {"card": "C5-DOC-02", "action": "created; To Do"}
+  ]
+}
