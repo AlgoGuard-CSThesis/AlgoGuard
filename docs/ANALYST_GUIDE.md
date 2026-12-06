@@ -271,6 +271,22 @@ Each alert has a **What to do** guide, by level:
 If the active model has no attack types, the Live Monitor and Manual Prediction say so, and
 everything else works as before.
 
+### Port scans (release 0.9)
+
+A port scan is one device knocking on many doors (ports) of another to see which are open,
+usually the first step of an attack. Each knock looks harmless on its own, so the model, which
+judges one flow at a time, misses most of them. From release 0.9 AlgoGuard also counts: when one
+device tries **20 or more ports** of another within **60 seconds**, those flows are Attacks of
+type **Reconnaissance (port scan)**, with a **Medium** alert such as "Port scan: 192.168.1.206
+tried 25 ports of 192.168.1.217 within 60 s". There is no percentage next to the type, because
+the count is a fact, not an estimate; the attack score still shows what the model itself thought
+of each flow.
+
+Ordinary use does not come close: in our tests a device used at most 3 ports of another in a
+minute. If you see a port-scan alert, find the device with that address (your router's list of
+connected devices helps) and follow the Reconnaissance advice above. A scanning app on your own
+phone (such as Fing) counts too.
+
 ## 8. Who is connecting (release 0.8)
 
 Release 0.8 answers three questions: who is connecting to this computer, what have they done, and
