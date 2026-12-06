@@ -329,6 +329,39 @@ def test_monitor_replays_a_pcap_end_to_end(monkeypatch, tmp_path, deployed_stack
     assert all(event["prediction"] in {"Normal", "Attack"} for event in events)
 
 
+def test_monitor_flags_a_replayed_port_scan_in_local_mode(monkeypatch, tmp_path, deployed_stack):
+    """Release 0.9 (DEF-52): local mode runs the same port-scan check as the cloud monitor."""
+    from services import database_service as db
+    from tests.test_release_0_9 import PC, PHONE, write_scan_pcap
+
+    write_scan_pcap(tmp_path / "scan.pcap")
+    monkeypatch.setenv("ALGOGUARD_CAPTURE_FOLDER", str(tmp_path))
+    config.reset_config_cache()
+    monitor.start_session(1, source_type="pcap", capture_file="scan.pcap", speed="fast",
+                          persist="all")
+    assert wait_for(lambda: monitor.get_status()["session"]["state"] == "completed")
+
+    events = [event for event in monitor.get_status()["events"] if event["source_ip"] == PHONE]
+    assert [event["found_by"] for event in events] == [None] * 19 + ["port_scan"] * 11
+    assert all(event["prediction"] == "Attack" and event["alert_id"] for event in events[19:])
+    with db.get_connection() as connection:
+        alerts = [connection.execute(
+            "SELECT severity_level, description FROM alert WHERE alert_id = ?",
+            (event["alert_id"],)).fetchone() for event in events[19:]]
+        predictions = [connection.execute(
+            "SELECT predicted_label, confidence_score, attack_probability FROM prediction "
+            "WHERE prediction_id = ?", (event["prediction_id"],)).fetchone()
+            for event in events[19:]]
+    assert {row["severity_level"] for row in alerts} == {"Medium"}
+    assert alerts[0]["description"] == (
+        f"Port scan: {PHONE} tried 20 ports of {PC} within 60 s (AlgoGuard's port-scan check).")
+    assert all(row["predicted_label"] == "Attack" and row["confidence_score"] == 100.0
+               for row in predictions)
+    # The model's own probability is stored as it gave it.
+    assert [row["attack_probability"] for row in predictions] == [
+        event["attack_probability"] for event in events[19:]]
+
+
 @pytest.mark.parametrize("source_type", ["pcap", "live"])
 def test_packet_monitor_rejects_incompatible_model_before_capture(
     monkeypatch, deployed_stack, source_type

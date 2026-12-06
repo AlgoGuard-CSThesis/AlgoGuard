@@ -1,6 +1,8 @@
 {# Release 0.7: the attack type of an Attack, "Type unclear" with its two closest guesses, or a
    dash when the record has no type (recorded before types existed or by a model without them).
-   Release 0.8.4: the two closest guesses are shown with their estimates, not only on hover. #}
+   Release 0.8.4: the two closest guesses are shown with their estimates, not only on hover.
+   Release 0.9: a port scan found by AlgoGuard's own check reads "Reconnaissance (port scan)",
+   with no estimate: the check counts ports, it does not estimate. #}
 {% macro type_percent(p) -%}
 {%- if p is none -%}
 {%- elif p > 0 and p < 0.005 -%}&lt;1%
@@ -9,7 +11,9 @@
 {%- endmacro %}
 
 {% macro attack_type_label(item) -%}
-{%- if item.attack_type == 'Unclear' -%}
+{%- if item.attack_type_policy == 'port-scan-v1' -%}
+<span class="status-badge type-named" title="Found by AlgoGuard's port-scan check: one device tried many ports of another within 60 s">{{ item.attack_type }} (port scan)</span>
+{%- elif item.attack_type == 'Unclear' -%}
 <span class="status-badge type-unclear" title="Closest: {{ item.attack_type_guess_1 }} or {{ item.attack_type_guess_2 }}">Type unclear</span>
 {%- if item.attack_type_guess_1 -%}
 <small class="type-guesses"><span class="type-guess">{{ item.attack_type_guess_1 }}{% if item.attack_type_p1 is not none %} {{ type_percent(item.attack_type_p1) }}{% endif %}</span> or <span class="type-guess">{{ item.attack_type_guess_2 }}{% if item.attack_type_p2 is not none %} {{ type_percent(item.attack_type_p2) }}{% endif %}</span></small>

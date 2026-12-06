@@ -5,6 +5,8 @@ Against the offline fake Supabase service (tests/fake_supabase.py), like tests/t
 the integration lane checks the same contract against the real stack.
 """
 
+import html
+import re
 from functools import partial
 from pathlib import Path
 
@@ -279,6 +281,60 @@ def test_a_sample_replay_never_reports_a_scan(typed_cloud):
     data = monitor_until(client, lambda data: data["session"]["totals"]["flows"] >= 40)
     post_json(client, "/monitor/stop")
     assert all(event["found_by"] is None for event in data["events"])
+
+
+# -- pages (spec 2.5) ----------------------------------------------------------------------------
+
+
+def _label(item):
+    from jinja2 import Environment, FileSystemLoader
+    templates = Path(__file__).resolve().parents[1] / "templates"
+    module = Environment(loader=FileSystemLoader(str(templates))).get_template(
+        "_attack_type.html").module
+    return re.sub(r"\s+", " ", html.unescape(
+        re.sub(r"<[^>]+>", "", str(module.attack_type_label(item))))).strip()
+
+
+def test_a_saved_scan_reads_reconnaissance_port_scan_without_an_estimate():
+    scan = {"attack_type": "Reconnaissance", "attack_type_policy": SCAN_POLICY,
+            "attack_type_guess_1": None, "attack_type_p1": None}
+    assert _label(scan) == "Reconnaissance (port scan)"
+    flagged = {**scan, "attack_type_guess_1": "Exploits", "attack_type_p1": 0.64,
+               "attack_type_guess_2": "DoS", "attack_type_p2": 0.19}
+    assert _label(flagged) == "Reconnaissance (port scan)"
+    assert _label({"attack_type": "Exploits", "attack_type_p1": 0.64,
+                   "attack_type_policy": TYPE_POLICY}) == "Exploits · 64%"
+    assert _label({"attack_type": "Reconnaissance", "attack_type_p1": 0.81,
+                   "attack_type_policy": TYPE_POLICY}) == "Reconnaissance · 81%"
+    assert _label({"attack_type": None}) == "—"
+
+
+def test_the_alerts_page_shows_a_scan_and_its_description(cloud):
+    profile = cloud.fake.users[ANALYST[0]]["profile_id"]
+    stamp = "2026-12-06 14:02:03"
+    traffic = cloud.fake.insert("network_traffic", {
+        "node_id": cloud.node, "owner_profile_id": profile, "capture_id": None,
+        "timestamp": stamp, "source_ip": PHONE, "destination_ip": PC, "source_port": 40019,
+        "destination_port": 15, "protocol": "tcp", "dataset_source": "live_capture",
+        "direction": "incoming", "feature_payload": "{}"})
+    prediction = cloud.fake.insert("prediction", {
+        "node_id": cloud.node, "owner_profile_id": profile, "traffic_id": traffic["traffic_id"],
+        "model_id": 1, "deployment_id": 1, "model_name": "Stacking Ensemble",
+        "predicted_label": "Attack", "confidence_score": 100.0, "latency_ms": 1.0,
+        "prediction_timestamp": stamp, "attack_probability": 0.05, "attack_score_band": "Low",
+        "score_band_policy": "attack-score-bands-v1", "attack_type": "Reconnaissance",
+        "attack_type_guess_1": None, "attack_type_p1": None, "attack_type_guess_2": None,
+        "attack_type_p2": None, "attack_type_policy": SCAN_POLICY})
+    cloud.fake.insert("alert", {
+        "node_id": cloud.node, "owner_profile_id": profile,
+        "prediction_id": prediction["prediction_id"], "severity_level": "Medium",
+        "alert_status": "Open", "detected_at": stamp, "description": scan_description(
+            ScanHit(PHONE, PC, 20))})
+    page = signed_in(cloud.app).get("/alerts?view=list").get_data(as_text=True)
+    text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page)))
+    assert "Reconnaissance (port scan)" in text
+    assert "Reconnaissance · 0%" not in text
+    assert "Port scan: 192.168.1.206 tried 20 ports of 192.168.1.217 within 60 s" in text
 
 
 def test_support_is_cached_once_confirmed_and_asked_again_later_otherwise(monkeypatch):
