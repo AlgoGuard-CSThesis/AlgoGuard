@@ -291,8 +291,8 @@ def _label(item):
     templates = Path(__file__).resolve().parents[1] / "templates"
     module = Environment(loader=FileSystemLoader(str(templates))).get_template(
         "_attack_type.html").module
-    return re.sub(r"\s+", " ", html.unescape(
-        re.sub(r"<[^>]+>", "", str(module.attack_type_label(item))))).strip()
+    label = getattr(module, "attack_type_label")  # a Jinja macro, unknown to the type checker
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", str(label(item))))).strip()
 
 
 def test_a_saved_scan_reads_reconnaissance_port_scan_without_an_estimate():
