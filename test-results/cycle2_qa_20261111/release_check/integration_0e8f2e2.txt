@@ -49,8 +49,8 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
     self._execute_child(args, executable, preexec_fn, close_fds,
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <Popen: returncode: None args: ['C:\\Users\\sanmi\\AppData\\Local\\Temp\\cla...>
-args = 'C:\\Users\\sanmi\\AppData\\Local\\Temp\\claude\\795bb5f7ba42e240\\a435a6ae-9afb-4f68-8208-c2f7c2f2776e\\scratchpad\\u...ver.py C:\\Users\\sanmi\\AppData\\Local\\Temp\\pytest-of-sanmi\\pytest-403\\test_every_page_and_source_at_0\\walk.json'
+self = <Popen: returncode: None args: ['%SCRATCH%\\...>
+args = '%SCRATCH%\\u...ver.py C:\\Users\\sanmi\\AppData\\Local\\Temp\\pytest-of-sanmi\\pytest-403\\test_every_page_and_source_at_0\\walk.json'
 executable = None, preexec_fn = None, close_fds = False, pass_fds = ()
 cwd = None, env = None
 startupinfo = <subprocess.STARTUPINFO object at 0x000001A4588BC2D0>
