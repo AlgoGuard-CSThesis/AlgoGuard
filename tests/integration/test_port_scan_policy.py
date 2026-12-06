@@ -69,6 +69,7 @@ def test_an_anonymous_caller_cannot_ask(local_stack, local_http):
 @pytest.mark.parametrize("types", [scan(), scan(**GUESSES)], ids=["no guesses", "guesses"])
 def test_a_port_scan_is_stored_with_its_alert(cloud, scope, local_stack, types):
     receipt = repository(cloud, scope, local_stack).store_flows([flow(scope, **types)])[0]
+    assert receipt.alert_id is not None
     row = cloud["sql"](
         "select p.attack_type,p.attack_type_policy,p.attack_type_guess_1,p.attack_type_p1,"
         "p.attack_probability,a.severity_level,a.description from public.prediction p "
