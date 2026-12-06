@@ -30,9 +30,23 @@ from cloud_sync import audit
 from model_runtime import ModelDeliveryError
 from services import live_monitor_service as legacy
 from services.alert_policy import attack_score_fields, severity_for_confidence
-from services.attack_types import TYPE_FIELDS, TYPE_SCORES, UNAVAILABLE, load_type_part
+from services.attack_types import (
+    TYPE_FIELDS,
+    TYPE_POLICY,
+    TYPE_SCORES,
+    UNAVAILABLE,
+    load_type_part,
+)
 from services.inference_worker import LiveScorer
-from services.network_side import REPLAY_PC, direction, place, remote_address, this_pc_addresses
+from services.network_side import (
+    REPLAY_PC,
+    broadcast_addresses,
+    direction,
+    place,
+    remote_address,
+    this_pc_addresses,
+)
+from services.scan_detector import SCAN_POLICY, PortScanDetector, mark_scan
 from services.scoring_service import score_batch
 from services.traffic_source_service import (
     LiveCaptureSource,
@@ -51,6 +65,7 @@ SCORE_SUPPORT_RECHECK_SECONDS = 300.0
 _SCORE_SUPPORT = {}  # project URL -> (supported, monotonic time of the check)
 _TYPE_SUPPORT = {}  # the same for the release 0.7 attack-type columns
 _DIRECTION_SUPPORT = {}  # the same for the release 0.8 direction column
+_SCAN_SUPPORT = {}  # the same for the release 0.9 port-scan type
 
 
 def _utc_iso():
@@ -116,10 +131,37 @@ def directions_supported(repo):
     return supported
 
 
+def port_scan_supported(repo):
+    """Whether uploads may carry the port-scan check's type (release 0.9), cached like the
+    direction check."""
+    known = _SCAN_SUPPORT.get(repo.base_url)
+    now = time.monotonic()
+    if known and (known[0] or now - known[1] < SCORE_SUPPORT_RECHECK_SECONDS):
+        return known[0]
+    try:
+        supported = repo.port_scan_policy_supported()
+    except RepositoryError:
+        return False
+    _SCAN_SUPPORT[repo.base_url] = (supported, now)
+    return supported
+
+
+def _type_fields(result, include_scan_policy):
+    """The six type fields to upload, or ``None``. A cloud without the release 0.9 update gets
+    the type model's own type for a port-scan hit (as release 0.8 would send), or none."""
+    if result.get("attack_type_policy") != SCAN_POLICY or include_scan_policy:
+        return {key: result.get(key) for key in TYPE_FIELDS}
+    if not result.get("model_attack_type"):
+        return None
+    return {**{key: result.get(key) for key in TYPE_FIELDS},
+            "attack_type": result["model_attack_type"], "attack_type_policy": TYPE_POLICY}
+
+
 def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=None,
                include_scores=True, include_types=False, flow_direction=None,
-               include_directions=False):
-    """One immutable store_flow_batch event; its UUID is fixed before any upload."""
+               include_directions=False, include_scan_policy=False):
+    """One immutable store_flow_batch event; its UUID is fixed before any upload. A port-scan
+    hit (services/scan_detector.py) brings its own alert severity and description."""
     endpoints = endpoints or {}
     event_time = _utc_iso()
     features = {key: legacy._json_safe(value) for key, value in flow_data.items()}
@@ -149,14 +191,17 @@ def flow_event(deployment, result, flow_data, source_tag, capture_id, endpoints=
         body["prediction"].update({key: result[key] for key in (
             "attack_probability", "attack_score_band", "score_band_policy")})
     if include_types and result.get("attack_type"):
-        body["prediction"].update({key: result[key] for key in TYPE_FIELDS})
+        fields = _type_fields(result, include_scan_policy)
+        if fields:
+            body["prediction"].update(fields)
     if include_directions and flow_direction:
         body["traffic"]["direction"] = flow_direction
     if result["prediction"] == "Attack":
         body["alert"] = {
-            "severity_level": severity_for_confidence(result["confidence"]),
+            "severity_level": (result.get("alert_severity")
+                               or severity_for_confidence(result["confidence"])),
             "alert_status": "Open",
-            "description": (
+            "description": result.get("alert_description") or (
                 f"Attack detected by {body['prediction']['model_name']} "
                 + ("during live monitoring." if capture_id else "in a manual prediction.")
             ),
@@ -537,6 +582,8 @@ class CloudMonitor:
         source_tag = "live_capture" if source_type == "live" else "live_monitor"
         # Release 0.8: directions are seen from this PC; a sample replay simulates one.
         include_directions = directions_supported(repo)
+        # Release 0.9: the port-scan check's own type, where the cloud takes it.
+        include_scan_policy = include_types and port_scan_supported(repo)
         session["replay_pc"] = REPLAY_PC if source_type == "csv" else None
 
         try:
@@ -629,7 +676,8 @@ class CloudMonitor:
         return self._loop(session, stop_event, pause_event, repo.context, source, pipeline,
                           feature_columns, numeric_columns, defaults, deployment, source_tag,
                           include_scores=include_scores, scorer=scorer, types=types,
-                          include_types=include_types, include_directions=include_directions)
+                          include_types=include_types, include_directions=include_directions,
+                          include_scan_policy=include_scan_policy)
 
     def _check_authorization(self, session):
         identity = session["identity"]
@@ -658,9 +706,13 @@ class CloudMonitor:
 
     def _loop(self, session, stop_event, pause_event, context, source, pipeline, feature_columns,
               numeric_columns, defaults, deployment, source_tag, include_scores=True,
-              scorer=None, types=None, include_types=False, include_directions=False):
+              scorer=None, types=None, include_types=False, include_directions=False,
+              include_scan_policy=False):
         source_type = session["source_type"]
         replay_pc = session.get("replay_pc")
+        # Release 0.9 (DEF-52): one port-scan check per session, across all its flows.
+        scans = PortScanDetector(
+            broadcasts=frozenset() if replay_pc else broadcast_addresses())
         final_state = "completed"
         row_index = -1
         last_refresh = 0.0
@@ -720,12 +772,20 @@ class CloudMonitor:
                         **attack_score_fields(attack_score),
                         **(type_info or {}),
                     }
+                    hit = scans.observe(
+                        event_data.get("source_ip"), event_data.get("destination_ip"),
+                        event_data.get("protocol"), event_data.get("destination_port"),
+                        event_data.get("flow_last_ts"))
+                    if hit is not None:
+                        result = mark_scan(result, hit)
+                        prediction = "Attack"
                     local = frozenset({replay_pc}) if replay_pc else this_pc_addresses()
                     way = direction(event_data.get("source_ip"),
                                     event_data.get("destination_ip"), local)
                     event = flow_event(deployment, result, flow_row, source_tag,
                                        session["capture_id"], event_data, include_scores,
-                                       include_types, way, include_directions)
+                                       include_types, way, include_directions,
+                                       include_scan_policy)
                     if stop_event.is_set():
                         return "stopped"  # Never add work after the capture closed.
                     if legacy._should_persist(session["persist"], prediction):
@@ -792,6 +852,8 @@ class CloudMonitor:
                 "attack_score_band": result.get("attack_score_band"),
                 **{key: result.get(key) for key in TYPE_FIELDS[:5]},
                 TYPE_SCORES: result.get(TYPE_SCORES),  # release 0.8.4: shown here, not uploaded
+                "found_by": result.get("found_by"),  # release 0.9: "port_scan" for a scan
+                "scan_ports": result.get("scan_ports"),
                 "latency_ms": result["latency_ms"],
                 "detection_lag_ms": round(lag_ms, 1) if lag_ms is not None else None,
                 "actual": actual,

@@ -71,18 +71,31 @@ def _first_twenty(values):
     return sorted(values)[:20]
 
 
-def _type_matches_policy(prediction):
-    """The database's check (20261127010000): no type, or a complete v1 type on an Attack."""
+def _guesses_valid(guess_1, p1, guess_2, p2):
+    numbers = all(isinstance(value, (int, float)) and not isinstance(value, bool)
+                  for value in (p1, p2))
+    return (guess_1 in TYPE_NAMES and guess_2 in TYPE_NAMES and guess_1 != guess_2 and numbers
+            and 0 <= p2 <= p1 <= 1)
+
+
+def _type_matches_policy(prediction, port_scan=True):
+    """The database's check (20261127010000; with ``port_scan``, as 20261207010000 relaxes it):
+    no type, a complete v1 type on an Attack, or the port-scan check's Reconnaissance on an
+    Attack with the type model's two guesses complete or all empty."""
     values = [prediction.get(key) for key in TYPE_KEYS]
     if all(value is None for value in values):
         return True
     shown, guess_1, p1, guess_2, p2, policy = values
-    numbers = all(isinstance(value, (int, float)) and not isinstance(value, bool)
-                  for value in (p1, p2))
-    return (None not in values and prediction.get("predicted_label") == "Attack"
-            and policy == "attack-types-v1" and guess_1 in TYPE_NAMES and guess_2 in TYPE_NAMES
-            and guess_1 != guess_2 and numbers and 0 <= p2 <= p1 <= 1
-            and shown in (guess_1, "Unclear"))
+    if prediction.get("predicted_label") != "Attack":
+        return False
+    if policy == "attack-types-v1":
+        return (None not in values and _guesses_valid(guess_1, p1, guess_2, p2)
+                and shown in (guess_1, "Unclear"))
+    if port_scan and policy == "port-scan-v1" and shown == "Reconnaissance":
+        guesses = (guess_1, p1, guess_2, p2)
+        return (all(value is None for value in guesses)
+                or (None not in guesses and _guesses_valid(*guesses)))
+    return False
 
 
 def _score_matches_policy(prediction):
@@ -207,6 +220,8 @@ class FakeSupabase:
         self.attack_types = True
         # False imitates a database without the release 0.8 direction migration.
         self.directions = True
+        # False imitates a database without the release 0.9 port-scan migration.
+        self.port_scan = True
         self.access_ttl = 3600
         self.calls = []
         self.logouts = []
@@ -530,6 +545,11 @@ class FakeSupabase:
     def _rpc_current_node_access(self, body, profile):
         return self._can_write(profile, body["p_node_id"])
 
+    def _rpc_port_scan_policy_supported(self, body, profile):
+        if not self.port_scan:
+            raise Refusal(404, "unknown function")
+        return True
+
     def _rpc_request_enrollment(self, body, profile):
         node_id = str(uuid.UUID(body["p_node_id"]))
         if self._node(node_id) is None:
@@ -599,7 +619,7 @@ class FakeSupabase:
             if set(event["prediction"]) - known:
                 raise Refusal(400, "invalid flow")
             if not _score_matches_policy(event["prediction"]) or not _type_matches_policy(
-                    event["prediction"]):
+                    event["prediction"], self.port_scan):
                 raise Refusal(400, "invalid flow reference or value")
             traffic_keys = TRAFFIC_KEYS | ({"direction"} if self.directions else set())
             if not isinstance(event.get("traffic"), dict) or set(event["traffic"]) - traffic_keys:
