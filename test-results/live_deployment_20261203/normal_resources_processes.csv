@@ -1,0 +1,1051 @@
+utc_time,pid,parent_pid,cpu_percent,memory_mb,command_line_end
+2026-12-04 20:43:22,15916,30824,0.02,57.6,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:43:22,25468,25568,0.38,62.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:43:22,25568,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:43:22,25700,32068,2.16,439.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:43:22,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:43:22,31352,31172,1.48,545.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:43:22,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:43:53,15916,30824,0.02,57.6,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:43:53,25468,25568,2.07,63.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:43:53,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:43:53,25700,32068,4.21,440.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:43:53,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:43:53,31352,31172,1.82,555.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:43:53,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:44:23,15916,30824,0.01,57.6,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:44:23,25468,25568,1.59,63.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:44:23,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:44:23,25700,32068,4.59,440.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:44:23,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:44:23,31352,31172,1.93,565.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:44:23,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:44:53,15916,30824,0.0,57.5,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:44:53,25468,25568,1.24,64.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:44:53,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:44:53,25700,32068,4.75,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:44:53,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:44:53,31352,31172,1.69,550.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:44:53,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:45:23,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:45:23,25468,25568,0.62,64.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:45:23,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:45:23,25700,32068,4.75,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:45:23,31172,15916,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:45:23,31352,31172,1.72,537.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:45:23,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:45:53,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:45:53,25468,25568,0.27,64.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:45:53,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:45:53,25700,32068,4.17,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:45:53,31172,15916,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:45:53,31352,31172,1.7,563.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:45:53,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:46:24,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:46:24,25468,25568,0.6,64.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:46:24,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:46:24,25700,32068,4.42,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:46:24,31172,15916,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:46:24,31352,31172,1.89,551.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:46:24,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:46:54,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:46:54,25468,25568,0.28,64.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:46:54,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:46:54,25700,32068,4.53,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:46:54,31172,15916,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:46:54,31352,31172,1.81,576.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:46:54,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:47:24,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:47:24,25468,25568,0.35,64.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:47:24,25568,31352,0.0,3.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:47:24,25700,32068,4.2,440.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:47:24,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:47:24,31352,31172,1.69,571.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:47:24,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:47:54,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:47:54,25468,25568,0.49,64.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:47:54,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:47:54,25700,32068,4.19,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:47:54,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:47:54,31352,31172,1.93,558.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:47:54,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:48:24,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:48:24,25468,25568,0.5,64.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:48:24,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:48:24,25700,32068,3.25,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:48:24,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:48:24,31352,31172,1.85,573.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:48:24,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:48:54,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:48:54,25468,25568,0.92,64.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:48:54,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:48:54,25700,32068,3.31,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:48:54,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:48:54,31352,31172,1.87,567.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:48:54,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:49:24,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:49:24,25468,25568,0.6,64.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:49:24,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:49:24,25700,32068,3.06,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:49:24,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:49:24,31352,31172,1.98,561.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:49:24,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:49:55,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:49:55,25468,25568,1.3,64.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:49:55,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:49:55,25700,32068,4.23,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:49:55,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:49:55,31352,31172,1.98,576.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:49:55,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:50:25,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:50:25,25468,25568,0.99,64.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:50:25,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:50:25,25700,32068,3.74,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:50:25,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:50:25,31352,31172,2.0,567.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:50:25,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:50:55,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:50:55,25468,25568,1.22,64.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:50:55,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:50:55,25700,32068,3.38,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:50:55,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:50:55,31352,31172,1.88,561.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:50:55,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:51:25,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:51:25,25468,25568,0.56,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:51:25,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:51:25,25700,32068,3.25,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:51:25,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:51:25,31352,31172,1.72,575.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:51:25,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:51:55,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:51:55,25468,25568,0.41,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:51:55,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:51:55,25700,32068,3.0,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:51:55,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:51:55,31352,31172,1.94,568.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:51:55,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:52:25,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:52:25,25468,25568,0.23,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:52:25,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:52:25,25700,32068,3.05,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:52:25,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:52:25,31352,31172,1.84,563.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:52:25,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:52:55,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:52:55,25468,25568,1.07,64.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:52:55,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:52:55,25700,32068,3.17,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:52:55,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:52:55,31352,31172,1.88,578.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:52:55,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:53:26,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:53:26,25468,25568,2.22,66.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:53:26,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:53:26,25700,32068,3.32,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:53:26,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:53:26,31352,31172,1.91,580.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:53:26,32068,31352,0.0,4.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:53:56,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:53:56,25468,25568,0.38,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:53:56,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:53:56,25700,32068,2.48,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:53:56,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:53:56,31352,31172,1.62,542.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:53:56,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:54:26,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:54:26,25468,25568,0.38,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:54:26,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:54:26,25700,32068,3.73,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:54:26,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:54:26,31352,31172,1.71,560.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:54:26,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:54:56,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:54:56,25468,25568,0.67,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:54:56,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:54:56,25700,32068,3.49,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:54:56,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:54:56,31352,31172,1.95,557.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:54:56,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:55:26,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:55:26,25468,25568,0.44,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:55:26,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:55:26,25700,32068,3.68,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:55:26,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:55:26,31352,31172,1.6,576.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:55:26,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:55:56,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:55:56,25468,25568,0.67,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:55:56,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:55:56,25700,32068,3.57,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:55:56,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:55:56,31352,31172,1.77,568.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:55:56,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:56:27,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:56:27,25468,25568,0.65,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:56:27,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:56:27,25700,32068,3.18,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:56:27,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:56:27,31352,31172,1.75,556.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:56:27,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:56:57,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:56:57,25468,25568,1.57,66.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:56:57,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:56:57,25700,32068,2.85,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:56:57,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:56:57,31352,31172,1.72,572.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:56:57,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:57:27,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:57:27,25468,25568,1.3,66.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:57:27,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:57:27,25700,32068,3.69,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:57:27,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:57:27,31352,31172,1.81,563.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:57:27,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:57:57,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:57:57,25468,25568,0.46,66.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:57:57,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:57:57,25700,32068,2.76,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:57:57,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:57:57,31352,31172,1.94,557.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:57:57,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:58:27,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:58:27,25468,25568,0.46,66.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:58:27,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:58:27,25700,32068,3.76,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:58:27,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:58:27,31352,31172,1.65,570.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:58:27,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:58:57,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:58:57,25468,25568,0.78,66.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:58:57,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:58:57,25700,32068,4.44,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:58:57,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:58:57,31352,31172,1.75,573.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:58:57,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:59:27,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:59:27,25468,25568,0.37,66.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:59:27,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:59:27,25700,32068,3.18,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:59:27,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:59:27,31352,31172,1.7,579.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:59:27,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:59:58,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 20:59:58,25468,25568,0.3,66.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:59:58,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 20:59:58,25700,32068,3.7,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 20:59:58,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:59:58,31352,31172,1.81,579.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 20:59:58,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:00:28,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:00:28,25468,25568,0.76,66.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:00:28,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:00:28,25700,32068,2.85,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:00:28,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:00:28,31352,31172,1.9,579.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:00:28,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:00:58,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:00:58,25468,25568,0.88,66.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:00:58,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:00:58,25700,32068,3.38,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:00:58,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:00:58,31352,31172,1.92,588.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:00:58,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:01:28,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:01:28,25468,25568,1.63,66.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:01:28,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:01:28,25700,32068,3.54,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:01:28,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:01:28,31352,31172,1.69,588.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:01:28,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:01:58,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:01:58,25468,25568,1.88,64.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:01:58,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:01:58,25700,32068,3.66,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:01:58,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:01:58,31352,31172,1.8,589.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:01:58,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:02:28,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:02:28,25468,25568,1.66,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:02:28,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:02:28,25700,32068,2.88,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:02:28,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:02:28,31352,31172,1.94,597.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:02:28,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:02:58,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:02:58,25468,25568,1.53,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:02:58,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:02:58,25700,32068,2.73,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:02:58,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:02:58,31352,31172,1.76,564.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:02:58,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:03:28,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:03:28,25468,25568,1.41,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:03:28,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:03:28,25700,32068,3.43,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:03:28,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:03:28,31352,31172,1.7,571.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:03:28,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:03:58,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:03:58,25468,25568,0.48,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:03:58,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:03:58,25700,32068,3.57,440.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:03:58,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:03:58,31352,31172,1.88,581.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:03:58,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:04:29,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:04:29,25468,25568,1.07,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:04:29,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:04:29,25700,32068,2.77,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:04:29,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:04:29,31352,31172,1.63,582.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:04:29,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:05:00,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:05:00,25468,25568,2.41,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:05:00,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:05:00,25700,32068,2.95,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:05:00,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:05:00,31352,31172,1.88,583.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:05:00,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:05:31,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:05:31,25468,25568,0.41,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:05:31,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:05:31,25700,32068,3.05,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:05:31,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:05:31,31352,31172,1.81,583.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:05:31,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:06:01,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:06:01,25468,25568,0.82,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:06:01,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:06:01,25700,32068,3.5,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:06:01,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:06:01,31352,31172,1.63,584.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:06:01,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:06:31,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:06:31,25468,25568,0.4,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:06:31,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:06:31,25700,32068,3.07,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:06:31,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:06:31,31352,31172,1.85,588.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:06:31,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:07:01,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:07:01,25468,25568,0.47,66.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:07:01,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:07:01,25700,32068,4.7,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:07:01,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:07:01,31352,31172,1.72,588.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:07:01,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:07:31,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:07:31,25468,25568,0.71,66.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:07:31,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:07:31,25700,32068,3.72,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:07:31,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:07:31,31352,31172,1.78,589.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:07:31,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:08:01,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:08:01,25468,25568,0.48,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:08:01,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:08:01,25700,32068,3.12,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:08:01,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:08:01,31352,31172,1.7,589.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:08:01,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:08:31,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:08:31,25468,25568,1.3,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:08:31,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:08:31,25700,32068,2.91,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:08:31,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:08:31,31352,31172,1.83,595.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:08:31,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:09:02,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:09:02,25468,25568,1.77,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:09:02,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:09:02,25700,32068,3.85,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:09:02,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:09:02,31352,31172,2.08,595.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:09:02,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:09:32,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:09:32,25468,25568,1.32,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:09:32,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:09:32,25700,32068,3.17,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:09:32,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:09:32,31352,31172,1.97,595.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:09:32,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:10:02,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:10:02,25468,25568,1.12,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:10:02,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:10:02,25700,32068,2.83,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:10:02,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:10:02,31352,31172,1.94,596.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:10:02,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:10:32,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:10:32,25468,25568,2.39,65.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:10:32,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:10:32,25700,32068,3.47,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:10:32,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:10:32,31352,31172,1.95,596.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:10:32,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:11:02,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:11:02,25468,25568,1.63,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:11:02,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:11:02,25700,32068,3.49,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:11:02,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:11:02,31352,31172,1.93,596.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:11:02,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:11:32,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:11:32,25468,25568,0.17,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:11:32,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:11:32,25700,32068,4.21,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:11:32,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:11:32,31352,31172,1.89,600.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:11:32,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:12:03,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:12:03,25468,25568,1.07,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:12:03,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:12:03,25700,32068,3.93,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:12:03,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:12:03,31352,31172,1.87,567.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:12:03,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:12:33,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:12:33,25468,25568,0.96,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:12:33,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:12:33,25700,32068,3.73,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:12:33,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:12:33,31352,31172,1.72,581.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:12:33,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:13:03,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:13:03,25468,25568,0.39,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:13:03,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:13:03,25700,32068,3.18,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:13:03,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:13:03,31352,31172,1.55,585.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:13:03,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:13:33,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:13:33,25468,25568,0.78,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:13:33,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:13:33,25700,32068,3.27,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:13:33,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:13:33,31352,31172,1.84,589.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:13:33,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:14:03,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:14:03,25468,25568,1.18,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:14:03,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:14:03,25700,32068,3.87,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:14:03,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:14:03,31352,31172,1.73,590.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:14:03,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:14:33,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:14:33,25468,25568,1.12,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:14:33,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:14:33,25700,32068,2.99,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:14:33,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:14:33,31352,31172,1.79,590.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:14:33,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:15:03,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:15:03,25468,25568,1.33,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:15:03,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:15:03,25700,32068,3.04,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:15:03,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:15:03,31352,31172,1.92,590.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:15:03,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:15:34,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:15:34,25468,25568,0.65,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:15:34,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:15:34,25700,32068,2.88,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:15:34,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:15:34,31352,31172,1.71,590.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:15:34,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:16:04,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:16:04,25468,25568,0.99,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:16:04,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:16:04,25700,32068,3.53,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:16:04,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:16:04,31352,31172,1.97,595.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:16:04,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:16:34,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:16:34,25468,25568,0.76,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:16:34,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:16:34,25700,32068,3.24,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:16:34,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:16:34,31352,31172,2.12,595.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:16:34,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:17:04,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:17:04,25468,25568,0.24,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:17:04,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:17:04,25700,32068,3.42,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:17:04,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:17:04,31352,31172,1.68,595.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:17:04,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:17:34,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:17:34,25468,25568,1.32,65.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:17:34,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:17:34,25700,32068,2.22,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:17:34,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:17:34,31352,31172,1.71,595.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:17:34,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:18:05,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:18:05,25468,25568,0.41,65.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:18:05,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:18:05,25700,32068,3.74,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:18:05,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:18:05,31352,31172,1.78,596.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:18:05,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:18:35,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:18:35,25468,25568,0.46,65.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:18:35,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:18:35,25700,32068,3.12,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:18:35,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:18:35,31352,31172,1.53,596.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:18:35,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:19:05,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:19:05,25468,25568,0.78,65.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:19:05,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:19:05,25700,32068,3.0,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:19:05,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:19:05,31352,31172,1.97,607.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:19:05,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:19:35,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:19:35,25468,25568,1.63,65.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:19:35,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:19:35,25700,32068,2.52,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:19:35,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:19:35,31352,31172,1.82,607.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:19:35,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:20:05,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:20:05,25468,25568,1.09,66.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:20:05,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:20:05,25700,32068,3.27,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:20:05,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:20:05,31352,31172,1.65,607.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:20:05,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:20:36,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:20:36,25468,25568,0.53,64.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:20:36,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:20:36,25700,32068,3.21,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:20:36,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:20:36,31352,31172,1.87,607.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:20:36,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:21:06,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:21:06,25468,25568,1.1,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:21:06,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:21:06,25700,32068,3.68,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:21:06,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:21:06,31352,31172,1.82,567.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:21:06,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:21:36,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:21:36,25468,25568,3.81,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:21:36,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:21:36,25700,32068,2.77,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:21:36,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:21:36,31352,31172,2.22,580.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:21:36,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:22:06,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:22:06,25468,25568,2.09,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:22:06,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:22:06,25700,32068,3.19,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:22:06,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:22:06,31352,31172,1.84,582.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:22:06,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:22:36,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:22:36,25468,25568,2.28,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:22:36,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:22:36,25700,32068,2.79,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:22:36,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:22:36,31352,31172,1.91,588.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:22:36,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:23:06,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:23:06,25468,25568,0.92,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:23:06,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:23:06,25700,32068,3.46,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:23:06,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:23:06,31352,31172,1.82,588.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:23:06,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:23:36,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:23:36,25468,25568,1.28,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:23:36,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:23:36,25700,32068,2.94,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:23:36,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:23:36,31352,31172,1.74,588.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:23:36,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:24:06,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:24:06,25468,25568,1.0,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:24:06,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:24:06,25700,32068,3.76,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:24:06,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:24:06,31352,31172,1.78,588.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:24:06,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:24:37,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:24:37,25468,25568,0.62,64.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:24:37,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:24:37,25700,32068,3.7,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:24:37,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:24:37,31352,31172,1.68,593.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:24:37,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:25:07,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:25:07,25468,25568,0.36,64.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:25:07,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:25:07,25700,32068,3.91,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:25:07,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:25:07,31352,31172,1.75,593.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:25:07,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:25:37,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:25:37,25468,25568,0.45,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:25:37,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:25:37,25700,32068,3.62,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:25:37,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:25:37,31352,31172,1.89,593.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:25:37,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:26:07,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:26:07,25468,25568,0.58,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:26:07,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:26:07,25700,32068,3.38,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:26:07,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:26:07,31352,31172,1.61,599.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:26:07,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:26:37,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:26:37,25468,25568,0.38,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:26:37,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:26:37,25700,32068,3.2,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:26:37,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:26:37,31352,31172,1.89,603.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:26:37,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:27:07,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:27:07,25468,25568,0.53,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:27:07,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:27:07,25700,32068,3.53,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:27:07,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:27:07,31352,31172,1.68,603.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:27:07,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:27:37,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:27:37,25468,25568,0.42,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:27:37,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:27:37,25700,32068,3.13,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:27:37,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:27:37,31352,31172,1.71,603.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:27:37,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:28:08,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:28:08,25468,25568,0.37,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:28:08,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:28:08,25700,32068,2.97,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:28:08,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:28:08,31352,31172,1.77,603.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:28:08,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:28:38,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:28:38,25468,25568,0.58,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:28:38,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:28:38,25700,32068,3.27,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:28:38,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:28:38,31352,31172,1.88,603.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:28:38,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:29:08,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:29:08,25468,25568,0.5,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:29:08,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:29:08,25700,32068,2.93,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:29:08,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:29:08,31352,31172,1.84,603.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:29:08,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:29:38,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:29:38,25468,25568,3.66,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:29:38,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:29:38,25700,32068,3.41,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:29:38,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:29:38,31352,31172,2.37,603.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:29:38,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:30:08,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:30:08,25468,25568,0.98,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:30:08,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:30:08,25700,32068,3.59,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:30:08,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:30:08,31352,31172,2.11,565.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:30:08,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:30:38,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:30:38,25468,25568,1.38,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:30:38,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:30:38,25700,32068,3.07,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:30:38,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:30:38,31352,31172,1.83,577.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:30:38,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:31:08,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:31:08,25468,25568,1.01,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:31:08,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:31:08,25700,32068,3.76,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:31:08,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:31:08,31352,31172,1.71,582.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:31:08,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:31:39,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:31:39,25468,25568,0.2,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:31:39,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:31:39,25700,32068,2.89,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:31:39,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:31:39,31352,31172,1.8,573.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:31:39,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:32:09,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:32:09,25468,25568,0.77,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:32:09,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:32:09,25700,32068,2.89,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:32:09,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:32:09,31352,31172,1.65,582.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:32:09,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:32:39,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:32:39,25468,25568,0.68,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:32:39,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:32:39,25700,32068,2.77,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:32:39,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:32:39,31352,31172,1.85,589.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:32:39,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:33:09,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:33:09,25468,25568,0.43,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:33:09,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:33:09,25700,32068,3.69,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:33:09,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:33:09,31352,31172,1.76,590.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:33:09,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:33:39,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:33:39,25468,25568,0.32,65.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:33:39,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:33:39,25700,32068,3.62,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:33:39,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:33:39,31352,31172,1.82,593.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:33:39,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:34:09,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:34:09,25468,25568,0.39,64.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:34:09,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:34:09,25700,32068,3.61,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:34:09,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:34:09,31352,31172,1.78,594.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:34:09,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:34:39,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:34:39,25468,25568,0.78,64.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:34:39,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:34:39,25700,32068,3.43,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:34:39,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:34:39,31352,31172,1.78,594.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:34:39,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:35:10,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:35:10,25468,25568,1.7,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:35:10,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:35:10,25700,32068,3.92,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:35:10,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:35:10,31352,31172,2.02,594.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:35:10,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:35:40,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:35:40,25468,25568,1.19,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:35:40,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:35:40,25700,32068,3.48,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:35:40,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:35:40,31352,31172,1.96,594.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:35:40,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:36:10,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:36:10,25468,25568,1.68,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:36:10,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:36:10,25700,32068,3.52,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:36:10,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:36:10,31352,31172,1.88,594.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:36:10,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:36:40,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:36:40,25468,25568,1.4,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:36:40,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:36:40,25700,32068,3.66,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:36:40,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:36:40,31352,31172,1.78,595.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:36:40,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:37:10,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:37:10,25468,25568,1.05,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:37:10,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:37:10,25700,32068,3.51,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:37:10,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:37:10,31352,31172,1.85,599.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:37:10,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:37:40,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:37:40,25468,25568,0.78,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:37:40,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:37:40,25700,32068,3.03,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:37:40,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:37:40,31352,31172,1.69,599.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:37:40,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:38:10,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:38:10,25468,25568,0.83,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:38:10,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:38:10,25700,32068,3.15,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:38:10,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:38:10,31352,31172,1.99,599.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:38:10,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:38:41,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:38:41,25468,25568,1.4,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:38:41,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:38:41,25700,32068,3.47,440.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:38:41,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:38:41,31352,31172,1.8,599.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:38:41,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:39:11,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:39:11,25468,25568,0.45,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:39:11,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:39:11,25700,32068,3.33,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:39:11,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:39:11,31352,31172,1.76,599.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:39:11,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:39:41,15916,30824,0.03,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:39:41,25468,25568,1.27,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:39:41,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:39:41,25700,32068,2.93,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:39:41,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:39:41,31352,31172,1.84,599.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:39:41,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:40:11,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:40:11,25468,25568,1.62,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:40:11,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:40:11,25700,32068,3.06,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:40:11,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:40:11,31352,31172,1.77,599.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:40:11,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:40:41,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:40:41,25468,25568,1.1,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:40:41,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:40:41,25700,32068,3.34,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:40:41,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:40:41,31352,31172,1.62,599.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:40:41,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:41:11,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:41:11,25468,25568,1.36,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:41:11,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:41:11,25700,32068,3.19,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:41:11,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:41:11,31352,31172,1.97,599.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:41:11,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:41:41,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:41:41,25468,25568,1.07,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:41:41,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:41:41,25700,32068,3.73,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:41:41,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:41:41,31352,31172,1.97,599.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:41:41,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:42:12,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:42:12,25468,25568,0.78,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:42:12,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:42:12,25700,32068,3.35,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:42:12,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:42:12,31352,31172,1.63,599.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:42:12,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:42:42,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:42:42,25468,25568,1.68,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:42:42,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:42:42,25700,32068,3.52,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:42:42,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:42:42,31352,31172,1.66,600.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:42:42,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:43:12,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:43:12,25468,25568,1.47,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:43:12,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:43:12,25700,32068,3.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:43:12,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:43:12,31352,31172,1.89,600.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:43:12,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:43:42,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:43:42,25468,25568,0.19,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:43:42,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:43:42,25700,32068,3.66,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:43:42,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:43:42,31352,31172,1.85,600.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:43:42,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:44:12,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:44:12,25468,25568,0.84,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:44:12,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:44:12,25700,32068,3.12,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:44:12,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:44:12,31352,31172,2.02,600.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:44:12,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:44:42,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:44:42,25468,25568,1.75,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:44:42,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:44:42,25700,32068,2.13,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:44:42,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:44:42,31352,31172,1.7,600.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:44:42,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:45:12,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:45:12,25468,25568,0.4,65.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:45:12,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:45:12,25700,32068,3.94,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:45:12,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:45:12,31352,31172,1.6,600.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:45:12,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:45:42,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:45:42,25468,25568,1.33,64.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:45:42,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:45:42,25700,32068,2.97,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:45:42,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:45:42,31352,31172,1.88,605.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:45:42,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:46:12,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:46:12,25468,25568,1.07,64.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:46:12,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:46:12,25700,32068,2.76,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:46:12,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:46:12,31352,31172,1.82,605.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:46:12,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:46:43,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:46:43,25468,25568,1.83,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:46:43,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:46:43,25700,32068,2.88,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:46:43,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:46:43,31352,31172,1.86,605.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:46:43,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:47:13,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:47:13,25468,25568,0.82,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:47:13,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:47:13,25700,32068,3.22,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:47:13,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:47:13,31352,31172,1.82,605.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:47:13,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:47:43,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:47:43,25468,25568,0.42,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:47:43,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:47:43,25700,32068,3.19,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:47:43,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:47:43,31352,31172,1.8,609.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:47:43,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:48:13,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:48:13,25468,25568,0.52,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:48:13,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:48:13,25700,32068,2.85,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:48:13,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:48:13,31352,31172,1.63,609.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:48:13,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:48:43,15916,30824,0.05,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:48:43,25468,25568,0.25,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:48:43,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:48:43,25700,32068,3.54,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:48:43,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:48:43,31352,31172,3.88,533.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:48:43,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:49:13,15916,30824,0.07,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:49:13,25468,25568,0.13,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:49:13,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:49:13,25700,32068,2.03,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:49:13,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:49:13,31352,31172,3.57,566.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:49:13,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:49:43,15916,30824,0.03,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:49:43,25468,25568,0.68,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:49:43,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:49:43,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:49:43,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:49:43,31352,31172,2.12,566.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:49:43,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:50:14,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:50:14,25468,25568,1.93,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:50:14,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:50:14,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:50:14,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:50:14,31352,31172,1.94,567.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:50:14,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:50:44,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:50:44,25468,25568,0.81,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:50:44,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:50:44,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:50:44,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:50:44,31352,31172,1.85,576.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:50:44,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:51:14,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:51:14,25468,25568,1.18,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:51:14,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:51:14,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:51:14,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:51:14,31352,31172,1.68,576.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:51:14,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:51:44,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:51:44,25468,25568,1.09,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:51:44,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:51:44,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:51:44,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:51:44,31352,31172,1.97,576.4,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:51:44,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:52:14,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:52:14,25468,25568,0.74,65.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:52:14,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:52:14,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:52:14,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:52:14,31352,31172,1.88,576.5,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:52:14,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:52:44,15916,30824,0.02,57.8,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:52:44,25468,25568,1.51,65.3,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:52:44,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:52:44,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:52:44,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:52:44,31352,31172,1.87,576.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:52:44,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:53:14,15916,30824,0.01,57.8,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:53:14,25468,25568,1.18,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:53:14,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:53:14,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:53:14,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:53:14,31352,31172,1.78,579.8,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:53:14,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:53:44,15916,30824,0.01,57.8,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:53:44,25468,25568,0.82,65.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:53:44,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:53:44,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:53:44,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:53:44,31352,31172,1.98,580.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:53:44,32068,31352,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:54:15,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:54:15,25468,25568,1.43,65.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:54:15,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:54:15,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:54:15,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:54:15,31352,31172,1.62,583.9,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:54:15,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:54:45,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:54:45,25468,25568,1.35,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:54:45,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:54:45,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:54:45,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:54:45,31352,31172,1.99,585.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:54:45,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:55:15,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:55:15,25468,25568,0.72,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:55:15,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:55:15,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:55:15,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:55:15,31352,31172,1.82,585.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:55:15,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:55:45,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:55:45,25468,25568,0.49,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:55:45,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:55:45,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:55:45,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:55:45,31352,31172,1.78,585.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:55:45,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:56:15,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:56:15,25468,25568,0.46,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:56:15,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:56:15,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:56:15,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:56:15,31352,31172,1.73,586.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:56:15,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:56:45,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:56:45,25468,25568,0.18,65.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:56:45,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:56:45,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:56:45,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:56:45,31352,31172,2.04,590.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:56:45,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:57:15,15916,30824,0.01,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:57:15,25468,25568,1.28,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:57:15,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:57:15,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:57:15,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:57:15,31352,31172,1.85,591.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:57:15,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:57:45,15916,30824,0.0,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:57:45,25468,25568,0.47,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:57:45,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:57:45,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:57:45,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:57:45,31352,31172,1.62,591.1,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:57:45,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:58:16,15916,30824,0.02,57.7,C:\Users\sanmi\AppData\Local\Python\pythoncore-3.14-64\pythonw.exe C:\Users\sanmi\AlgoGuard\algoguard_launcher.pyw
+2026-12-04 21:58:16,25468,25568,0.43,65.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:58:16,25568,31352,0.0,4.0,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.capture_worker
+2026-12-04 21:58:16,25700,32068,0.0,440.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker
+2026-12-04 21:58:16,31172,15916,0.0,4.7,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:58:16,31352,31172,1.8,591.2,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe app.py
+2026-12-04 21:58:16,32068,31352,0.0,4.6,C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m services.inference_worker

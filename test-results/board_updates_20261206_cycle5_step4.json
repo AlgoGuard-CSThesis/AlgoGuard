@@ -1,0 +1,9 @@
+﻿{
+  "applied": "2026-12-06 22:20",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C5-SYS-02", "action": "TC5-04 traffic burst Not run (a phone cannot send a real flood) ticked and added; Done"},
+    {"card": "C5-PRF-01", "action": "all three sessions measured; Done"},
+    {"card": "C5-LOG-01", "action": "Test Log row 7 (TC5-04 Not run) added; In Progress"}
+  ]
+}

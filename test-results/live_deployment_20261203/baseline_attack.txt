@@ -1,0 +1,18 @@
+Live deployment test, step 3 (port scan from the phone, TC5-03), PC A
+Baseline taken from the hosted pilot before Start:
+  server time      2026-12-06 13:58:39 UTC (2026-12-06 21:58 local)
+  max capture_id   100
+  max system_log   16795
+The attack session is the first capture session from PC A's node
+(d535e2fd-8392-4876-a945-c8d9c5184049) after capture 100.
+
+Setup: all Wi-Fi, as in steps 1 and 2. PC A on the home Wi-Fi at 192.168.1.217
+(the router gave it a new address; steps 1 and 2 had 192.168.1.195), Ethernet
+unplugged, hotspot off, internet route via Wi-Fi. The phone is on the same Wi-Fi
+and runs Fing's open-ports scan of 192.168.1.217.
+Earlier tries that captured nothing: a hotspot setup on 2026-12-05 (PC A on Ethernet
+sharing a Windows Mobile Hotspot, abandoned because the internet was too slow).
+Before any session, Fing had already listed 135 (msrpc), 139 (netbios-ssn) and
+445 (microsoft-ds) as open on PC A (not captured: no session was running).
+Resources: attack_resources.csv and attack_resources_processes.csv (40 minutes, every 30 s);
+attack_resources_before_start*.csv hold 25 minutes with the app open and no capture (2026-12-05).

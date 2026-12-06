@@ -1,0 +1,8 @@
+Live deployment test, step 2 (normal use, TC5-02), PC A
+Baseline taken from the hosted pilot just before Start:
+  server time      2026-12-04 20:42:54 UTC (2026-12-05 04:42 local)
+  max capture_id   99
+  max system_log   16185
+The normal-use session is the first capture session from PC A's node
+(d535e2fd-8392-4876-a945-c8d9c5184049) after capture 99.
+Resources: normal_resources.csv and normal_resources_processes.csv (75 minutes, every 30 s).

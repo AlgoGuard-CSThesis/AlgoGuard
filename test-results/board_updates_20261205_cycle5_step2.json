@@ -1,0 +1,9 @@
+{
+  "applied": "2026-12-05 06:45",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C5-SYS-01", "action": "TC5-02 normal use Pass (2.69% false alarms) ticked and added; Done"},
+    {"card": "C5-PRF-01", "action": "TC5-05 normal-use session Pass ticked and added; In Progress (attack session to come)"},
+    {"card": "C5-LOG-01", "action": "Test Log rows 3-4 added; In Progress"}
+  ]
+}
