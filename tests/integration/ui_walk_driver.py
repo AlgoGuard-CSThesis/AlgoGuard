@@ -284,9 +284,38 @@ def press_start(page, problems, seconds=30):
         if reply.status != 409 or RELEASING not in reply.text() or time.monotonic() > deadline:
             return reply.status
         page.wait_for_timeout(500)  # the browser logs the refusal too; let it arrive first
-        problems[before:] = [item for item in problems[before:] if not (
-            (item["kind"] == "HTTP 409" and item["url"].split("?")[0].endswith("/monitor/start"))
-            or (item["kind"] == "console" and "409" in item["text"]))]
+        _set_aside_409(problems, before, "/monitor/start")
+
+
+ENDED = "No monitoring session is running"
+
+
+def press_stop(page, problems, ended):
+    """Press Stop once; return the status of its answer.
+
+    A sample or packet-file replay can end on its own between the check that Stop is enabled
+    and the click. AlgoGuard then rightly answers 409, "No monitoring session is running".
+    That refusal is set aside, not counted as a problem, when ``ended()`` confirms the page
+    shows the replay completed (DEF-54). For a live capture, which never ends on its own,
+    ``ended`` is None and the refusal stays recorded, as does any other answer.
+    """
+    before = len(problems)
+    with page.expect_response(
+            lambda reply: reply.url.split("?")[0].endswith("/monitor/stop")) as answer:
+        page.click("#monitorStop")
+    reply = answer.value
+    if reply.status == 409 and ENDED in reply.text() and ended is not None and ended():
+        page.wait_for_timeout(500)  # the browser logs the refusal too; let it arrive first
+        _set_aside_409(problems, before, "/monitor/stop")
+    return reply.status
+
+
+def _set_aside_409(problems, before, path):
+    """Drop the 409 for ``path`` and the browser's console line about it, logged since
+    ``before``; nothing else."""
+    problems[before:] = [item for item in problems[before:] if not (
+        (item["kind"] == "HTTP 409" and item["url"].split("?")[0].endswith(path))
+        or (item["kind"] == "console" and "409" in item["text"]))]
 
 
 def run_source(page, viewport, source, options, output, pages, problems):
@@ -309,7 +338,8 @@ def run_source(page, viewport, source, options, output, pages, problems):
     bands = page.locator("#feedBody").inner_text()
     record(page, viewport, "analyst", f"monitor-{source}-running", None, output, pages)
     if not page.locator("#monitorStop").is_disabled():
-        page.click("#monitorStop")
+        press_stop(page, problems, None if source == "live" else lambda: wait_state(
+            page, lambda state: "completed" in state, 10) is not None)
     state = wait_state(page, lambda state: any(
         word in state for word in ("stopped", "completed", "error")), 60) or "did not end"
     message = page.locator("#monitorMessage").inner_text()
