@@ -1,6 +1,7 @@
 # AlgoGuard test cycle 6: Test Log (release 0.9, port-scan check)
 
-Version 1.0, in progress · Plan: `test-plan.md`
+Version 1.0, rows 1 to 21, accepted with the completion report on 2026-12-07 and tagged
+`test-cycle-6-v1.0` · Plan: `test-plan.md`
 
 Times are Asia/Manila. "Build" is the commit on branch `feature/0.9` (work folder
 `C:\Users\sanmi\AlgoGuard-0.9`) unless a row says main. PC A's running copy stays on main until
@@ -11,7 +12,7 @@ main as 548bb2e and pushed (rows 13 to 16); main's code is the same as 7bf6de1's
 
 | Version | Date | Rows | Change |
 |---|---|---|---|
-| 1.0 (in progress) | 2026-12-06 to | 1- | The check, the replays, the migration, the pages and the regression lanes on the branch (rows 1 to 12, every lane passing on 7bf6de1); DEF-53 and DEF-54. Rows 13 to 16 (7 Dec): merged into main as 548bb2e, the offline lanes on main (once on the test environment, then passing), pushed, GitHub's Download ZIP checked and set up, CI; DEF-53 and DEF-54 closed. Row 17: the hosted pilot's migration applied and checked. Rows 18 and 19: CI on aa1961a failed once on a replay test's time limit (passed when run again), DEF-55 (test only) fixed and the offline lanes passed. Row 20: the live re-test (TC6-06) passed with the phone; DEF-52 closed. Row 21: CI on the fix passed; DEF-55 closed |
+| 1.0 | 2026-12-06 to 2026-12-07 | 1-21 | The check, the replays, the migration, the pages and the regression lanes on the branch (rows 1 to 12, every lane passing on 7bf6de1); DEF-53 and DEF-54. Rows 13 to 16 (7 Dec): merged into main as 548bb2e, the offline lanes on main (once on the test environment, then passing), pushed, GitHub's Download ZIP checked and set up, CI; DEF-53 and DEF-54 closed. Row 17: the hosted pilot's migration applied and checked. Rows 18 and 19: CI on aa1961a failed once on a replay test's time limit (passed when run again), DEF-55 (test only) fixed and the offline lanes passed. Row 20: the live re-test (TC6-06) passed with the phone; DEF-52 closed. Row 21: CI on the fix passed; DEF-55 closed. Accepted with the completion report |
 
 ## Rows
 
