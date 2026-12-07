@@ -1,0 +1,47 @@
+$ C:\Users\sanmi\AlgoGuard-0.10\venv\Scripts\python.exe -m pytest -q
+
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+........................................................................ [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+.......s................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 62%]
+...................................................................F.... [ 68%]
+........................................................................ [ 74%]
+.................................ssssssss............................... [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+================================== FAILURES ===================================
+____________ test_local_mode_folds_chatter_after_the_other_alerts _____________
+
+authenticated_client = <FlaskClient <Flask 'app'>>, model_id = 6
+
+    def test_local_mode_folds_chatter_after_the_other_alerts(authenticated_client, model_id):
+        """The local database is shared by the whole run, so other tests' alerts may be listed too."""
+        mdns = _local_alert(model_id, "192.168.1.201", "224.0.0.251", 5353, GROUP)
+        outside = _local_alert(model_id, "45.33.32.156", "192.168.1.217", 445)
+        dns = _local_alert(model_id, "192.168.1.217", "192.168.1.1", 53, LOCAL_DNS)
+        page = authenticated_client.get("/alerts").get_data(as_text=True)
+        main, folded = page.split('<details class="chatter-group">')
+>       assert f"#{outside}<" in main and f"#{mdns}<" not in main and f"#{dns}<" not in main
+E       assert ('#33<' in '<!doctype html>\n<html lang="en">\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=devic...            \n                <tr class="chatter-row">\n                    <td colspan="9">\n                        ' and '#32<' not in '<!doctype h...            '
+E         
+E         '#32<' is contained here:
+E                 <td>#32<small>Stacking Ensemble</small></td>
+E         ?           ++++
+E                               <td>96.12%</td>
+E                               
+E                               <td class="score-cell"><span class="status-badge score-very-high" title="Attack score: the model's estimated probability that this flow is an attack">Very high &middot; 96.1%</span></td>...
+E         
+E         ...Full output truncated (775 lines hidden), use '-vv' to show)
+
+tests\test_release_0_10.py:480: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_release_0_10.py::test_local_mode_folds_chatter_after_the_other_alerts
+1 failed, 1151 passed, 9 skipped, 150 deselected in 608.66s (0:10:08)

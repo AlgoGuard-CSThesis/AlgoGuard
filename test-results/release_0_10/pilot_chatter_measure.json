@@ -1,0 +1,128 @@
+{
+  "captures": [
+    98,
+    102
+  ],
+  "this_pc_networks": [
+    "192.168.1.0/24",
+    "26.0.0.0/8"
+  ],
+  "this_pc_broadcasts": [
+    "127.255.255.255",
+    "169.254.255.255",
+    "192.168.1.255",
+    "26.255.255.255"
+  ],
+  "sessions": {
+    "98": {
+      "flows_emitted": 4827,
+      "status": "stopped",
+      "stored_alerts": 5,
+      "port_scan_alerts": 0,
+      "chatter_alerts": 2,
+      "by_reason": {
+        "a group address": 2
+      },
+      "by_direction": {
+        "incoming": 2
+      },
+      "group_or_broadcast_destinations": {
+        "224.0.0.251:5353": 2
+      },
+      "severity_before": {
+        "High": 1,
+        "Medium": 1
+      }
+    },
+    "99": {
+      "flows_emitted": 5659,
+      "status": "stopped",
+      "stored_alerts": 13,
+      "port_scan_alerts": 0,
+      "chatter_alerts": 5,
+      "by_reason": {
+        "a group address": 3,
+        "DNS to a device on your network": 2
+      },
+      "by_direction": {
+        "incoming": 2,
+        "outgoing": 3
+      },
+      "group_or_broadcast_destinations": {
+        "224.0.0.251:5353": 2,
+        "239.255.255.250:1900": 1
+      },
+      "severity_before": {
+        "High": 2,
+        "Low": 3
+      }
+    },
+    "100": {
+      "flows_emitted": 8045,
+      "status": "stopped",
+      "stored_alerts": 300,
+      "port_scan_alerts": 0,
+      "chatter_alerts": 239,
+      "by_reason": {
+        "a group address": 28,
+        "DNS to a device on your network": 3,
+        "a broadcast address": 208
+      },
+      "by_direction": {
+        "outgoing": 21,
+        "incoming": 218
+      },
+      "group_or_broadcast_destinations": {
+        "224.0.0.251:5353": 16,
+        "239.255.255.250:1900": 12,
+        "255.255.255.255:20002": 2,
+        "192.168.1.255:9998": 1,
+        "255.255.255.255:20004": 3,
+        "255.255.255.255:10008": 197,
+        "192.168.1.255:10008": 5
+      },
+      "severity_before": {
+        "High": 72,
+        "Low": 68,
+        "Medium": 99
+      }
+    },
+    "101": {
+      "flows_emitted": 1279,
+      "status": "stopped",
+      "stored_alerts": 7,
+      "port_scan_alerts": 0,
+      "chatter_alerts": 0,
+      "by_reason": {},
+      "by_direction": {},
+      "group_or_broadcast_destinations": {},
+      "severity_before": {}
+    },
+    "102": {
+      "flows_emitted": 1556,
+      "status": "stopped",
+      "stored_alerts": 114,
+      "port_scan_alerts": 106,
+      "chatter_alerts": 2,
+      "by_reason": {
+        "a group address": 1,
+        "DNS to a device on your network": 1
+      },
+      "by_direction": {
+        "outgoing": 2
+      },
+      "group_or_broadcast_destinations": {
+        "224.0.0.251:5353": 1
+      },
+      "severity_before": {
+        "High": 1,
+        "Low": 1
+      }
+    }
+  },
+  "total": {
+    "stored_alerts": 439,
+    "chatter_alerts": 248,
+    "other_alerts": 191
+  }
+}

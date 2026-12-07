@@ -1,0 +1,14 @@
+$ C:\Users\sanmi\AlgoGuard-0.10\venv\Scripts\python.exe -m ruff check .
+
+E501 Line too long (120 > 100)
+    --> cloud_app.py:1014:101
+     |
+1012 |         return render_template(
+1013 |             "alerts.html", alerts=alerts, incidents=incidents, chatter=chatter,
+1014 |             chatter_split=split, next_offset=next_offset, offset=offset, page_size=PAGE_SIZE, alert_status=alert_status,
+     |                                                                                                     ^^^^^^^^^^^^^^^^^^^^
+1015 |             report_request_id=str(uuid4()), node_id=str(services.node_id),
+1016 |             alert_statuses=ALERT_STATUSES, scope=scope, dates=dates, attack_type=attack_type,
+     |
+
+Found 1 error.
