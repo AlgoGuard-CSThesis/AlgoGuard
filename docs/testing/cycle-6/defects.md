@@ -2,7 +2,8 @@
 
 Numbering continues from cycle 5 (DEF-52). Each defect also has a card on the Testing Kanban.
 DEF-52 itself is reported in `docs/testing/cycle-5/defects.md`; this cycle tests its fix
-(release 0.9) and records its re-test in the Test Log.
+(release 0.9) and records its re-test in the Test Log. DEF-52 was closed on 2026-12-07 by
+TC6-06, the phone's port scan of PC A on live traffic with release 0.9 (Test Log row 20).
 
 ## DEF-53 The port-scan integration test reads a receipt's alert number without checking it has one
 
@@ -51,10 +52,10 @@ on the same build passed (83 pages, 0 problems), with replays ending at 12.2 to 
 | Severity / Priority | Low (test only; AlgoGuard is unchanged) / High (it stops CI and the offline lanes now and then) |
 | Build | main 548bb2e onwards (the tests came with release 0.9; aa1961a changed records only) |
 | Environment | GitHub's Windows machine for CI, Python 3.14.10; before that PC A in a slow spell (row 13) |
-| Status | **Fixed** on main, 7a8458a (Test Log row 19); waits for CI on the pushed fix |
+| Status | **Closed** 2026-12-07: the fix 7a8458a pushed; CI run 47747473133 passed on Python 3.14.6 and 3.14.10 (Test Log row 21) |
 | Cause | Both tests replay traffic and store every flow. `test_monitor_flags_a_replayed_port_scan_in_local_mode` (`tests/test_traffic_sources.py`) waited 10 s for the state "completed"; `test_a_sample_replay_never_reports_a_scan` (`tests/test_release_0_9.py`) waited 15 s for 40 flows. The suite's older storing replays wait 30 s for "completed" or "error" and then show the error message (`tests/test_live_monitor.py`), and the 0.9 scan replays beside the second test wait 60 s. Waiting for success alone, the two tests treat a replay stopped by an error like a slow one: both wait out the limit and report only "assert False" or "condition not reached in time". On a quiet PC A the replays take 1.1 s and 2.5 to 4.7 s. What held up CI's replay was not established: that job's unit tests took 6 min 16 s, within the 5 min 10 s to 8 min 55 s of the day's passing runs, and the same job passed when run again (row 18) |
 | Fixed in commit | 7a8458a (main): the port-scan replay test waits up to 30 s for "completed" or "error" and shows the error message; the sample-replay test waits up to 60 s, stops waiting on "error" and shows its message, then checks it reached 40 flows. AlgoGuard's own code is unchanged |
-| Re-test | Both tests pass (1.20 s and 4.72 s). With a replay error forced by a temporary test plugin (deleted afterwards), both now fail in 0.32 s and 0.90 s and show the error; before the fix the same forced error made them wait 10.07 s and 15.73 s and report no reason. Ruff clean; Pyright 0 errors; the offline lanes (row 19) |
+| Re-test | Both tests pass (1.20 s and 4.72 s). With a replay error forced by a temporary test plugin (deleted afterwards), both now fail in 0.32 s and 0.90 s and show the error; before the fix the same forced error made them wait 10.07 s and 15.73 s and report no reason. Ruff clean; Pyright 0 errors; the offline lanes (row 19). CI on fd94206: 1,076 passed, 0 failed on Python 3.14.6 and 3.14.10 (row 21) |
 
 **Expected:** a replay test passes whenever AlgoGuard is right, and when the replay fails it
 says why.

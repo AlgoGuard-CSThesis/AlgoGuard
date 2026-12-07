@@ -1,0 +1,11 @@
+{
+  "applied": "2026-12-07 12:40",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "DEF-55", "action": "12:12: fix 7a8458a and records fd94206 pushed; 12:40: status Closed, CI run 47747473133 passed on Python 3.14.6 and 3.14.10 (Test Log row 21); Done"},
+    {"card": "C6-REG-01", "action": "12:12: fix committed as 7a8458a and pushed; 12:40: CI on fd94206 green, DEF-55 closed (row 21); stays Done"},
+    {"card": "C6-SYS-02", "action": "TC6-06 ticked: the phone's scan, session 102, from the 20th port all 106 stored probes Attack 100%, Reconnaissance (port scan), Medium alerts (row 20); Done"},
+    {"card": "DEF-52", "action": "status Closed; re-test result Pass, TC6-06 (cycle 6 Test Log row 20); Done"},
+    {"card": "C6-LOG-01", "action": "12:12: rows 18 and 19 committed in fd94206 and pushed; 12:40: rows 20 and 21 written; completion report (TC6-07) still to come; In Progress"}
+  ]
+}
