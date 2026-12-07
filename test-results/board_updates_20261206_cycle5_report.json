@@ -1,0 +1,9 @@
+{
+  "applied": "2026-12-06 23:41",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C5-DOC-02", "action": "completion report v1.0 drafted with the TC5-06 table; table ticked; Review (waits for the Lead Architect's acceptance)"},
+    {"card": "C5-LOG-01", "action": "Test Log v1.0 complete (rows 1-7), note on the lab figure added, DEF-52 entry updated with the decision; both boxes ticked; Review"},
+    {"card": "C5-DOC-01", "action": "results note: the plan's lab figures are model 60's, corrected by the completion report (section 5); stays in Review"}
+  ]
+}

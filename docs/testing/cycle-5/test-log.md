@@ -1,17 +1,22 @@
 # AlgoGuard test cycle 5: Test Log (live deployment evaluation)
 
-Version 1.0, in progress · Plan: `test-plan.md`
+Version 1.0, rows 1 to 7, for acceptance with the completion report · Plan: `test-plan.md` ·
+Report: `completion-report.md`
 
 Times are Asia/Manila. "Build" is PC A's own installation, the repository folder at the commit
 it reports to the hosted pilot. TC5-01 was run on 2026-12-03 as agreed with the Lead Architect
 that day; this Test Log and the plan were written on 2026-12-05 from its evidence in
 `test-results/live_deployment_20261203/`.
 
+"Lab 2.7%" in rows 1 and 3 is the plan's limit, which is model 60's lab figure. The deployed
+model (training run 13) flags 6.9% of normal flows on its final test; both rows pass against
+either figure (completion report, section 5).
+
 ## Revision history
 
 | Version | Date | Rows | Change |
 |---|---|---|---|
-| 1.0 (in progress) | 2026-12-03 to | 1- | The idle session (TC5-01) and its laptop cost (TC5-05); the normal-use session (TC5-02) and its laptop cost; the port scan from the phone (TC5-03), DEF-52 found, and its laptop cost; the traffic burst (TC5-04) not run |
+| 1.0 | 2026-12-03 to 2026-12-06 | 1-7 | The idle session (TC5-01) and its laptop cost (TC5-05); the normal-use session (TC5-02) and its laptop cost; the port scan from the phone (TC5-03), DEF-52 found, and its laptop cost; the traffic burst (TC5-04) not run |
 
 ## Rows
 
