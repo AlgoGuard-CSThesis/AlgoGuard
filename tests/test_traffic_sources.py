@@ -339,7 +339,11 @@ def test_monitor_flags_a_replayed_port_scan_in_local_mode(monkeypatch, tmp_path,
     config.reset_config_cache()
     monitor.start_session(1, source_type="pcap", capture_file="scan.pcap", speed="fast",
                           persist="all")
-    assert wait_for(lambda: monitor.get_status()["session"]["state"] == "completed")
+    # It stores every flow, so it waits as the other storing replays do (DEF-55).
+    assert wait_for(lambda: monitor.get_status()["session"]["state"] in {"completed", "error"},
+                    timeout=30.0)
+    session = monitor.get_status()["session"]
+    assert session["state"] == "completed", session["error_message"]
 
     events = [event for event in monitor.get_status()["events"] if event["source_ip"] == PHONE]
     assert [event["found_by"] for event in events] == [None] * 19 + ["port_scan"] * 11

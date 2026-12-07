@@ -278,8 +278,12 @@ def test_an_older_cloud_takes_every_flow_of_a_scan(typed_cloud):
 def test_a_sample_replay_never_reports_a_scan(typed_cloud):
     client = signed_in(typed_cloud.app)
     post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
-    data = monitor_until(client, lambda data: data["session"]["totals"]["flows"] >= 40)
+    # The same 60 s as the scan replays above, and an error ends the wait with its message (DEF-55).
+    data = monitor_until(client, lambda data: data["session"]["totals"]["flows"] >= 40
+                         or data["session"]["state"] in ("completed", "error"), timeout=60)
     post_json(client, "/monitor/stop")
+    assert data["session"]["state"] != "error", data["session"].get("error_message")
+    assert data["session"]["totals"]["flows"] >= 40
     assert all(event["found_by"] is None for event in data["events"])
 
 
