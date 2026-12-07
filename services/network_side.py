@@ -34,7 +34,8 @@ LIMITED_BROADCAST = ipaddress.ip_address("255.255.255.255")
 CACHE_SECONDS = 60.0
 
 _lock = threading.Lock()
-_cache: dict = {"at": None, "value": frozenset(), "broadcasts": frozenset()}
+_cache: dict = {"at": None, "value": frozenset(), "broadcasts": frozenset(),
+                "networks": frozenset()}
 
 
 def parse(value) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
@@ -49,7 +50,7 @@ def parse(value) -> ipaddress.IPv4Address | ipaddress.IPv6Address | None:
 
 def reset_cache():
     with _lock:
-        _cache.update(at=None, value=frozenset(), broadcasts=frozenset())
+        _cache.update(at=None, value=frozenset(), broadcasts=frozenset(), networks=frozenset())
 
 
 def _broadcast(entry):
@@ -69,14 +70,29 @@ def _broadcast(entry):
     return network.broadcast_address
 
 
+def _network(entry):
+    """An adapter's own IPv4 network (release 0.10), or ``None``: IPv6, a single address,
+    loopback, link-local or a missing netmask name no network of devices."""
+    address = parse(entry.address)
+    if address is None or address.version != 4 or not entry.netmask:
+        return None
+    try:
+        network = ipaddress.ip_interface(f"{address}/{entry.netmask}").network
+    except ValueError:
+        return None
+    if network.prefixlen >= 31 or address.is_loopback or address.is_link_local:
+        return None
+    return network
+
+
 def _adapters(read=None, now=None):
-    """This PC's addresses (with their broadcast addresses) and the broadcast addresses alone,
-    read once a minute."""
+    """This PC's addresses (with their broadcast addresses), the broadcast addresses alone and
+    its IPv4 networks, read once a minute."""
     clock = now or time.monotonic
     with _lock:
         if _cache["at"] is not None and clock() - _cache["at"] < CACHE_SECONDS:
-            return _cache["value"], _cache["broadcasts"]
-    found, broadcasts = set(), set()
+            return _cache["value"], _cache["broadcasts"], _cache["networks"]
+    found, broadcasts, networks = set(), set(), set()
     try:
         adapters = (read or psutil.net_if_addrs)()
     except Exception:
@@ -90,10 +106,13 @@ def _adapters(read=None, now=None):
             if broadcast is not None:
                 found.add(str(broadcast))
                 broadcasts.add(str(broadcast))
-    value, groups = frozenset(found), frozenset(broadcasts)
+            network = _network(entry)
+            if network is not None:
+                networks.add(network)
+    value, groups, own = frozenset(found), frozenset(broadcasts), frozenset(networks)
     with _lock:
-        _cache.update(at=clock(), value=value, broadcasts=groups)
-    return value, groups
+        _cache.update(at=clock(), value=value, broadcasts=groups, networks=own)
+    return value, groups, own
 
 
 def this_pc_addresses(read=None, now=None) -> frozenset[str]:
@@ -104,6 +123,11 @@ def this_pc_addresses(read=None, now=None) -> frozenset[str]:
 def broadcast_addresses(read=None, now=None) -> frozenset[str]:
     """The broadcast addresses of this PC's networks: they receive, they never start a flow."""
     return _adapters(read, now)[1]
+
+
+def this_pc_networks(read=None, now=None) -> frozenset[ipaddress.IPv4Network]:
+    """The IPv4 networks of this PC's adapters (release 0.10), read once a minute."""
+    return _adapters(read, now)[2]
 
 
 def direction(source_ip, destination_ip, local) -> str | None:

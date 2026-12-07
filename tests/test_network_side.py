@@ -1,5 +1,6 @@
 """Which way a flow goes, seen from this PC (release 0.8, spec 2026-11-30 section 4.1)."""
 
+import ipaddress
 import socket
 from types import SimpleNamespace
 
@@ -155,3 +156,42 @@ def test_a_broadcast_psutil_gives_is_kept():
     wifi = _entry(socket.AF_INET, "192.168.1.23", "192.168.1.255")
     wifi.netmask = "255.255.255.0"
     assert broadcast_addresses(read=lambda: {"Wi-Fi": [wifi]}) == frozenset({"192.168.1.255"})
+
+
+def test_this_pc_networks_are_its_ipv4_adapter_networks():
+    """Release 0.10: the home-network chatter rule asks whether a DNS server is on this PC's own
+    network. Single addresses, loopback, link-local and IPv6 adapters name no such network."""
+    network_side.reset_cache()
+    wifi = _entry(socket.AF_INET, "192.168.1.23")
+    wifi.netmask = "255.255.255.0"
+    office = _entry(socket.AF_INET, "10.20.30.40")
+    office.netmask = "255.255.240.0"
+    vpn = _entry(socket.AF_INET, "100.64.0.9")
+    vpn.netmask = "255.255.255.255"
+    loopback = _entry(socket.AF_INET, "127.0.0.1")
+    loopback.netmask = "255.0.0.0"
+    apipa = _entry(socket.AF_INET, "169.254.10.20")
+    apipa.netmask = "255.255.0.0"
+    link = _entry(socket.AF_INET6, "fe80::1c2b:3a4d:5e6f:7081%12")
+    link.netmask = "ffff:ffff:ffff:ffff::"
+    no_mask = _entry(socket.AF_INET, "172.16.5.5")
+    adapters = {"Wi-Fi": [wifi, link], "Office": [office], "VPN": [vpn],
+                "Loopback": [loopback], "Unconfigured": [apipa], "Other": [no_mask]}
+    assert network_side.this_pc_networks(read=lambda: adapters) == frozenset({
+        ipaddress.ip_network("192.168.1.0/24"), ipaddress.ip_network("10.20.16.0/20")})
+
+
+def test_this_pc_networks_are_read_with_the_addresses():
+    network_side.reset_cache()
+    reads = []
+
+    def read():
+        reads.append(1)
+        wifi = _entry(socket.AF_INET, "192.168.1.23")
+        wifi.netmask = "255.255.255.0"
+        return {"Wi-Fi": [wifi]}
+
+    this_pc_addresses(read=read, now=lambda: 5.0)
+    assert network_side.this_pc_networks(read=read, now=lambda: 6.0) == frozenset({
+        ipaddress.ip_network("192.168.1.0/24")})
+    assert len(reads) == 1
