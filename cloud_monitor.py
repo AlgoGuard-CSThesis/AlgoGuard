@@ -68,6 +68,7 @@ _SCORE_SUPPORT = {}  # project URL -> (supported, monotonic time of the check)
 _TYPE_SUPPORT = {}  # the same for the release 0.7 attack-type columns
 _DIRECTION_SUPPORT = {}  # the same for the release 0.8 direction column
 _SCAN_SUPPORT = {}  # the same for the release 0.9 port-scan type
+_CHATTER_SUPPORT = {}  # the same for the release 0.10 chatter filter on incidents
 
 
 def _utc_iso():
@@ -145,6 +146,21 @@ def port_scan_supported(repo):
     except RepositoryError:
         return False
     _SCAN_SUPPORT[repo.base_url] = (supported, now)
+    return supported
+
+
+def chatter_supported(repo):
+    """Whether the Alerts page may split chatter from the other incidents (release 0.10), cached
+    like the port-scan check. Nothing is uploaded differently either way."""
+    known = _CHATTER_SUPPORT.get(repo.base_url)
+    now = time.monotonic()
+    if known and (known[0] or now - known[1] < SCORE_SUPPORT_RECHECK_SECONDS):
+        return known[0]
+    try:
+        supported = repo.home_chatter_supported()
+    except RepositoryError:
+        return False
+    _CHATTER_SUPPORT[repo.base_url] = (supported, now)
     return supported
 
 

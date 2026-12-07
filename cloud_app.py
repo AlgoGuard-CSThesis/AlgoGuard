@@ -46,6 +46,7 @@ from cloud_monitor import (
     LiveMonitorError,
     attack_scores_supported,
     attack_types_supported,
+    chatter_supported,
     deployment_summary,
     directions_supported,
     flow_event,
@@ -282,6 +283,7 @@ TYPE_FILTERS = ATTACK_TYPES + (UNCLEAR,)
 ALERT_VIEWS = ("grouped", "list")
 DIRECTION_TABS = ("incoming", "outgoing", "all")
 SCAN_PORTS = 20  # an incident that touched this many ports looks like a port scan
+CHATTER_GROUPS = 100  # release 0.10: the folded chatter group shows at most this many incidents
 ADDRESS_PERIODS = {"1": 1, "7": 7, "30": 30}  # days shown on the Addresses page
 BLOCK_OUTCOMES = {
     "done": "blocked on this PC, both ways. Undo it on the Blocked page.",
@@ -973,13 +975,27 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             repo.list_records("alert_detail", page_size=1, filters={**type_status,
                                                                     "direction": None},
                               between=between, **scope["query"]).rows)
+        chatter, split = None, False
         if view == "grouped" and not address:
-            rows = repo.alert_incidents(
-                scope_node(scope), between[0] if between else None,
-                between[1] if between else None, alert_status or None, attack_type or None,
-                None if direction == "all" else direction, PAGE_SIZE + 1, offset)
+            query = (scope_node(scope), between[0] if between else None,
+                     between[1] if between else None, alert_status or None, attack_type or None,
+                     None if direction == "all" else direction)
+            # Release 0.10: with the cloud's update, chatter is left out of the incidents and
+            # folded into one group on the first page; without it, the page is as 0.9 showed it.
+            split = chatter_supported(repo)
+            rows = repo.alert_incidents(*query, PAGE_SIZE + 1, offset,
+                                        chatter=False if split else None)
             next_offset = offset + PAGE_SIZE if len(rows) > PAGE_SIZE else None
             incidents = [incident_row(row, scope, names, cloud) for row in rows[:PAGE_SIZE]]
+            if split and not offset:
+                folded = repo.alert_incidents(*query, CHATTER_GROUPS, 0, chatter=True)
+                if folded:
+                    chatter = {
+                        "incidents": [incident_row(row, scope, names, cloud) for row in folded],
+                        "alerts": sum(row["alerts"] for row in folded),
+                        "addresses": len({(row["node_id"], row["address"]) for row in folded}),
+                        "more": len(folded) >= CHATTER_GROUPS,
+                    }
         else:
             view = "list"
             filters = dict(type_status)
@@ -994,9 +1010,10 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             # another computer's alerts are view only here, even for a member of that computer.
             alerts = [alert_row(row, scope, names, cloud, supported) for row in page.rows]
         return render_template(
-            "alerts.html", alerts=alerts, incidents=incidents, next_offset=next_offset,
-            offset=offset, page_size=PAGE_SIZE, alert_status=alert_status,
-            report_request_id=str(uuid4()), node_id=str(services.node_id),
+            "alerts.html", alerts=alerts, incidents=incidents, chatter=chatter,
+            chatter_split=split, next_offset=next_offset, offset=offset, page_size=PAGE_SIZE,
+            alert_status=alert_status, report_request_id=str(uuid4()),
+            node_id=str(services.node_id),
             alert_statuses=ALERT_STATUSES, scope=scope, dates=dates, attack_type=attack_type,
             attack_type_options=TYPE_FILTERS, view=view, direction=direction, address=address,
             directions_supported=supported, scan_ports=SCAN_PORTS, undirected=undirected,
@@ -1012,10 +1029,14 @@ def create_cloud_app(cfg, *, services=None, start_workers=True):
             flash("Choose Open, Acknowledged, or Resolved.", "danger")
             return redirect(back)
         address = parse_address(form.get("incident_address"))
+        # Release 0.10: a page that split chatter off says which side a review is for, so
+        # "Resolve all" on an incident leaves that address's folded chatter as it is. A form
+        # without the field (0.9's page) reviews every alert, as that page showed them.
+        chatter = {"1": True, "0": False}.get(form.get("incident_chatter", ""))
         try:
             changed = g.repo.set_incident_status(
                 str(address) if address is not None else "", form.get("incident_direction", ""),
-                form.get("first", ""), form.get("last", ""), alert_status)
+                form.get("first", ""), form.get("last", ""), alert_status, chatter=chatter)
         except RepositoryError as error:
             if error.category not in ("validation", "not_found", "permission"):
                 raise

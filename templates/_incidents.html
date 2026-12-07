@@ -2,12 +2,9 @@
    one direction belong together until it goes quiet for more than ten minutes. Included by
    alerts.html, so its macros and choices are in scope. #}
 {% from "_direction.html" import address_label, block_button, direction_badge %}
-<section class="panel">
-    <div class="table-responsive">
-        <table class="table data-table align-middle mb-0 incident-table">
-            <thead><tr><th>Address</th><th>Computer</th><th>When (UTC)</th><th>Alerts</th><th>Types</th><th>Ports</th><th>Review all</th><th>Act</th></tr></thead>
-            <tbody>
-                {% for item in incidents %}
+{# One incident. Release 0.10: with the cloud's update a review says whether it is for chatter
+   (1) or for the other alerts (0), so one never changes the other. #}
+{% macro incident_row(item, chatter=none) -%}
                 <tr>
                     <td>{{ address_label(item.address, item.name, item.trusted, node=none if item.writable else item.node_id) }}<small>{{ direction_badge(item.direction, item.place) }}</small></td>
                     <td class="computer-cell">{{ item.computer or 'Unknown computer' }}<small><code>{{ item.node_id[:8] }}</code>{% if item.writable %} &middot; this computer{% endif %}</small></td>
@@ -20,9 +17,9 @@
                         <form class="inline-form" method="post" action="{{ url_for('update_incident') }}">
                             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
                             {{ kept_fields() }}
-                            <input type="hidden" name="incident_address" value="{{ item.address }}"><input type="hidden" name="incident_direction" value="{{ item.direction }}"><input type="hidden" name="first" value="{{ item.first_at }}"><input type="hidden" name="last" value="{{ item.last_at }}">
-                            {% if item.open_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Acknowledged" aria-label="Acknowledge all {{ item.alerts }} alerts from {{ item.address }}">Acknowledge all</button>{% endif %}
-                            {% if item.open_alerts or item.acknowledged_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Resolved" aria-label="Resolve all {{ item.alerts }} alerts from {{ item.address }}">Resolve all</button>{% else %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Open" aria-label="Reopen all {{ item.alerts }} alerts from {{ item.address }}">Reopen all</button>{% endif %}
+                            <input type="hidden" name="incident_address" value="{{ item.address }}"><input type="hidden" name="incident_direction" value="{{ item.direction }}"><input type="hidden" name="first" value="{{ item.first_at }}"><input type="hidden" name="last" value="{{ item.last_at }}">{% if chatter is not none %}<input type="hidden" name="incident_chatter" value="{{ 1 if chatter else 0 }}">{% endif %}
+                            {% if item.open_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Acknowledged" aria-label="Acknowledge all {{ item.alerts }} {{ 'chatter ' if chatter }}alerts from {{ item.address }}">Acknowledge all</button>{% endif %}
+                            {% if item.open_alerts or item.acknowledged_alerts %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Resolved" aria-label="Resolve all {{ item.alerts }} {{ 'chatter ' if chatter }}alerts from {{ item.address }}">Resolve all</button>{% else %}<button class="btn btn-sm btn-outline-light" type="submit" name="alert_status" value="Open" aria-label="Reopen all {{ item.alerts }} {{ 'chatter ' if chatter }}alerts from {{ item.address }}">Reopen all</button>{% endif %}
                         </form>
                         {% else %}<span class="text-muted-soft" title="Review these alerts on the computer that recorded them">View only</span>{% endif %}
                     </td>
@@ -34,9 +31,42 @@
                         </div>
                     </td>
                 </tr>
+{%- endmacro %}
+<section class="panel">
+    <div class="table-responsive">
+        <table class="table data-table align-middle mb-0 incident-table">
+            <thead><tr><th>Address</th><th>Computer</th><th>When (UTC)</th><th>Alerts</th><th>Types</th><th>Ports</th><th>Review all</th><th>Act</th></tr></thead>
+            <tbody>
+                {% for item in incidents %}
+                {{ incident_row(item, chatter=false if chatter_split else none) }}
+                {% else %}
+                {% if chatter %}
+                <tr><td colspan="8"><p class="text-muted-soft mb-0">{% if direction != 'all' %}No other {{ direction }} alerts match.{% else %}No other alerts match.{% endif %} Only home network chatter, below.</p></td></tr>
                 {% else %}
                 <tr><td colspan="8"><div class="empty-state"><i class="bi bi-shield-check" aria-hidden="true"></i><h2>No alerts recorded</h2><p>{% if direction != 'all' %}No {{ direction }} alerts match. Other alerts may be under All.{% else %}Alerts appear here after their records upload.{% endif %} Alerts recorded before 0.8, and Manual Prediction results, are shown under Each alert.</p></div></td></tr>
+                {% endif %}
                 {% endfor %}
+                {# Release 0.10 (spec 2026-12-07 section 5): ordinary discovery and lookups on the home network that the model flagged, folded after the other incidents so they are read first. Nothing is hidden: the group opens to every chatter incident, with its own review buttons. #}
+                {% if chatter %}
+                <tr class="chatter-row">
+                    <td colspan="8">
+                        <details class="chatter-group">
+                            <summary><i class="bi bi-router" aria-hidden="true"></i> <strong>Home network chatter:</strong> {{ chatter.alerts }} alert{{ '' if chatter.alerts == 1 else 's' }} from {{ chatter.addresses }} address{{ '' if chatter.addresses == 1 else 'es' }}<small>Severity Low. Devices on your network finding each other (group and broadcast messages) and name lookups at your router, which the model flagged. Open to review them.</small></summary>
+                            <div class="table-responsive">
+                                <table class="table data-table align-middle mb-0 incident-table chatter-table">
+                                    <thead><tr><th>Address</th><th>Computer</th><th>When (UTC)</th><th>Alerts</th><th>Types</th><th>Ports</th><th>Review all</th><th>Act</th></tr></thead>
+                                    <tbody>
+                                        {% for item in chatter.incidents %}
+                                        {{ incident_row(item, chatter=true) }}
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            {% if chatter.more %}<p class="page-meta chatter-more">The newest {{ chatter.incidents|length }} groups are shown. Each alert lists every alert.</p>{% endif %}
+                        </details>
+                    </td>
+                </tr>
+                {% endif %}
             </tbody>
         </table>
     </div>
