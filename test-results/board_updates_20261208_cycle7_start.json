@@ -1,0 +1,38 @@
+{
+  "applied": "2026-12-08 03:14",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C7-DOC-01",
+      "action": "created: test plan for cycle 7 (release 0.10); Review"
+    },
+    {
+      "card": "C7-UNT-01",
+      "action": "created: TC7-01 the rule on its own Pass; Done"
+    },
+    {
+      "card": "C7-INT-01",
+      "action": "created: TC7-03 Pass, integration lane on 2a0537e Pass; Done"
+    },
+    {
+      "card": "C7-SYS-01",
+      "action": "created: TC7-02 Pass, TC7-04 Pass with the browser walk; Done"
+    },
+    {
+      "card": "C7-SYS-02",
+      "action": "created: TC7-06 Pass; TC7-07 waits for switch-on; In Progress"
+    },
+    {
+      "card": "C7-REG-01",
+      "action": "created: TC7-05 first run Fail (fixed before commit), every lane on 2a0537e Pass; Done"
+    },
+    {
+      "card": "C7-LOG-01",
+      "action": "created: Test Log rows 1-7, no defects; In Progress"
+    },
+    {
+      "card": "C7-DOC-02",
+      "action": "created: completion report; To Do"
+    }
+  ]
+}
