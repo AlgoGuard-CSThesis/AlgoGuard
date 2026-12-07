@@ -14,7 +14,7 @@ left for the Lead Architect's decision after the completion report; no fix is ma
 | Build | 9c5ccf7 (main; release 0.8.4's code, 1797e70), deployment 5 (Stacking Ensemble) |
 | Environment | PC A, Windows 11, home Wi-Fi at 192.168.1.217, live capture on the Wi-Fi adapter, "Save every flow", signed in to the hosted pilot; the phone at 192.168.1.206 on the same Wi-Fi, Fing's "Find open ports" |
 | Status | Open. Decided by the Lead Architect on 2026-12-06: fix it with a port-scan check in release 0.9, tested in cycle 6 |
-| Fixed in commit | Built on branch `feature/0.9` (c7f814a to eb95869), not merged yet |
+| Fixed in commit | Built on branch `feature/0.9` (c7f814a to 7bf6de1); merged into main as 548bb2e and pushed on 2026-12-07, CI passed (cycle 6 Test Log rows 13 to 16) |
 | Re-test | TC6-06 (cycle 6): TC5-03's steps repeated on live traffic, after the merge and the pilot's migration |
 
 **Steps:** start a live capture on PC A with "Save every flow"; from a phone on the same Wi-Fi,

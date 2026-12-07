@@ -1,6 +1,6 @@
 # AlgoGuard test cycle 5: Test Completion Report (live deployment evaluation)
 
-Version 1.0 · 2026-12-06 · Status: **draft, for the Lead Architect's acceptance** · Plan:
+Version 1.0 · 2026-12-06 · Status: **accepted by the Lead Architect** (2026-12-07) · Plan:
 `test-plan.md` · Log: `test-log.md` · Defects: `defects.md` · Board: Testing Kanban, cards C5-*,
 DEF-52
 
@@ -128,5 +128,9 @@ the plan's limit, not as the deployed model's lab result. The plan is kept as wr
 
 ## 8. Acceptance
 
-Draft, for the Lead Architect. On acceptance the records are tagged `test-cycle-5-v1.0` and
-C5-DOC-02 moves to Done. DEF-52's fix and its re-test belong to cycle 6.
+Accepted by the Lead Architect on 2026-12-07. Cycle 5's records close as version 1.0, tagged
+`test-cycle-5-v1.0`: the plan, the Test Log (rows 1 to 7: TC5-01, TC5-02 and TC5-05 passed,
+TC5-03 failed with DEF-52, TC5-04 not run), this report with TC5-06's table, and DEF-52's report.
+DEF-52 stays open. By acceptance its fix, release 0.9, had been merged into main as 548bb2e and
+pushed, with CI passed (cycle 6 Test Log rows 13 to 16); the hosted pilot's migration and the
+re-test, TC6-06, belong to cycle 6.

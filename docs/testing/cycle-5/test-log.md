@@ -1,7 +1,7 @@
 # AlgoGuard test cycle 5: Test Log (live deployment evaluation)
 
-Version 1.0, rows 1 to 7, for acceptance with the completion report · Plan: `test-plan.md` ·
-Report: `completion-report.md`
+Version 1.0, rows 1 to 7, accepted with the completion report on 2026-12-07 and tagged
+`test-cycle-5-v1.0` · Plan: `test-plan.md` · Report: `completion-report.md`
 
 Times are Asia/Manila. "Build" is PC A's own installation, the repository folder at the commit
 it reports to the hosted pilot. TC5-01 was run on 2026-12-03 as agreed with the Lead Architect
@@ -16,7 +16,7 @@ either figure (completion report, section 5).
 
 | Version | Date | Rows | Change |
 |---|---|---|---|
-| 1.0 | 2026-12-03 to 2026-12-06 | 1-7 | The idle session (TC5-01) and its laptop cost (TC5-05); the normal-use session (TC5-02) and its laptop cost; the port scan from the phone (TC5-03), DEF-52 found, and its laptop cost; the traffic burst (TC5-04) not run |
+| 1.0 | 2026-12-03 to 2026-12-06 | 1-7 | The idle session (TC5-01) and its laptop cost (TC5-05); the normal-use session (TC5-02) and its laptop cost; the port scan from the phone (TC5-03), DEF-52 found, and its laptop cost; the traffic burst (TC5-04) not run; accepted with the completion report |
 
 ## Rows
 
