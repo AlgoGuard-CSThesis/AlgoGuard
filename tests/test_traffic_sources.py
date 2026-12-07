@@ -366,6 +366,58 @@ def test_monitor_flags_a_replayed_port_scan_in_local_mode(monkeypatch, tmp_path,
         event["attack_probability"] for event in events[19:]]
 
 
+def test_monitor_marks_home_network_chatter_in_local_mode(monkeypatch, tmp_path, deployed_stack):
+    """Release 0.10: local mode runs the same chatter rule as the cloud monitor."""
+    import ipaddress
+
+    from services import database_service as db
+    from services.alert_policy import severity_for_confidence
+    from services.home_chatter import chatter_description
+    from tests.test_release_0_10 import (
+        ATTACK_CONFIDENCE,
+        FLOWS,
+        SUBNET_BROADCAST,
+        write_chatter_pcap,
+    )
+
+    def every_flow_an_attack(pipeline, rows, columns):
+        return [(1, ATTACK_CONFIDENCE, ATTACK_CONFIDENCE)] * len(rows), 1.0
+
+    monkeypatch.setattr(monitor, "score_rows", every_flow_an_attack)
+    monkeypatch.setattr(monitor, "this_pc_networks",
+                        lambda: frozenset({ipaddress.ip_network("192.168.1.0/24")}))
+    monkeypatch.setattr(monitor, "broadcast_addresses", lambda: frozenset({SUBNET_BROADCAST}))
+    write_chatter_pcap(tmp_path / "home.pcap")
+    monkeypatch.setenv("ALGOGUARD_CAPTURE_FOLDER", str(tmp_path))
+    config.reset_config_cache()
+    monitor.start_session(1, source_type="pcap", capture_file="home.pcap", speed="fast",
+                          persist="all")
+    assert wait_for(lambda: monitor.get_status()["session"]["state"] in {"completed", "error"},
+                    timeout=30.0)
+    session = monitor.get_status()["session"]
+    assert session["state"] == "completed", session["error_message"]
+
+    events = {(event["source_ip"], event["destination_ip"]): event
+              for event in monitor.get_status()["events"]}
+    assert set(events) == set(FLOWS)
+    with db.get_connection() as connection:
+        for (source, destination), (port, reason) in FLOWS.items():
+            event = events[(source, destination)]
+            assert event["chatter"] == reason and event["prediction"] == "Attack"
+            alert = connection.execute(
+                "SELECT severity_level, description FROM alert WHERE alert_id = ?",
+                (event["alert_id"],)).fetchone()
+            if reason:
+                assert alert["severity_level"] == "Low"
+                assert alert["description"] == chatter_description(source, destination, port,
+                                                                   reason)
+            else:
+                assert alert["severity_level"] == severity_for_confidence(
+                    ATTACK_CONFIDENCE * 100)
+                assert alert["description"] == (
+                    "Attack detected by Stacking Ensemble during live monitoring.")
+
+
 @pytest.mark.parametrize("source_type", ["pcap", "live"])
 def test_packet_monitor_rejects_incompatible_model_before_capture(
     monkeypatch, deployed_stack, source_type
