@@ -1,0 +1,13 @@
+{
+  "applied": "2026-12-07 09:15",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C5-DOC-01", "action": "accepted by the Lead Architect ticked; records tagged test-cycle-5-v1.0 (bd8b70e); Done"},
+    {"card": "C5-DOC-02", "action": "accepted by the Lead Architect ticked; records tagged test-cycle-5-v1.0 (bd8b70e); Done"},
+    {"card": "C5-LOG-01", "action": "Test Log v1.0 accepted with the completion report, tagged test-cycle-5-v1.0; Done"},
+    {"card": "C6-INT-01", "action": "results: the hosted pilot's migration applied 2026-12-07 09:09 and checked read-only (Test Log row 17); stays Done"},
+    {"card": "C6-SYS-02", "action": "results: merged, pushed and the pilot migrated (rows 13 to 17); next, PC A's AlgoGuard on 0.9 and the phone's scan; stays To Do"},
+    {"card": "C6-LOG-01", "action": "row 17 written; TC6-06 still to come; In Progress"},
+    {"card": "DEF-52", "action": "status: the hosted pilot's migration applied; live re-test TC6-06 next; stays In Progress"}
+  ]
+}

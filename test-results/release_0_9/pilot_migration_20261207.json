@@ -1,0 +1,36 @@
+{
+  "what": "Release 0.9's migration 20261206010000_port_scan_check.sql applied to the hosted pilot with cloud_migrate.py, at the Lead Architect's word (2026-12-07). Read-only checks before and after through the project's SQL access; times UTC.",
+  "migration_tool": {
+    "status_before": "21 applied, 1 pending: 20261206010000_port_scan_check.sql",
+    "dry_run": "1 pending migration, sha256=cfe1652d26fe..., nothing applied",
+    "apply": "applied 20261206010000_port_scan_check.sql; Done. (exit 0)",
+    "status_after": "22 applied, 0 pending"
+  },
+  "before": {
+    "checked_at": "2026-12-07 01:08:40+00",
+    "constraint_prediction_attack_type_valid": "release 0.7's: no type, or attack-types-v1 with both guesses",
+    "port_scan_policy_supported_functions": 0,
+    "predictions": 16703,
+    "typed_predictions_attack_types_v1": 735,
+    "port_scan_predictions": 0,
+    "alerts": 10109
+  },
+  "after": {
+    "checked_at": "2026-12-07 01:09:02+00",
+    "constraint_has_port_scan_v1": true,
+    "constraint_keeps_attack_types_v1": true,
+    "constraint_validated_on_existing_rows": true,
+    "port_scan_policy_supported": {
+      "security_definer": false,
+      "config": "search_path=\"\"",
+      "authenticated_can_execute": true,
+      "anon_can_execute": false,
+      "answer": true
+    },
+    "predictions": 16703,
+    "typed_predictions_attack_types_v1": 735,
+    "port_scan_predictions": 0,
+    "alerts": 10109
+  },
+  "security_advisor_after": "5 findings, none about the new function (an INFO on deployment_activation_lock, 4 WARN on older SECURITY DEFINER functions, leaked-password protection off); all from earlier releases"
+}
