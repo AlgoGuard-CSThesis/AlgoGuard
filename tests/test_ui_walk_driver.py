@@ -9,6 +9,8 @@ from pathlib import Path
 import pytest
 
 RELEASING = ("The previous capture is still releasing its resources. Try again shortly.")
+ENDED = "No monitoring session is running."
+BUTTONS = {"#monitorStart": "/monitor/start", "#monitorStop": "/monitor/stop"}
 
 
 @pytest.fixture()
@@ -27,17 +29,17 @@ def driver(monkeypatch):
 
 
 class Reply:
-    def __init__(self, status, body):
+    def __init__(self, status, body, path="/monitor/start"):
         self.status, self.body = status, body
-        self.url = "http://127.0.0.1:5078/monitor/start"
+        self.url = "http://127.0.0.1:5078" + path
 
     def text(self):
         return self.body
 
 
 class Page:
-    """Answers each press of Start with the next reply; a refusal is also logged, as the walk's
-    response and console watchers log it."""
+    """Answers each press of Start or Stop with the next reply; a refusal is also logged, as the
+    walk's response and console watchers log it."""
 
     def __init__(self, replies, problems):
         self.replies, self.problems, self.presses = list(replies), problems, 0
@@ -50,7 +52,7 @@ class Page:
         assert matches(holder.value)
 
     def click(self, selector):
-        assert selector == "#monitorStart"
+        assert self.replies[0].url.endswith(BUTTONS[selector])
         self.presses += 1
         reply = self.replies[0]
         if reply.status >= 400:
@@ -89,3 +91,42 @@ def test_a_refusal_that_outlasts_the_wait_stays_a_problem(driver):
 
     assert driver.press_start(page, problems, seconds=-1) == 409
     assert [item["kind"] for item in problems] == ["HTTP 409", "console"]
+
+
+# DEF-54: a replay can end on its own between the check that Stop is enabled and the click.
+
+def test_stop_refused_because_the_replay_already_ended_is_set_aside(driver):
+    earlier = {"kind": "console", "url": "http://127.0.0.1:5078/", "text": "earlier error"}
+    problems = [earlier]
+    page = Page([Reply(409, ENDED, "/monitor/stop")], problems)
+
+    assert driver.press_stop(page, problems, ended=lambda: True) == 409
+    assert page.presses == 1
+    assert problems == [earlier]
+
+
+def test_stop_refused_when_the_replay_did_not_complete_stays_a_problem(driver):
+    problems = []
+    page = Page([Reply(409, ENDED, "/monitor/stop")], problems)
+
+    assert driver.press_stop(page, problems, ended=lambda: False) == 409
+    assert [item["kind"] for item in problems] == ["HTTP 409", "console"]
+
+
+def test_stop_refused_for_a_live_capture_stays_a_problem(driver):
+    """A live capture never ends on its own, so its refusal is never set aside."""
+    problems = []
+    page = Page([Reply(409, ENDED, "/monitor/stop")], problems)
+
+    assert driver.press_stop(page, problems, ended=None) == 409
+    assert [item["kind"] for item in problems] == ["HTTP 409", "console"]
+
+
+def test_any_other_answer_to_stop_is_returned_as_it_is(driver):
+    problems = []
+    page = Page([Reply(500, "INTERNAL SERVER ERROR", "/monitor/stop")], problems)
+
+    assert driver.press_stop(page, problems, ended=lambda: True) == 500
+    assert [item["kind"] for item in problems] == ["HTTP 500", "console"]
+    assert driver.press_stop(Page([Reply(200, "{}", "/monitor/stop")], []), [],
+                             ended=lambda: True) == 200

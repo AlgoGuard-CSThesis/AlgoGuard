@@ -1,0 +1,11 @@
+{
+  "applied": "2026-12-07 00:22",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C6-REG-01", "action": "TC6-04 ticked: every lane on 7bf6de1 passes (Test Log row 12); Done"},
+    {"card": "C6-SYS-01", "action": "TC6-05 ticked: the browser walk on 7bf6de1, 83 pages, 0 problems; Done"},
+    {"card": "C6-INT-01", "action": "the whole integration lane on 7bf6de1 ticked (139 passed, 0 failed); Done"},
+    {"card": "C6-LOG-01", "action": "Test Log rows 1 to 12 committed (43cac60, 2e3c8d3); TC6-06 still to come; In Progress"},
+    {"card": "DEF-54", "action": "re-test result: the walk on 7bf6de1 in the whole lane, 83 pages, 0 problems; stays in Review until release 0.9 is merged"}
+  ]
+}

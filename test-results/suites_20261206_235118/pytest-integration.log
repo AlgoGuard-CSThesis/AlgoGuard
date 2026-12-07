@@ -1,0 +1,16 @@
+$ C:\Users\sanmi\AlgoGuard-0.9\venv\Scripts\python.exe -m pytest -q -m integration
+
+...............................................s...s.................... [ 50%]
+.............s....s....................................................  [100%]
+============================== warnings summary ===============================
+tests/integration/test_model_recovery.py: 18 warnings
+  C:\Users\sanmi\AlgoGuard-0.9\venv\Lib\site-packages\joblib\numpy_pickle.py:207: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    array.shape = self.shape
+
+tests/integration/test_two_node_acceptance.py: 20 warnings
+  C:\Users\sanmi\AlgoGuard-0.9\venv\Lib\site-packages\sklearn\utils\parallel.py:144: UserWarning: `sklearn.utils.parallel.delayed` should be used with `sklearn.utils.parallel.Parallel` to make it possible to propagate the scikit-learn configuration of the current thread to the joblib workers.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+139 passed, 4 skipped, 1100 deselected, 38 warnings in 953.63s (0:15:53)

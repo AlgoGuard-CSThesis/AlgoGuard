@@ -41,6 +41,8 @@ from services.database_service import (
 )
 from services.deployment_service import DeploymentError, load_active_artifact
 from services.inference_worker import LiveScorer
+from services.network_side import broadcast_addresses
+from services.scan_detector import PortScanDetector, mark_scan
 
 # classify_rows stays importable from here for the cycle-1 lag harness and older callers.
 from services.scoring_service import classify_rows, score_batch, score_rows  # noqa: F401
@@ -315,7 +317,9 @@ def _store_flow(deployment, flow_data, result, source_tag):
         latency_ms=result["latency_ms"],
         attack_probability=result["attack_probability"],
         create_alert=is_attack,
-        alert_description=(
+        # Release 0.9: a port-scan hit brings its own severity and description.
+        alert_severity=result.get("alert_severity"),
+        alert_description=result.get("alert_description") or (
             f"Attack detected by {deployment.get('model_name')} during live monitoring."
         ),
     )
@@ -545,6 +549,8 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
     row_index = -1
     last_capture_refresh = 0.0
     pacing = source.paced and paced_interval > 0
+    # Release 0.9 (DEF-52): one port-scan check per session, across all its flows.
+    scans = PortScanDetector(broadcasts=broadcast_addresses())
     try:
         while True:
             if stop_event.is_set():
@@ -612,6 +618,12 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
                     "latency_ms": round(latency_ms, 3),
                     **attack_score_fields(attack_score),
                 }
+                hit = scans.observe(event_data.get("source_ip"), event_data.get("destination_ip"),
+                                    event_data.get("protocol"), event_data.get("destination_port"),
+                                    event_data.get("flow_last_ts"))
+                if hit is not None:
+                    result = mark_scan(result, hit)
+                    prediction = "Attack"
 
                 # Decide under the lock, write outside it, then record the outcome.
                 with _LOCK:
@@ -661,6 +673,8 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
                             "confidence": result["confidence"],
                             "attack_probability": result["attack_probability"],
                             "attack_score_band": result["attack_score_band"],
+                            "found_by": result.get("found_by"),
+                            "scan_ports": result.get("scan_ports"),
                             "latency_ms": result["latency_ms"],
                             "detection_lag_ms": (
                                 round(detection_lag_ms, 1) if detection_lag_ms is not None else None

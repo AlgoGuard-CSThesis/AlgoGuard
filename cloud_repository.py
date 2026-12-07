@@ -430,6 +430,19 @@ class CloudRepository:
             raise
         return True
 
+    def port_scan_policy_supported(self) -> bool:
+        """Whether the database takes the port-scan check's type (the release 0.9 migration).
+
+        A database without the migration has no such function, and would refuse an upload
+        carrying the port-scan type permanently, so the client sends the model's own instead.
+        """
+        try:
+            return self.rpc("port_scan_policy_supported", {}) is True
+        except RepositoryError as error:
+            if error.category in ("not_found", "validation"):
+                return False
+            raise
+
     @staticmethod
     def _rows(data) -> list[dict]:
         if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):

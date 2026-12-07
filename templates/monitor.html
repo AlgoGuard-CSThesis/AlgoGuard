@@ -427,6 +427,24 @@
         details.appendChild(list);
         return details;
     }
+
+    // The type line under the score. Release 0.9: a port scan found by AlgoGuard's own check
+    // reads "Reconnaissance (port scan)" with no estimate, as the check counts ports and does not
+    // estimate; otherwise the type model's name and estimate, or "Type unclear".
+    function typeLabel(event) {
+        if (event.found_by === "port_scan") {
+            return {text: "Reconnaissance (port scan)",
+                    title: "Found by AlgoGuard's port-scan check: " + event.scan_ports
+                        + " ports of one device tried within 60 s"};
+        }
+        if (event.attack_type === "Unclear") {
+            return {text: "Type unclear", title: event.attack_type_guess_1
+                ? "Closest: " + event.attack_type_guess_1 + " or " + event.attack_type_guess_2
+                : ""};
+        }
+        const percent = typePercent(event.attack_type_p1);
+        return {text: event.attack_type + (percent ? " · " + percent : ""), title: ""};
+    }
     // End of the type estimates.
 
     function addFeedRows(events) {
@@ -510,24 +528,21 @@
                 scoreBadge.textContent = "Not scored";
             }
             scoreCell.appendChild(scoreBadge);
-            // The attack type arrives with the event (release 0.7, cloud mode). It sits under
-            // the score so the feed keeps its width (DEF-34): a name or "Type unclear".
-            if (CLOUD_MODE && event.attack_type) {
+            // The attack type arrives with the event (release 0.7, cloud mode; a port scan in
+            // either mode, release 0.9). It sits under the score so the feed keeps its width
+            // (DEF-34).
+            const portScan = event.found_by === "port_scan";
+            if ((CLOUD_MODE && event.attack_type) || portScan) {
                 const typeLine = document.createElement("div");
                 typeLine.className = "feed-type";
-                if (event.attack_type === "Unclear") {
-                    typeLine.textContent = "Type unclear";
-                    if (event.attack_type_guess_1) {
-                        typeLine.title = "Closest: " + event.attack_type_guess_1 + " or "
-                            + event.attack_type_guess_2;
-                    }
-                } else {
-                    const typeProbability = Number(event.attack_type_p1);
-                    typeLine.textContent = event.attack_type + (Number.isFinite(typeProbability)
-                        ? " · " + (typeProbability * 100).toFixed(0) + "%" : "");
+                const label = typeLabel(event);
+                typeLine.textContent = label.text;
+                if (label.title) {
+                    typeLine.title = label.title;
                 }
                 scoreCell.appendChild(typeLine);
-                if (Array.isArray(event.attack_type_scores) && event.attack_type_scores.length) {
+                if (!portScan && Array.isArray(event.attack_type_scores)
+                        && event.attack_type_scores.length) {
                     scoreCell.appendChild(typeEstimates(event.attack_type_scores));
                 }
             }
