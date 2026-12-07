@@ -1,0 +1,59 @@
+$ C:\Users\sanmi\AlgoGuard\venv\Scripts\python.exe -m pytest -q
+
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 19%]
+........................................................................ [ 26%]
+........................................................................ [ 32%]
+........................................................................ [ 39%]
+........................................................................ [ 45%]
+........................................................................ [ 52%]
+........................................................................ [ 58%]
+........................................................................ [ 65%]
+.............................................F.......................... [ 72%]
+........................................................................ [ 78%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 98%]
+....................                                                     [100%]
+================================== FAILURES ===================================
+__________________ test_a_sample_replay_never_reports_a_scan __________________
+
+typed_cloud = namespace(fake=<tests.fake_supabase.FakeSupabase object at 0x00000159D38F4950>, app=<Flask 'cloud_app'>, services=Clou... None, 'profile_id': 3, 'created_at': '2026-12-07T00:17:21.836518+00:00'}, node='f30df7c9-2d85-4260-9904-94da902a8ede')
+
+    def test_a_sample_replay_never_reports_a_scan(typed_cloud):
+        client = signed_in(typed_cloud.app)
+        post_json(client, "/monitor/start", {"source_type": "csv", "speed": "fast", "persist": "all"})
+>       data = monitor_until(client, lambda data: data["session"]["totals"]["flows"] >= 40)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_release_0_9.py:281: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+tests\cloud_support.py:122: in monitor_until
+    return wait_for(check, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+predicate = <function monitor_until.<locals>.check at 0x00000159D4966770>
+timeout = 15.0, interval = 0.05
+
+    def wait_for(predicate, timeout=10.0, interval=0.05):
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            value = predicate()
+            if value:
+                return value
+            time.sleep(interval)
+>       raise AssertionError("condition not reached in time")
+E       AssertionError: condition not reached in time
+
+tests\cloud_support.py:114: AssertionError
+============================== warnings summary ===============================
+tests/test_cloud_app.py: 102 warnings
+  C:\Users\sanmi\AlgoGuard\venv\Lib\site-packages\sklearn\utils\parallel.py:144: UserWarning: `sklearn.utils.parallel.delayed` should be used with `sklearn.utils.parallel.Parallel` to make it possible to propagate the scikit-learn configuration of the current thread to the joblib workers.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_release_0_9.py::test_a_sample_replay_never_reports_a_scan
+1 failed, 1099 passed, 143 deselected, 102 warnings in 1257.01s (0:20:57)

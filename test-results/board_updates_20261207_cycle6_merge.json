@@ -1,0 +1,13 @@
+{
+  "applied": "2026-12-07 09:00",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "DEF-53", "action": "closed: release 0.9 merged into main as 548bb2e, CI run 47723966818 passed (Test Log row 16); Done"},
+    {"card": "DEF-54", "action": "closed: release 0.9 merged into main as 548bb2e and pushed (Test Log rows 13 to 15); Done"},
+    {"card": "DEF-52", "action": "status: fix released in 0.9.0, merged into main as 548bb2e and pushed, CI green; live re-test TC6-06 after the hosted pilot's migration; stays In Progress"},
+    {"card": "C6-REG-01", "action": "results: the offline lanes on main (row 13 test environment, row 14 Pass), GitHub's Download ZIP checked and set up (row 15), CI green (row 16); stays Done"},
+    {"card": "C6-LOG-01", "action": "rows 13 to 16 written on main; DEF-53 and DEF-54 closed; TC6-06 still to come; In Progress"},
+    {"card": "C5-DOC-02", "action": "completion report committed in cedca90 and pushed; acceptance still to come; stays in Review"},
+    {"card": "C5-LOG-01", "action": "Test Log v1.0 note and DEF-52 decision committed in cedca90 and pushed; stays in Review"}
+  ]
+}
