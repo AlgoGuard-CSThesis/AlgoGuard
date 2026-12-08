@@ -1,0 +1,30 @@
+{
+  "applied": "2026-12-08 20:10",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-DOC-01",
+      "action": "updated: test plan v1.1 (0.11.1, 0.11.2, TC8-10); stays Review"
+    },
+    {
+      "card": "C8-SYS-03",
+      "action": "created: TC8-10 tests Pass (row 18), DEF-56 fixed (row 20); In Progress"
+    },
+    {
+      "card": "DEF-56",
+      "action": "created: found by TC8-10 (row 18), fixed 035f545 (row 20); Review until CI on main"
+    },
+    {
+      "card": "C8-REG-01",
+      "action": "updated: 0.11.2 lanes on the branch Pass (rows 19, 21); In Progress until CI"
+    },
+    {
+      "card": "C8-LOG-01",
+      "action": "updated: rows 18-21, DEF-56 report and card; stays In Progress"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "updated: 0.11.2 on the branch; waits for TC8-10 on PC A; stays To Do"
+    }
+  ]
+}

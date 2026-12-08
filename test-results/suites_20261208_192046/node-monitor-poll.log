@@ -1,0 +1,210 @@
+$ node --test tests/monitor_poll.test.cjs tests/flash_messages.test.cjs tests/type_estimates.test.cjs tests/scan_feed.test.cjs tests/chatter_feed.test.cjs tests/csv_paste.test.cjs
+
+TAP version 13
+# Subtest: a flagged flow the chatter rule marked reads Home network chatter, the reason on hover
+ok 1 - a flagged flow the chatter rule marked reads Home network chatter, the reason on hover
+  ---
+  duration_ms: 2.8462
+  type: 'test'
+  ...
+# Subtest: no line without the rule's reason, or on a Normal verdict
+ok 2 - no line without the rule's reason, or on a Normal verdict
+  ---
+  duration_ms: 1.1381
+  type: 'test'
+  ...
+# Subtest: the feed puts the line under the score
+ok 3 - the feed puts the line under the score
+  ---
+  duration_ms: 0.2408
+  type: 'test'
+  ...
+# Subtest: a header line and a row of algoguard_biggest.csv fill every field by name
+ok 4 - a header line and a row of algoguard_biggest.csv fill every field by name
+  ---
+  duration_ms: 10.6959
+  type: 'test'
+  ...
+# Subtest: a row of algoguard_biggest.csv alone goes in form order, its label set aside
+ok 5 - a row of algoguard_biggest.csv alone goes in form order, its label set aside
+  ---
+  duration_ms: 6.9994
+  type: 'test'
+  ...
+# Subtest: a row of the UNSW-NB15 file alone is read by its 45 columns
+ok 6 - a row of the UNSW-NB15 file alone is read by its 45 columns
+  ---
+  duration_ms: 59.1576
+  type: 'test'
+  ...
+# Subtest: the UNSW-NB15 header and an attack row name its category
+ok 7 - the UNSW-NB15 header and an attack row name its category
+  ---
+  duration_ms: 54.5888
+  type: 'test'
+  ...
+# Subtest: exactly the form's number of values goes in form order with no label
+ok 8 - exactly the form's number of values goes in form order with no label
+  ---
+  duration_ms: 0.7963
+  type: 'test'
+  ...
+# Subtest: rows copied from Excel (tabs) and quoted values are read
+ok 9 - rows copied from Excel (tabs) and quoted values are read
+  ---
+  duration_ms: 1.4253
+  type: 'test'
+  ...
+# Subtest: a row of another length asks for the header line
+ok 10 - a row of another length asks for the header line
+  ---
+  duration_ms: 0.7052
+  type: 'test'
+  ...
+# Subtest: a header without a field the model needs fills nothing and names it
+ok 11 - a header without a field the model needs fills nothing and names it
+  ---
+  duration_ms: 0.6122
+  type: 'test'
+  ...
+# Subtest: only the first of several rows is used, and empty pastes are explained
+ok 12 - only the first of several rows is used, and empty pastes are explained
+  ---
+  duration_ms: 0.738
+  type: 'test'
+  ...
+# Subtest: the page wires the box to the fields without sending it with the form
+ok 13 - the page wires the box to the fields without sending it with the form
+  ---
+  duration_ms: 0.3726
+  type: 'test'
+  ...
+# Subtest: a success message closes eight seconds after the page opens, faded out by Bootstrap
+ok 14 - a success message closes eight seconds after the page opens, faded out by Bootstrap
+  ---
+  duration_ms: 3.4209
+  type: 'test'
+  ...
+# Subtest: pointing at a message holds it; it closes eight seconds after the pointer leaves
+ok 15 - pointing at a message holds it; it closes eight seconds after the pointer leaves
+  ---
+  duration_ms: 0.6558
+  type: 'test'
+  ...
+# Subtest: keyboard focus in a message holds it, even when the pointer passes over it
+ok 16 - keyboard focus in a message holds it, even when the pointer passes over it
+  ---
+  duration_ms: 0.6417
+  type: 'test'
+  ...
+# Subtest: each message keeps its own time
+ok 17 - each message keeps its own time
+  ---
+  duration_ms: 0.6391
+  type: 'test'
+  ...
+# Subtest: without Bootstrap a message is taken off the page instead
+ok 18 - without Bootstrap a message is taken off the page instead
+  ---
+  duration_ms: 1.3769
+  type: 'test'
+  ...
+# Subtest: a session restart clears old rows and resumes from the new event cursor
+ok 19 - a session restart clears old rows and resumes from the new event cursor
+  ---
+  duration_ms: 5.2887
+  type: 'test'
+  ...
+# Subtest: a new session with no events resets the cursor immediately
+ok 20 - a new session with no events resets the cursor immediately
+  ---
+  duration_ms: 0.9155
+  type: 'test'
+  ...
+# Subtest: a stopped session keeps polling so another tab can start a new session
+ok 21 - a stopped session keeps polling so another tab can start a new session
+  ---
+  duration_ms: 0.9761
+  type: 'test'
+  ...
+# Subtest: a delayed status response cannot undo a successful control action
+ok 22 - a delayed status response cannot undo a successful control action
+  ---
+  duration_ms: 1.4608
+  type: 'test'
+  ...
+# Subtest: a rejected control action preserves the current feed
+ok 23 - a rejected control action preserves the current feed
+  ---
+  duration_ms: 8.1859
+  type: 'test'
+  ...
+# Subtest: polling recovers automatically from a temporary network failure
+ok 24 - polling recovers automatically from a temporary network failure
+  ---
+  duration_ms: 1.8613
+  type: 'test'
+  ...
+# Subtest: polling recovers automatically from a temporary server failure
+ok 25 - polling recovers automatically from a temporary server failure
+  ---
+  duration_ms: 1.0445
+  type: 'test'
+  ...
+# Subtest: an expired login stops polling and keeps the login message visible
+ok 26 - an expired login stops polling and keeps the login message visible
+  ---
+  duration_ms: 0.8904
+  type: 'test'
+  ...
+# Subtest: a stalled status request times out and allows the next scheduled poll
+ok 27 - a stalled status request times out and allows the next scheduled poll
+  ---
+  duration_ms: 2.1737
+  type: 'test'
+  ...
+# Subtest: a stalled control request releases the controls and checks status without repeating POST
+ok 28 - a stalled control request releases the controls and checks status without repeating POST
+  ---
+  duration_ms: 2.418
+  type: 'test'
+  ...
+# Subtest: cloud mode updates the saved state of rows already in the feed
+ok 29 - cloud mode updates the saved state of rows already in the feed
+  ---
+  duration_ms: 1.0872
+  type: 'test'
+  ...
+# Subtest: a port scan reads Reconnaissance (port scan), with no estimate
+ok 30 - a port scan reads Reconnaissance (port scan), with no estimate
+  ---
+  duration_ms: 1.4425
+  type: 'test'
+  ...
+# Subtest: the type model's names keep their estimate, and an unclear one its closest guesses
+ok 31 - the type model's names keep their estimate, and an unclear one its closest guesses
+  ---
+  duration_ms: 1.1385
+  type: 'test'
+  ...
+# Subtest: every type is listed with its estimate, most likely first, closed until opened
+ok 32 - every type is listed with its estimate, most likely first, closed until opened
+  ---
+  duration_ms: 2.6671
+  type: 'test'
+  ...
+# Subtest: percentages are whole numbers; under half a percent reads <1%; a missing one is blank
+ok 33 - percentages are whole numbers; under half a percent reads <1%; a missing one is blank
+  ---
+  duration_ms: 0.7046
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 243.3022
