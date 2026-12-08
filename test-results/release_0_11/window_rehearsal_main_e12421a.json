@@ -1,0 +1,54 @@
+{
+ "update_pressed_at_seconds": [
+  2.3
+ ],
+ "updates_line_over_time": [
+  [
+   1.5,
+   "Checking GitHub..."
+  ],
+  [
+   2.3,
+   "0.10.0 available (you have 0.9.9): press Update"
+  ],
+  [
+   "reopened window was running",
+   true
+  ]
+ ],
+ "question": [
+  "AlgoGuard stops, 3 program files (23 KB) are updated, and your settings, data and Python environment are kept.\n\nUpdate to 0.10.0 now?"
+ ],
+ "log": [
+  "Checking which files changed...",
+  "Downloading 3 files from GitHub...",
+  "Installing the new files...",
+  "Updated to 0.10.0. The window reopens."
+ ],
+ "seconds_until_the_window_closed": 9.2,
+ "reopened_with": [
+  [
+   "C:\\Users\\sanmi\\AlgoGuard\\venv\\Scripts\\pythonw.exe",
+   "%SCRATCH%\\r011_rehearsal\\AlgoGuard\\algoguard_launcher.pyw"
+  ]
+ ],
+ "release_after": "0.10.0",
+ "files_differing_from_mains_zip": [],
+ "env_kept": "ALGOGUARD_PORT=5099\n",
+ "journal": {
+  "from": "0.9.9",
+  "to": "0.10.0",
+  "commit": "e12421a89ad2fbb9d733e24d38c7f8ccf27a58bb",
+  "replaced": [
+   "ALGOGUARD.cmd",
+   "algoguard_launcher.pyw",
+   "app_version.py"
+  ],
+  "added": [],
+  "removed": [],
+  "packages": false,
+  "state": "done"
+ },
+ "lock_left": false,
+ "manifest_files": 327
+}
