@@ -58,4 +58,4 @@ jobs:
         run: .\venv\Scripts\python.exe -m pytest -q
 
       - name: Browser polling and message tests
-        run: node --test tests/monitor_poll.test.cjs tests/flash_messages.test.cjs tests/type_estimates.test.cjs tests/scan_feed.test.cjs
+        run: node --test tests/monitor_poll.test.cjs tests/flash_messages.test.cjs tests/type_estimates.test.cjs tests/scan_feed.test.cjs tests/chatter_feed.test.cjs

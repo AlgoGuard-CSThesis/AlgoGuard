@@ -236,6 +236,20 @@ def test_all_mode_persists_every_flow(fast_monitor, replay_dataset):
     assert totals["alerts"] == totals["attacks"]
 
 
+def test_a_sample_replay_never_marks_chatter(fast_monitor, replay_dataset, monkeypatch):
+    """Release 0.10: the sample replay's addresses are made up, so the chatter rule is not asked
+    at all; here it would call every flow chatter."""
+    monkeypatch.setattr(monitor, "score_rows", lambda pipeline, rows, columns: (
+        [(1, 0.91, 0.91)] * len(rows), 1.0))
+    monkeypatch.setattr(monitor, "chatter_reason", lambda *args, **kwargs: "a group address")
+    start(persist="none")
+    assert wait_for(lambda: monitor.get_status()["session"]["totals"]["flows"] > 5)
+    monitor.stop_session()
+    events = monitor.get_status()["events"]
+    assert events and all(event["prediction"] == "Attack" for event in events)
+    assert all(event["chatter"] is None for event in events)
+
+
 @pytest.mark.parametrize(
     ("field", "value"),
     [("dur", None), ("sbytes", "not-a-number"), ("dbytes", float("inf")),

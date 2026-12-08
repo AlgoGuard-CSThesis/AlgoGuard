@@ -37,6 +37,7 @@ from services.attack_types import (
     UNAVAILABLE,
     load_type_part,
 )
+from services.home_chatter import chatter_reason, mark_chatter
 from services.inference_worker import LiveScorer
 from services.network_side import (
     REPLAY_PC,
@@ -45,6 +46,7 @@ from services.network_side import (
     place,
     remote_address,
     this_pc_addresses,
+    this_pc_networks,
 )
 from services.scan_detector import SCAN_POLICY, PortScanDetector, mark_scan
 from services.scoring_service import score_batch
@@ -66,6 +68,7 @@ _SCORE_SUPPORT = {}  # project URL -> (supported, monotonic time of the check)
 _TYPE_SUPPORT = {}  # the same for the release 0.7 attack-type columns
 _DIRECTION_SUPPORT = {}  # the same for the release 0.8 direction column
 _SCAN_SUPPORT = {}  # the same for the release 0.9 port-scan type
+_CHATTER_SUPPORT = {}  # the same for the release 0.10 chatter filter on incidents
 
 
 def _utc_iso():
@@ -143,6 +146,21 @@ def port_scan_supported(repo):
     except RepositoryError:
         return False
     _SCAN_SUPPORT[repo.base_url] = (supported, now)
+    return supported
+
+
+def chatter_supported(repo):
+    """Whether the Alerts page may split chatter from the other incidents (release 0.10), cached
+    like the port-scan check. Nothing is uploaded differently either way."""
+    known = _CHATTER_SUPPORT.get(repo.base_url)
+    now = time.monotonic()
+    if known and (known[0] or now - known[1] < SCORE_SUPPORT_RECHECK_SECONDS):
+        return known[0]
+    try:
+        supported = repo.home_chatter_supported()
+    except RepositoryError:
+        return False
+    _CHATTER_SUPPORT[repo.base_url] = (supported, now)
     return supported
 
 
@@ -779,6 +797,14 @@ class CloudMonitor:
                     if hit is not None:
                         result = mark_scan(result, hit)
                         prediction = "Attack"
+                    elif prediction == "Attack" and not replay_pc:
+                        # Release 0.10: home-network chatter the model flagged shows at Low.
+                        result = mark_chatter(result, chatter_reason(
+                            event_data.get("source_ip"), event_data.get("destination_ip"),
+                            event_data.get("protocol"), event_data.get("destination_port"),
+                            networks=this_pc_networks(), broadcasts=broadcast_addresses()),
+                            event_data.get("source_ip"), event_data.get("destination_ip"),
+                            event_data.get("destination_port"))
                     local = frozenset({replay_pc}) if replay_pc else this_pc_addresses()
                     way = direction(event_data.get("source_ip"),
                                     event_data.get("destination_ip"), local)
@@ -854,6 +880,7 @@ class CloudMonitor:
                 TYPE_SCORES: result.get(TYPE_SCORES),  # release 0.8.4: shown here, not uploaded
                 "found_by": result.get("found_by"),  # release 0.9: "port_scan" for a scan
                 "scan_ports": result.get("scan_ports"),
+                "chatter": result.get("chatter"),  # release 0.10: why a flow is chatter
                 "latency_ms": result["latency_ms"],
                 "detection_lag_ms": round(lag_ms, 1) if lag_ms is not None else None,
                 "actual": actual,

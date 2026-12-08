@@ -443,6 +443,17 @@ class CloudRepository:
                 return False
             raise
 
+    def home_chatter_supported(self) -> bool:
+        """Whether the database can split chatter from the other alerts (the release 0.10
+        migration). A database without it has no such function and refuses ``p_chatter``, so the
+        client leaves the filter out there and the pages stay as release 0.9 showed them."""
+        try:
+            return self.rpc("home_chatter_supported", {}) is True
+        except RepositoryError as error:
+            if error.category in ("not_found", "validation"):
+                return False
+            raise
+
     @staticmethod
     def _rows(data) -> list[dict]:
         if not isinstance(data, list) or not all(isinstance(row, dict) for row in data):
@@ -468,8 +479,12 @@ class CloudRepository:
             "p_limit": limit, "p_offset": offset}))
 
     def alert_incidents(self, node_id: UUID | None, date_from=None, date_to=None, status=None,
-                        attack_type=None, direction=None, limit=50, offset=0):
-        """Alerts grouped per address into incidents split by quiet gaps (release 0.8)."""
+                        attack_type=None, direction=None, limit=50, offset=0, chatter=None):
+        """Alerts grouped per address into incidents split by quiet gaps (release 0.8).
+
+        ``chatter`` (release 0.10): None = every alert, False = no chatter, True = chatter only.
+        None sends no filter at all, so a database without the 0.10 update still answers.
+        """
         if (
             (node_id is not None and not isinstance(node_id, UUID))
             or any(value is not None and not _TIMESTAMP.fullmatch(str(value))
@@ -480,27 +495,36 @@ class CloudRepository:
             or direction not in (None, "incoming", "outgoing")
             or type(limit) is not int or not 1 <= limit <= 100
             or type(offset) is not int or not 0 <= offset <= 1_000_000
+            or not (chatter is None or isinstance(chatter, bool))
         ):
             raise RepositoryError("validation")
-        return self._rows(self.rpc("alert_incidents", {
+        body = {
             "p_node_id": None if node_id is None else str(node_id), "p_from": date_from,
             "p_to": date_to, "p_status": status, "p_type": attack_type,
-            "p_direction": direction, "p_limit": limit, "p_offset": offset}))
+            "p_direction": direction, "p_limit": limit, "p_offset": offset}
+        if chatter is not None:
+            body["p_chatter"] = chatter
+        return self._rows(self.rpc("alert_incidents", body))
 
     def set_incident_status(self, address: str, direction: str, first: str, last: str,
-                            status: str) -> int:
-        """Review every alert of one incident on this installation; how many changed."""
+                            status: str, chatter=None) -> int:
+        """Review every alert of one incident on this installation; how many changed.
+        ``chatter`` chooses which alerts change, as for alert_incidents."""
         parsed = parse_address(address)
         if (
             parsed is None or direction not in ("incoming", "outgoing")
             or not all(isinstance(value, str) and _TIMESTAMP.fullmatch(value)
                        for value in (first, last))
             or first > last or not isinstance(status, str)
+            or not (chatter is None or isinstance(chatter, bool))
         ):
             raise RepositoryError("validation")
-        changed = self.rpc("set_incident_status", {
+        body: dict[str, object] = {
             "p_node_id": str(self.context.node_id), "p_address": str(parsed),
-            "p_direction": direction, "p_first": first, "p_last": last, "p_status": status})
+            "p_direction": direction, "p_first": first, "p_last": last, "p_status": status}
+        if chatter is not None:
+            body["p_chatter"] = chatter
+        changed = self.rpc("set_incident_status", body)
         if type(changed) is not int or changed < 0:
             raise RepositoryError("protocol")
         return changed

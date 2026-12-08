@@ -1439,6 +1439,55 @@ code {
     gap: 0.35rem;
 }
 
+/* Release 0.10: home-network chatter, folded after the other alerts. */
+.chatter-row > td {
+    padding: 0;
+}
+
+.chatter-group > summary {
+    display: block;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.chatter-group > summary:hover,
+.chatter-group > summary:focus {
+    color: var(--text);
+    background: rgba(34, 211, 238, 0.05);
+}
+
+.chatter-group > summary::before {
+    content: "\25B8";
+    display: inline-block;
+    width: 1rem;
+    transition: transform 0.15s ease;
+}
+
+.chatter-group[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.chatter-group > summary small {
+    display: block;
+    margin: 0.2rem 0 0 1rem;
+}
+
+.chatter-group[open] > summary {
+    border-bottom: 1px solid var(--line);
+}
+
+.chatter-more {
+    margin: 0.5rem 1rem;
+}
+
+.feed-chatter {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+}
+
 .filter-grid.filter-grid-addresses {
     grid-template-columns: minmax(220px, 1.6fr) repeat(2, minmax(150px, 0.8fr)) auto;
 }

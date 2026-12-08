@@ -1,0 +1,14 @@
+$ C:\Users\sanmi\AlgoGuard-0.10\venv\Scripts\python.exe -m pytest -q -m integration
+
+...............................................s...s.................... [ 48%]
+....................s....s.............................................. [ 96%]
+......                                                                   [100%]
+============================== warnings summary ===============================
+tests/integration/test_legacy_transfer.py: 2067 warnings
+tests/integration/test_model_recovery.py: 10 warnings
+  C:\Users\sanmi\AlgoGuard-0.10\venv\Lib\site-packages\joblib\numpy_pickle.py:207: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    array.shape = self.shape
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+146 passed, 4 skipped, 1161 deselected, 2077 warnings in 896.47s (0:14:56)

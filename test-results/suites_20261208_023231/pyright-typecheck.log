@@ -1,0 +1,13 @@
+$ npm run typecheck
+
+
+> typecheck
+> pyright
+
+c:\Users\sanmi\AlgoGuard-0.10\cloud_repository.py
+  c:\Users\sanmi\AlgoGuard-0.10\cloud_repository.py:526:13 - error: Argument of type "bool" cannot be assigned to parameter "value" of type "str" in function "__setitem__"
+  Â Â "bool" is not assignable to "str" (reportArgumentType)
+c:\Users\sanmi\AlgoGuard-0.10\tests\test_release_0_10.py
+  c:\Users\sanmi\AlgoGuard-0.10\tests\test_release_0_10.py:486:24 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+  c:\Users\sanmi\AlgoGuard-0.10\tests\test_release_0_10.py:488:16 - error: Object of type "None" is not subscriptable (reportOptionalSubscript)
+3 errors, 0 warnings, 0 informations

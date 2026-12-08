@@ -40,8 +40,9 @@ from services.database_service import (
     utc_now,
 )
 from services.deployment_service import DeploymentError, load_active_artifact
+from services.home_chatter import chatter_reason, mark_chatter
 from services.inference_worker import LiveScorer
-from services.network_side import broadcast_addresses
+from services.network_side import broadcast_addresses, this_pc_networks
 from services.scan_detector import PortScanDetector, mark_scan
 
 # classify_rows stays importable from here for the cycle-1 lag harness and older callers.
@@ -624,6 +625,15 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
                 if hit is not None:
                     result = mark_scan(result, hit)
                     prediction = "Attack"
+                elif prediction == "Attack" and source_type != "csv":
+                    # Release 0.10: home-network chatter the model flagged shows at Low. The
+                    # sample replay's addresses are made up, so it is not asked.
+                    result = mark_chatter(result, chatter_reason(
+                        event_data.get("source_ip"), event_data.get("destination_ip"),
+                        event_data.get("protocol"), event_data.get("destination_port"),
+                        networks=this_pc_networks(), broadcasts=broadcast_addresses()),
+                        event_data.get("source_ip"), event_data.get("destination_ip"),
+                        event_data.get("destination_port"))
 
                 # Decide under the lock, write outside it, then record the outcome.
                 with _LOCK:
@@ -675,6 +685,7 @@ def _run_worker(session, stop_event, pause_event, cleanup, resources):
                             "attack_score_band": result["attack_score_band"],
                             "found_by": result.get("found_by"),
                             "scan_ports": result.get("scan_ports"),
+                            "chatter": result.get("chatter"),
                             "latency_ms": result["latency_ms"],
                             "detection_lag_ms": (
                                 round(detection_lag_ms, 1) if detection_lag_ms is not None else None

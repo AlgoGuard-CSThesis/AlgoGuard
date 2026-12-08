@@ -67,6 +67,12 @@ def _remote(traffic):
     return None
 
 
+def _is_chatter(alert):
+    """The release 0.10 marker the migration reads: severity Low and the chatter description."""
+    return (alert.get("severity_level") == "Low"
+            and str(alert.get("description") or "").startswith("Home network chatter:"))
+
+
 def _first_twenty(values):
     return sorted(values)[:20]
 
@@ -79,7 +85,7 @@ def _guesses_valid(guess_1, p1, guess_2, p2):
 
 
 def _type_matches_policy(prediction, port_scan=True):
-    """The database's check (20261127010000; with ``port_scan``, as 20261207010000 relaxes it):
+    """The database's check (20261127010000; with ``port_scan``, as 20261206010000 relaxes it):
     no type, a complete v1 type on an Attack, or the port-scan check's Reconnaissance on an
     Attack with the type model's two guesses complete or all empty."""
     values = [prediction.get(key) for key in TYPE_KEYS]
@@ -222,6 +228,8 @@ class FakeSupabase:
         self.directions = True
         # False imitates a database without the release 0.9 port-scan migration.
         self.port_scan = True
+        # False imitates a database without the release 0.10 home-network chatter migration.
+        self.home_chatter = True
         self.access_ttl = 3600
         self.calls = []
         self.logouts = []
@@ -550,6 +558,11 @@ class FakeSupabase:
             raise Refusal(404, "unknown function")
         return True
 
+    def _rpc_home_chatter_supported(self, body, profile):
+        if not self.home_chatter:
+            raise Refusal(404, "unknown function")
+        return True
+
     def _rpc_request_enrollment(self, body, profile):
         node_id = str(uuid.UUID(body["p_node_id"]))
         if self._node(node_id) is None:
@@ -695,6 +708,18 @@ class FakeSupabase:
         if not self.directions:
             raise Refusal(404, "unknown function")
 
+    def _chatter_filter(self, body):
+        """``p_chatter`` (20261207010000): absent or None = every alert. A database without the
+        migration has no function taking it, which PostgREST answers with 404."""
+        if "p_chatter" not in body:
+            return None
+        if not self.home_chatter:
+            raise Refusal(404, "unknown function")
+        chatter = body["p_chatter"]
+        if chatter is not None and not isinstance(chatter, bool):
+            raise Refusal(400, "invalid input syntax for type boolean")
+        return chatter
+
     def _flows(self, profile):
         """(traffic, prediction, alert or None) for every flow the profile may read."""
         traffic = {row["traffic_id"]: row for row in self._visible("network_traffic", profile)}
@@ -753,6 +778,7 @@ class FakeSupabase:
         date_from, date_to = body.get("p_from"), body.get("p_to")
         status, kind, way = body.get("p_status"), body.get("p_type"), body.get("p_direction")
         limit, offset = body.get("p_limit", 50), body.get("p_offset", 0)
+        chatter = self._chatter_filter(body)
         if (not isinstance(limit, int) or not 1 <= limit <= 100 or not isinstance(offset, int)
                 or not 0 <= offset <= 1_000_000
                 or any(value is not None and not _STAMP.fullmatch(str(value))
@@ -770,7 +796,8 @@ class FakeSupabase:
                     or (date_to is not None and alert["detected_at"] > date_to)
                     or (status is not None and alert["alert_status"] != status)
                     or (kind is not None and prediction.get("attack_type") != kind)
-                    or (way is not None and flow["direction"] != way)):
+                    or (way is not None and flow["direction"] != way)
+                    or (chatter is not None and _is_chatter(alert) != chatter)):
                 continue
             streams.setdefault((alert["node_id"], remote, flow["direction"]), []).append(
                 (alert, prediction, flow))
@@ -805,6 +832,7 @@ class FakeSupabase:
         self._require_directions()
         node, address, way = body.get("p_node_id"), body.get("p_address"), body.get("p_direction")
         first, last, status = body.get("p_first"), body.get("p_last"), body.get("p_status")
+        chatter = self._chatter_filter(body)
         if (status not in ("Open", "Acknowledged", "Resolved")
                 or way not in ("incoming", "outgoing")
                 or not isinstance(address, str) or not 2 <= len(address) <= 64
@@ -819,7 +847,8 @@ class FakeSupabase:
                 if (alert is not None and alert["node_id"] == node
                         and flow.get("direction") == way and _remote(flow) == address
                         and first <= alert["detected_at"] <= last
-                        and alert["alert_status"] != status):
+                        and alert["alert_status"] != status
+                        and (chatter is None or _is_chatter(alert) == chatter)):
                     alert["alert_status"] = status
                     changed += 1
         return changed

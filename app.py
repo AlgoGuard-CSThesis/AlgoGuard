@@ -26,6 +26,7 @@ from services.database_service import (
     store_classified_flow,
     update_alert_status,
 )
+from services.home_chatter import is_chatter_alert
 from services.live_monitor_service import (
     LiveMonitorError,
     get_options,
@@ -641,8 +642,13 @@ def predict_api():
 
 @app.route("/alerts")
 def alert_history():
+    # Release 0.10: home-network chatter is folded after the other alerts, newest first in both.
+    alerts, chatter = [], []
+    for alert in list_alerts(limit=250):
+        is_chatter = is_chatter_alert(alert.get("severity_level"), alert.get("description"))
+        (chatter if is_chatter else alerts).append(alert)
     return render_template(
-        "alerts.html", alerts=list_alerts(limit=250), alert_statuses=ALERT_STATUSES
+        "alerts.html", alerts=alerts, chatter_alerts=chatter, alert_statuses=ALERT_STATUSES
     )
 
 

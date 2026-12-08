@@ -447,6 +447,19 @@
     }
     // End of the type estimates.
 
+    // Release 0.10: a flow the model flagged that is ordinary home-network chatter (a group or
+    // broadcast address, or DNS to a device on this network) reads "Home network chatter" under
+    // the score, with the reason on hover. Its alert is stored at Low; the verdict stays.
+    function chatterLine(event) {
+        if (!event.chatter || event.prediction !== "Attack") {
+            return null;
+        }
+        return {text: "Home network chatter",
+                title: "AlgoGuard's chatter rule: " + event.chatter
+                    + ". Its alert is stored at Low; the model's verdict and score are kept."};
+    }
+    // End of the chatter line.
+
     function addFeedRows(events) {
         if (!events.length) {
             return;
@@ -545,6 +558,14 @@
                         && event.attack_type_scores.length) {
                     scoreCell.appendChild(typeEstimates(event.attack_type_scores));
                 }
+            }
+            const chatter = chatterLine(event);
+            if (chatter) {
+                const chatterNote = document.createElement("small");
+                chatterNote.className = "feed-chatter";
+                chatterNote.textContent = chatter.text;
+                chatterNote.title = chatter.title;
+                scoreCell.appendChild(chatterNote);
             }
             row.appendChild(scoreCell);
 

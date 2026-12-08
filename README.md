@@ -343,6 +343,15 @@ The model judges each flow on its own, and a port scan is many short probes that
 - **Cloud.** The database takes the new policy after migration `20261206010000_port_scan_check.sql`. A computer facing a cloud without it sends the model's own type (or none), with the same Attack verdict and alert.
 - **Not covered.** Slower scans (fewer than 20 ports a minute) and sweeps of one port across many hosts. A sweep rule would fire on ordinary browsing (PC A reached 71 internet hosts on port 443 in one minute), so it needs its own evidence first.
 
+## Home Network Chatter
+
+The model flags some ordinary discovery and lookups on a home network: in test cycles 5 and 6, 9 of the 33 stored false alarms, and in one session a single device's broadcasts made 239 of 300. From release 0.10 both Live Monitors keep every such alert but show it at Low, labelled, and fold it after the other alerts (`services/home_chatter.py`):
+
+- **Rule.** A flow the model called Attack, and the port-scan check did not, is chatter when it goes to a **group address** (224.0.0.0/4 or ff00::/8: mDNS, SSDP, LLMNR), to a **broadcast address** (255.255.255.255 or the broadcast address of one of this PC's networks), or is **DNS** (port 53, TCP or UDP) **to a device on this PC's own network** (the router). The sample replay is not checked: its devices are made up.
+- **What it changes.** The alert's severity is **Low** and its description reads "Home network chatter: *source* to *destination:port*, *reason* (AlgoGuard's chatter rule)." The verdict, confidence, attack score and type stay as the model gave them, and a port scan stays a port scan. The Live Monitor shows "Home network chatter" under the score, with the reason on hover.
+- **Alerts page.** Grouped by address, the chatter incidents are folded into one row after the others on the first page ("Home network chatter: *n* alerts from *m* addresses"), which opens to them with their own review buttons; Acknowledge all and Resolve all on an incident never change that address's chatter, and the reverse. Each alert lists chatter in place at Low. In local mode the list shows the other alerts first and the chatter alerts in a folded group after them.
+- **Cloud.** Nothing new is uploaded: the database knows a chatter alert by its severity and description. The folded group needs migration `20261207010000_home_network_chatter.sql` (`alert_incidents` and `set_incident_status` take `p_chatter`); a computer facing a cloud without it shows the Alerts page as 0.9 did. Alerts stored before 0.10 are not changed.
+
 ## Directions, Addresses and Block
 
 Release 0.8 (`services/network_side.py`, `services/address_book.py`, `services/firewall.py`, migration `20261130010000_network_sides.sql`):

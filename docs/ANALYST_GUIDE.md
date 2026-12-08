@@ -287,6 +287,23 @@ minute. If you see a port-scan alert, find the device with that address (your ro
 connected devices helps) and follow the Reconnaissance advice above. A scanning app on your own
 phone (such as Fing) counts too.
 
+### Home network chatter (release 0.10)
+
+Devices on a home network keep announcing themselves and asking for each other: a printer or TV
+sends a message to every device ("broadcast") or to a group ("multicast", such as mDNS and SSDP),
+and this computer asks the router to look up website names (DNS). This is normal, but the model
+sometimes flags it: in our tests about a quarter of the false alarms, and once 239 of 300 alerts
+from a single chatty device.
+
+From release 0.10 AlgoGuard still records these alerts, but marks them: severity **Low** and a
+description such as "Home network chatter: 192.168.1.217 to 192.168.1.1:53, DNS to a device on
+your network (AlgoGuard's chatter rule)." The Live Monitor shows **Home network chatter** under
+the score; point at it to see why. Grouped by address, the Alerts page shows these after the other
+alerts, folded into one row ("Home network chatter: 12 alerts from 3 addresses"); click it to open
+them and review them with their own buttons. Nothing is hidden, and a port scan always stays a port
+scan. Look at the other alerts first. The folded row needs the cloud's 0.10 update; until your
+administrator applies it, the Alerts page looks as it did in 0.9.
+
 ## 8. Who is connecting (release 0.8)
 
 Release 0.8 answers three questions: who is connecting to this computer, what have they done, and
