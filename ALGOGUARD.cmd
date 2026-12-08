@@ -17,7 +17,7 @@ setlocal
 cd /d "%~dp0"
 title AlgoGuard
 REM Opened inside the zip, this file runs alone from a temporary folder (DEF-38).
-for %%f in (find_python.cmd algoguard_launcher.pyw launcher_core.py requirements.txt app.py) do if not exist "%%f" goto not_unzipped
+for %%f in (find_python.cmd algoguard_launcher.pyw launcher_core.py launcher_update.py requirements.txt app.py) do if not exist "%%f" goto not_unzipped
 set "PYTHON_URL=https://www.python.org/ftp/python/3.14.10/python-3.14.10-amd64.exe"
 set "PYTHON_SHA256=92480239264744fe0386a1bd8275786fefa126e3129e56a68e22b52c73329965"
 set "PYTHON_PAGE=https://www.python.org/downloads/release/python-31410/"

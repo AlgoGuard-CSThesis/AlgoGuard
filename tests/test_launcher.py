@@ -266,8 +266,9 @@ def test_the_window_builds_shows_five_checks_and_closes(folder, monkeypatch, tk_
     window.refresh()
     tk_root.update()
     assert list(window.status_labels) == [
-        "Python", "Packages", "Settings", "Npcap (live capture)", "AlgoGuard"]
-    assert set(window.buttons) == {"setup", "settings", "start", "stop", "open", "admin", "npcap"}
+        "Python", "Packages", "Settings", "Npcap (live capture)", "AlgoGuard", "Updates"]
+    assert set(window.buttons) == {"setup", "settings", "start", "stop", "open", "admin", "npcap",
+                                   "update"}
     assert str(window.buttons["start"]["state"]) == "disabled"
     # The progress bar shows only while Set up works; a full bar left behind looks stuck.
     assert window.progress.grid_info() == {}

@@ -129,6 +129,17 @@ Use Python 3.14.6, the version recorded in `requirements-model.lock`, or a later
 
 `python config.py` checks the settings without starting anything. `python app.py` serves the cloud application when `.env` holds `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; without them it refuses to start and says how to set it up. AlgoGuard listens on `127.0.0.1` with the debugger off; cloud mode refuses any other host.
 
+## Updating AlgoGuard
+
+From release 0.11 the AlgoGuard window checks GitHub each time it opens and shows the answer on its **Updates** line. When `main` holds a higher release number (`RELEASE` in `app_version.py`), **Update** asks once, then:
+
+- stops AlgoGuard if the window started it, and downloads only the program files that differ, each checked against GitHub's own fingerprint of that file (git's SHA-1) before anything is replaced;
+- keeps a copy of every file it replaces or removes in `backups/update-<release>/old`, moves the new files in, and reinstalls the Python packages only when a `requirements` file changed;
+- never writes to the settings (`.env`), `.algoguard/`, `venv/`, `database/`, `captures/`, `uploads/`, `saved_models/` or `reports/`, and leaves `test-results/` and `research/` as they were downloaded;
+- reopens the window on the new files, and starts AlgoGuard again if it was running.
+
+If the computer stops in the middle of an update, the next window puts the previous files back and says so. Commits that keep the release number (test records, for example) are not offered. A git clone is updated with `git pull`, not by the window, and a packaged zip (one with a `BUILD` file) is replaced by downloading AlgoGuard from GitHub once. Installations of 0.10 or older have no Update button: download AlgoGuard from GitHub once more ([analyst guide](docs/ANALYST_GUIDE.md), section 11) and later releases come through the window.
+
 ## Cloud Mode
 
 Only the project URL and publishable key belong in an analyst `.env`; a secret or service key, a non-HTTPS remote URL, or a non-loopback `ALGOGUARD_HOST` is refused at startup. Maintainer credentials live in `.env.maintainer` and are read only by maintainer tools.
@@ -364,6 +375,8 @@ Release 0.8 (`services/network_side.py`, `services/address_book.py`, `services/f
 ## Manual Prediction
 
 The Prediction page builds its fields from the active artifact's saved feature schema. A prediction stores Normal or Attack, confidence, the attack probability with its band and band-policy version, model name, timestamp, latency, and alert status. Confidence belongs to the verdict (a confident Normal has a high confidence and a Low attack score); the attack score is always the Attack class's probability. Attack creates an alert and audit events; Normal does not create an attack alert. The same path is available as JSON at `POST /predict` for an authenticated session.
+
+**Paste a CSV row** (release 0.11), above the fields, fills every field from one pasted row: with its header line (columns are matched by name, in any order, and extra columns are ignored), or a bare row of an `algoguard_*.csv` file or of UNSW-NB15's training or testing file (matched by their own column order). Rows copied from Excel (tab-separated) work as well. The fill happens in the browser and sends nothing; when the file labels the row, the note says so (for example "The file labels this row Attack (Exploits)") for comparison with the verdict. **Run Prediction** then checks the values exactly as typed ones.
 
 The prediction and monitor-start APIs require a JSON object and the
 `Content-Type: application/json` header. Malformed JSON, arrays, and scalar values

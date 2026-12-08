@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-08 14:15",
+  "package": {
+    "build": "0.11.0+dd079db",
+    "files": 93,
+    "zip_kib": 1609
+  },
+  "setup": {
+    "exit": 0,
+    "seconds": 218,
+    "settings_ok": true,
+    "npcap_note": false
+  },
+  "model": {
+    "manifest_id": 1006,
+    "bytes": 33486053,
+    "real_model": true,
+    "download_seconds": 0.4
+  },
+  "first_start_seconds": 27.9,
+  "enrollment": {
+    "awaiting_before_approval": true,
+    "approved_without_restart": true
+  },
+  "manual_prediction": {
+    "prediction": "Normal",
+    "attack_score_band": "Low",
+    "synced": true,
+    "synced_seconds_after_approval": 26.3
+  },
+  "csv_replay": {
+    "state": "stopped",
+    "flows": 512,
+    "persisted": 300,
+    "synced": 300,
+    "dropped": 212,
+    "rejected": 0,
+    "cloud_events": 300,
+    "cloud_unique": 300,
+    "attack": 373,
+    "score_bands_seen": [
+      "High",
+      "Low",
+      "Medium",
+      "Very high"
+    ],
+    "seconds": 5.0
+  },
+  "pcap_replay": {
+    "state": "completed",
+    "flows": 11,
+    "persisted": 11,
+    "synced": 11,
+    "dropped": 0,
+    "rejected": 0,
+    "cloud_events": 11,
+    "cloud_unique": 11,
+    "attack": 3,
+    "score_bands_seen": [
+      "High",
+      "Low",
+      "Medium",
+      "Very high"
+    ],
+    "seconds": 1.9
+  },
+  "live_capture": {
+    "state": "stopped",
+    "flows": 51,
+    "persisted": 51,
+    "synced": 51,
+    "dropped": 0,
+    "rejected": 0,
+    "cloud_events": 51,
+    "cloud_unique": 51,
+    "attack": 3,
+    "score_bands_seen": [
+      "High",
+      "Low",
+      "Medium",
+      "Very high"
+    ],
+    "seconds": 41.5,
+    "packets": {
+      "active_flows": 44,
+      "dropped": 0,
+      "excluded": 0,
+      "excluded_cloud": 0,
+      "flows": 51,
+      "packets": 1227
+    }
+  },
+  "restart_seconds": 3.0,
+  "restart": {
+    "login_required": true,
+    "cache_reused": true
+  },
+  "outage": {
+    "state": "stopped",
+    "flows": 77,
+    "persisted": 77,
+    "synced": 77,
+    "dropped": 0,
+    "rejected": 0,
+    "cloud_events": 77,
+    "cloud_unique": 77,
+    "attack": 55,
+    "score_bands_seen": [
+      "High",
+      "Low",
+      "Medium",
+      "Very high"
+    ],
+    "seconds": 45.3,
+    "pending_during_outage": 51,
+    "upload_state_during_outage": "retrying",
+    "synced_within_seconds_of_reconnect": 14.4
+  },
+  "direct_requests": {
+    "rows_of_other_installations_visible": {
+      "ingest_event": 0,
+      "capture_session": 0,
+      "alert": 0
+    },
+    "other_installation_event_by_id": 0,
+    "create_administrator_status": 403,
+    "self_promote_status": 403,
+    "self_approve_on_other_installation_status": 403
+  },
+  "node_id_edit": {
+    "awaiting_approval": true,
+    "monitor_refused": true
+  },
+  "secret_key_in_env": {
+    "config_exit": 2,
+    "app_exit": 1,
+    "traceback": false
+  },
+  "secrets_scan": {
+    "files_scanned": 154,
+    "found": []
+  },
+  "no_training_files": true,
+  "environment": {
+    "windows": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 12,
+    "ram_gib": 15.7,
+    "python": "Python 3.14.6",
+    "npcap": "1.10.6"
+  }
+}

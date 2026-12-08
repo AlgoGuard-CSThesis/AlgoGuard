@@ -159,6 +159,13 @@ record's status at that moment, usually **Pending upload**, and does not refresh
 Dashboard's upload counters and the Alerts page show when it is **Synced**, normally within
 seconds.
 
+To try a row from a CSV file (release 0.11), copy it, with the header line above it if you can,
+paste it into **Paste a CSV row** above the fields and press **Fill the fields**. A row of the
+sample `algoguard_*.csv` files or of UNSW-NB15 also works on its own, and rows copied from Excel
+work too. The note beside the button says how many fields were filled and, when the file says
+it, whether the row is Normal or an attack, so you can compare that with AlgoGuard's verdict.
+Then press **Run Prediction**.
+
 ## 6. Where your records are
 
 Every stored record first goes into a queue on this computer and is then uploaded to the cloud
@@ -431,14 +438,31 @@ Administrators also see:
 | `AlgoGuard did not block ...` | The message gives the reason: the address is this computer, your router or a DNS server, the cloud, a made-up replay address, or was never seen in live capture. |
 | The browser did not open AlgoGuard after **Start** | Open your browser yourself and go to `http://127.0.0.1:5000`; the window's AlgoGuard line shows the address. A Windows account whose browser has never been used may open nothing until the browser is set up once. |
 | `Address already in use` / port 5000 busy | Another AlgoGuard is already running; close it. Or set `ALGOGUARD_PORT=5001` in `.env` and open `http://127.0.0.1:5001`. |
+| Updates says `Not checked: no answer from GitHub` | The computer is offline, or GitHub did not answer. AlgoGuard works as before; close and open the window later to check again. |
+| Updates says `Not checked: GitHub is busy` | GitHub limits how often one internet address may ask. The window asks again the next time it opens; wait an hour. |
+| Updates says `This copy is an AlgoGuard package` | This folder came from a zip handed out before AlgoGuard moved to GitHub. Download AlgoGuard from GitHub once (section 11); updates then come through the window. |
+| `Close AlgoGuard first, then press Update.` | AlgoGuard is running from another window or from `START_ALGOGUARD.cmd`. Close it, then press **Update**. |
+| An update says nothing was changed, or that the previous version was put back | The download failed a check, a file was in use, or the packages could not be installed. Check the internet connection and press **Update** again. |
+| `The last update did not finish, so AlgoGuard was put back to ...` | The computer stopped during an update and the previous files were restored. If the message also says so, press **Set up** first; then press **Update** again. |
+| `This update needs Python ... or later` | Download AlgoGuard from GitHub once (section 11): its `ALGOGUARD.cmd` installs the Python it needs. Nothing was changed. |
 
 ## 11. Updating and removing AlgoGuard
 
-**Update:** close AlgoGuard and download the current version from GitHub (**Code**, then
-**Download ZIP**, as in section 2). Unzip it somewhere new, then copy everything inside its
-`AlgoGuard-main` folder into your AlgoGuard folder (replace files when asked). Double-click
-`ALGOGUARD.cmd` and press **Set up** again (or run `SETUP_ALGOGUARD.cmd`). Your settings, the
-`.algoguard` folder and any records waiting to upload are kept, so the computer stays approved.
+**Update (from release 0.11):** each time the AlgoGuard window opens, its **Updates** line says
+whether GitHub has a newer AlgoGuard. When it says "... available (you have ...): press Update",
+press **Update** and answer **Yes**. The window stops AlgoGuard, downloads only the files that
+changed, checks each one, swaps them in and reopens; if AlgoGuard was running it starts again.
+It takes a few minutes when AlgoGuard's Python packages change too. Your settings, the
+`.algoguard` folder, records waiting to upload and the Python environment are kept, so the
+computer stays approved. A copy of the replaced files stays in the `backups` folder until the
+next update.
+
+**Update from 0.10 or older** (the window has no Updates line): close AlgoGuard and download the
+current version from GitHub (**Code**, then **Download ZIP**, as in section 2). Unzip it
+somewhere new, then copy everything inside its `AlgoGuard-main` folder into your AlgoGuard
+folder (replace files when asked). Double-click `ALGOGUARD.cmd` and press **Set up** again (or
+run `SETUP_ALGOGUARD.cmd`). Your settings, the `.algoguard` folder and any records waiting to
+upload are kept, so the computer stays approved. After that, updates come through the window.
 Installing into a new folder instead counts as a new computer: you enter the two settings again
 and your administrator approves it again.
 

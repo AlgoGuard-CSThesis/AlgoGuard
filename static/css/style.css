@@ -1592,3 +1592,30 @@ body {
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
+
+/* Release 0.11: Manual Prediction's CSV paste box. */
+.csv-paste {
+    margin-bottom: 1rem;
+}
+
+.csv-paste-box {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 0.82rem;
+    resize: vertical;
+}
+
+.csv-paste-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.csv-paste-note {
+    margin-top: 0;
+}
+
+.csv-paste-note.problem {
+    color: var(--amber);
+}

@@ -1,0 +1,24 @@
+$ C:\Users\sanmi\AlgoGuard-0.11\venv\Scripts\python.exe -m pytest -q -m integration
+
+...............................................s...s.................... [ 48%]
+....................s....s.............................................. [ 96%]
+......                                                                   [100%]
+============================== warnings summary ===============================
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_model_recovery.py::test_a_running_capture_keeps_its_model_while_new_sessions_use_the_new_one
+tests/integration/test_two_node_acceptance.py::test_two_independent_nodes_download_and_write_concurrently
+  C:\Users\sanmi\AlgoGuard-0.11\venv\Lib\site-packages\joblib\numpy_pickle.py:207: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    array.shape = self.shape
+
+tests/integration/test_two_node_acceptance.py: 1523 warnings
+  C:\Users\sanmi\AlgoGuard-0.11\venv\Lib\site-packages\sklearn\utils\parallel.py:144: UserWarning: `sklearn.utils.parallel.delayed` should be used with `sklearn.utils.parallel.Parallel` to make it possible to propagate the scikit-learn configuration of the current thread to the joblib workers.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+146 passed, 4 skipped, 1226 deselected, 1531 warnings in 1069.04s (0:17:49)

@@ -4,8 +4,9 @@
 
 Visits every page as an analyst and as an administrator in headless Microsoft Edge, at a
 desktop width (1366 px) and a phone width (390 px). Starts each traffic source from the Live
-Monitor, submits a manual prediction, creates a report from alerts, previews retention and
-creates an account; as the analyst it also checks that a success message fades (release 0.8.2).
+Monitor, fills Manual Prediction from a pasted CSV row (release 0.11) and submits it, creates a
+report from alerts, previews retention and creates an account; as the analyst it also checks
+that a success message fades (release 0.8.2).
 Records console errors, page errors, failed requests, error responses that were not expected,
 and pages wider than the screen, and saves a screenshot of every page. Prints a JSON summary.
 It imports nothing from AlgoGuard.
@@ -29,7 +30,7 @@ def main():
     settings = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     base, output = settings["base"], Path(settings["output"])
     output.mkdir(parents=True, exist_ok=True)
-    pages, problems, sessions, fades = [], [], [], []
+    pages, problems, sessions, fades, pastes = [], [], [], [], []
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel="msedge", headless=True)
@@ -63,6 +64,15 @@ def main():
 
                 if role == "analyst":
                     visit("/simulation", "predict")
+                    # Release 0.11: one pasted CSV row fills every field, under the page's CSP.
+                    page.fill("#csvPaste", settings["csv_paste"])
+                    page.click("#csvPasteFill")
+                    pastes.append({"viewport": viewport,
+                                   "note": page.inner_text("#csvPasteNote"),
+                                   "fields": page.eval_on_selector_all(
+                                       ".simulation-form .form-grid input",
+                                       "inputs => inputs.map(input => [input.name, input.value])")})
+                    record(page, viewport, role, "predict-csv-pasted", None, output, pages)
                     page.click("form.simulation-form button[type=submit]")
                     page.wait_for_load_state("load")
                     record(page, viewport, role, "predict-result", None, output, pages)
@@ -128,7 +138,7 @@ def main():
                 context.close()
         browser.close()
     print(json.dumps({"pages": pages, "problems": problems, "sessions": sessions,
-                      "fades": fades}))
+                      "fades": fades, "pastes": pastes}))
 
 
 def walk_addresses(page, visit):

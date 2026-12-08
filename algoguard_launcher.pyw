@@ -1,11 +1,14 @@
 """AlgoGuard launcher window: set up, enter the settings, start and stop AlgoGuard.
 
 Opened by ALGOGUARD.cmd, with --set-up right after it installed Python. On a first run the window
-guides: it offers Set up, then opens Settings, then starts AlgoGuard. Standard library only; all
-logic is in launcher_core.py.
+guides: it offers Set up, then opens Settings, then starts AlgoGuard. When it opens it also asks
+GitHub for a newer release and offers Update (launcher_update.py); with --start (after an update)
+it starts AlgoGuard once ready. Standard library only; all logic is in launcher_core.py and
+launcher_update.py.
 """
 import os
 import queue
+import shutil
 import subprocess
 import sys
 import threading
@@ -16,6 +19,7 @@ from pathlib import Path
 from tkinter import messagebox, scrolledtext, ttk
 
 import launcher_core as core
+import launcher_update as updater  # not "update": the window has an update() method
 
 OK, NOT_OK = "#1f9d55", "#c0392b"
 # The heading spells the name as the pages do, "Guard" in teal. This teal is a little deeper than
@@ -33,12 +37,16 @@ def _spawn(command, folder):
 
 
 class LauncherWindow:
-    def __init__(self, root, folder, *, guide=False, set_up_now=False):
+    def __init__(self, root, folder, *, guide=False, set_up_now=False, check_updates=False,
+                 start_now=False):
         self.root, self.folder = root, Path(folder)
         self.process = None
         self.url = None
         self.busy = False
         self.guided = False  # True while a first run goes Set up -> Settings -> Start
+        self.updating = False  # from pressing Update until the update ends or is declined
+        self.restart_after = False  # AlgoGuard ran when the update began: start it again
+        self.update_status = updater.UpdateState("unchecked", "Checked when the window opens")
         self.messages = queue.Queue()
         root.title("AlgoGuard")
         root.resizable(False, False)
@@ -61,6 +69,10 @@ class LauncherWindow:
             label = tk.Label(frame, text="...", anchor="w", justify="left", wraplength=360)
             label.grid(row=row, column=1, columnspan=2, sticky="w")
             self.status_labels[name] = label
+        ttk.Label(frame, text="Updates").grid(row=6, column=0, sticky="w", padx=(0, 12))
+        self.status_labels["Updates"] = tk.Label(frame, text="...", anchor="w", justify="left",
+                                                 wraplength=360)
+        self.status_labels["Updates"].grid(row=6, column=1, columnspan=2, sticky="w")
         actions = ttk.Frame(frame)
         actions.grid(row=7, column=0, columnspan=3, sticky="w", pady=(12, 4))
         specs = [("setup", "Set up", self.set_up), ("settings", "Settings...", self.settings),
@@ -78,6 +90,8 @@ class LauncherWindow:
         self.buttons["npcap"] = tk.Button(
             extra, text="Install Npcap (for live capture)", command=self.install_npcap)
         self.buttons["npcap"].grid(row=0, column=1)
+        self.buttons["update"] = tk.Button(extra, text="Update", command=self.update)
+        self.buttons["update"].grid(row=0, column=2, padx=(6, 0))
         self.progress = ttk.Progressbar(frame, mode="indeterminate", length=520)
         self.progress.grid(row=9, column=0, columnspan=3, sticky="we")
         self.progress.grid_remove()  # shown only while Set up works
@@ -86,6 +100,10 @@ class LauncherWindow:
         self.log.grid(row=10, column=0, columnspan=3, pady=(8, 0))
         self.refresh()
         root.after(200, self.pump)
+        if check_updates:
+            self.check_for_updates()
+        if start_now:
+            root.after(500, self.start_when_ready)
         if guide:
             root.after(300, self.begin_guide, set_up_now)
 
@@ -125,6 +143,8 @@ class LauncherWindow:
         state = core.status(self.folder)
         for name, check in state.rows():
             self.status_labels[name].configure(text=check.text, fg=OK if check.ok else NOT_OK)
+        self.status_labels["Updates"].configure(text=self.update_status.text,
+                                                fg=OK if self.update_status.ok else NOT_OK)
         ours = self.process is not None and self.process.poll() is None
         ready = state.python.ok and state.packages.ok and state.settings.ok
         enabled = {
@@ -135,6 +155,7 @@ class LauncherWindow:
             "open": state.running.ok,
             "admin": not self.busy and not ours,
             "npcap": not state.npcap.ok and not self.busy,
+            "update": self.update_status.kind == "available" and not self.busy,
         }
         for key, on in enabled.items():
             self.buttons[key].configure(state="normal" if on else "disabled")
@@ -155,8 +176,9 @@ class LauncherWindow:
                     webbrowser.open(value)
                     self.refresh()
                 elif kind in ("done", "set_up_done"):
-                    self.busy = False
-                    self.show_progress(False)
+                    if not self.updating:  # AlgoGuard stopped for an update: still busy
+                        self.busy = False
+                        self.show_progress(False)
                     self.refresh()
                     if kind == "set_up_done" and self.guided:
                         if value:
@@ -165,6 +187,20 @@ class LauncherWindow:
                             self.guided = False
                 elif kind == "npcap_ready":
                     self.run_npcap_installer(value)
+                elif kind == "update_state":
+                    self.update_status = value
+                    self.refresh()
+                elif kind == "update_plan":
+                    self.offer_update(value)
+                elif kind == "update_failed":
+                    self.updating = self.busy = False
+                    self.show_progress(False)
+                    self.say(value)
+                    self.refresh()
+                elif kind == "updated":
+                    self.say(f"Updated to {value}. The window reopens.")
+                    if self.reopen():
+                        return  # this window is closing; nothing more to pump
         except queue.Empty:
             pass
         self.root.after(200, self.pump)
@@ -350,7 +386,151 @@ class LauncherWindow:
         elif time.monotonic() < deadline:
             self.root.after(3000, self.watch_npcap, deadline)
 
+    # -- updates (release 0.11) --------------------------------------------------------
+    def check_for_updates(self):
+        """When the window opens: undo a half-done update, then ask GitHub in the background."""
+        try:
+            message = updater.recover(self.folder)
+        except (OSError, ValueError, updater.UpdateError) as error:
+            message = f"An unfinished update could not be undone ({error})."
+        if message:
+            self.say(message)
+        self.update_status = updater.UpdateState("unchecked", "Checking GitHub...")
+        self.refresh()
+        threading.Thread(target=self._check, daemon=True).start()
+
+    def _check(self):
+        try:
+            state = updater.update_state(self.folder)
+        except (OSError, ValueError) as error:  # update_state reports its own; this is a guard
+            state = updater.UpdateState("unchecked", f"Not checked: {error}")
+        self.messages.put(("update_state", state))
+
+    def start_when_ready(self):
+        state = self.refresh()
+        if state.python.ok and state.packages.ok and state.settings.ok and not state.running.ok:
+            self.start()
+
+    def update(self):
+        state = self.refresh()
+        ours = self.process is not None and self.process.poll() is None
+        if state.running.ok and not ours:
+            self.say("Close AlgoGuard first, then press Update.")
+            return
+        release = self.update_status.release
+        if release is None:
+            return
+        self.updating = self.busy = True
+        self.show_progress(True)
+        self.refresh()
+        self.say("Checking which files changed...")
+        threading.Thread(target=self._plan_update, args=(release,), daemon=True).start()
+
+    def _plan_update(self, release):
+        try:
+            self.messages.put(("update_plan", updater.plan_update(self.folder, release)))
+        except updater.UpdateError as error:
+            self.messages.put(("update_failed", str(error)))
+
+    def offer_update(self, plan):
+        if not plan.changed and not plan.removed:
+            self.messages.put(("update_failed", "Every file already matches "
+                                                f"{plan.release.version}; nothing to download."))
+            return
+        if not messagebox.askyesno("AlgoGuard", updater.update_question(plan)):
+            self.messages.put(("update_failed", "Nothing was changed."))
+            return
+        self.restart_after = self.process is not None and self.process.poll() is None
+        if self.restart_after:
+            self.stop()
+            assert self.process is not None
+            try:
+                self.process.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                self.messages.put(("update_failed", "AlgoGuard did not stop, so nothing was "
+                                                    "changed. Press Stop, then Update."))
+                return
+        threading.Thread(target=self._run_update, args=(plan,), daemon=True).start()
+
+    def _pip(self):
+        process = _spawn(core.setup_steps(self.folder)[-1].command, self.folder)
+        for line in process.stdout:
+            self.messages.put(("log", line))
+        return process.wait() == 0
+
+    def _run_update(self, plan):
+        """On a worker thread. The lock is released before the outcome is reported, so a window
+        that reopens at once never meets its own lock."""
+        try:
+            updater.take_lock(self.folder)
+        except updater.UpdateError as error:
+            self.messages.put(("update_failed", str(error)))
+            return
+        try:
+            outcome = self._update_files(plan)
+        finally:
+            updater.release_lock(self.folder)
+        self.messages.put(outcome)
+
+    def _update_files(self, plan):
+        journal = None
+        try:
+            self.messages.put(("log", f"Downloading {len(plan.changed)} files from GitHub..."))
+            staging = updater.download(self.folder, plan)
+            minimum = updater.required_python(self.folder, staging)
+            if minimum and not updater.python_ok(minimum):
+                shutil.rmtree(staging, ignore_errors=True)
+                raise updater.UpdateError(f"This update needs Python {minimum} or later. "
+                                          "Download AlgoGuard from GitHub once; nothing was "
+                                          "changed.")
+            self.messages.put(("log", "Installing the new files..."))
+            journal = updater.apply_update(self.folder, plan, staging)
+            if plan.packages:
+                updater.mark_packages(journal)
+                self.messages.put(("log", "Updating AlgoGuard's Python packages (a few "
+                                          "minutes)..."))
+                if not self._pip():
+                    updater.roll_back(self.folder, journal)
+                    self.messages.put(("log", "Putting the previous packages back..."))
+                    self._pip()
+                    raise updater.UpdateError("The packages could not be updated, so the "
+                                              "previous version was put back. Check the "
+                                              "internet connection and press Update again.")
+            updater.finish_update(self.folder, plan, journal)
+            return ("updated", plan.release.version)
+        except updater.UpdateError as error:
+            return ("update_failed", str(error))
+        except (OSError, ValueError) as error:
+            if journal is not None:
+                try:
+                    updater.roll_back(self.folder, journal)
+                except (OSError, ValueError, updater.UpdateError):
+                    pass  # the next window's recover() tries again
+            return ("update_failed", f"The update stopped ({error}); the previous version was "
+                                     "kept.")
+
+    def reopen(self):
+        """Open a fresh window on the updated files, then close this one; False if Windows
+        would not open it (this window then stays, usable)."""
+        arguments = [sys.executable, str(Path(__file__).resolve())]
+        if self.restart_after:
+            arguments.append("--start")
+        try:
+            subprocess.Popen(arguments, cwd=str(self.folder))
+        except OSError as error:
+            self.updating = self.busy = False
+            self.show_progress(False)
+            self.say(f"Updated. Close this window and open ALGOGUARD.cmd again ({error}).")
+            self.refresh()
+            return False
+        self.root.destroy()
+        return True
+
     def close(self):
+        if self.updating and not messagebox.askyesno(
+                "AlgoGuard", "An update is running. If you close this window now, the update is "
+                             "undone the next time it opens.\n\nClose anyway?"):
+            return
         if self.process is not None and self.process.poll() is None:
             if not messagebox.askyesno(
                     "AlgoGuard", "AlgoGuard is running. Closing this window stops it.\n"
@@ -364,7 +544,8 @@ def main():
     core.own_taskbar_button()  # before the first window, so the taskbar shows the logo
     root = tk.Tk()
     LauncherWindow(root, Path(__file__).resolve().parent, guide=True,
-                   set_up_now="--set-up" in sys.argv[1:])
+                   set_up_now="--set-up" in sys.argv[1:], check_updates=True,
+                   start_now="--start" in sys.argv[1:])
     root.mainloop()
 
 

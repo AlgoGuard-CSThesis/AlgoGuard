@@ -219,6 +219,24 @@ a signed token or a real e-mail address, or if a packaged module imports one tha
 Give analysts the zip together with the project URL and publishable key, and create their
 accounts on the Accounts page. Bump `RELEASE` in `app_version.py` for a new release.
 
+**Updates (release 0.11).** Installations from GitHub's Download ZIP update themselves from the
+AlgoGuard window (`launcher_update.py`): it compares `RELEASE` on `main` with the folder's own,
+and offers **Update** only when `main`'s number is higher. So:
+
+- raise `RELEASE` in the commit that should reach analysts; a records-only push to `main`
+  (Test Log rows, evidence) keeps the number and offers nothing;
+- apply any cloud migration a release needs (`cloud_migrate.py`) before pushing it to `main`:
+  the window offers it within minutes of the push;
+- a release whose `launcher_core.PYTHON_MINIMUM` is raised cannot be installed by the window
+  on an older Python; the window tells analysts to download AlgoGuard once instead;
+- the window never writes where `launcher_update.PROTECTED` points (settings, `.algoguard/`,
+  `venv/`, data folders) and skips `test-results/` and `research/`. A file `main` tracks under a
+  protected folder other than its `.gitkeep` or `.gitignore` stops every analyst's update;
+  `tests/test_launcher_update.py` checks the current commit for that;
+- the window downloads through GitHub's API without an account (60 requests an hour per internet
+  address; a check costs one, an update two more), and reads `app_version.py` and each file from
+  `raw.githubusercontent.com`, pinned to the checked commit.
+
 **The logo.** `static/Algoguard_Logo.png` (512 x 512, transparent) is the logo in the pages'
 menu, on the sign-in page and in the browser tab. The launcher window uses two copies made from
 it, with the empty margin trimmed: `Algoguard_Logo.ico` (title bar and taskbar, 16 to 256 px) and

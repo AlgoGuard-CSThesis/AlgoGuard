@@ -11,8 +11,8 @@ A cloud app with an approved installation for an analyst and an administrator is
 127.0.0.1 and walked by ui_walk_driver.py. The walk passes only with no console or page
 errors, no failed or unexpected error responses, and no page wider than the screen; at 1366 px
 also with every table cell laid out as a cell and the Live Monitor's feed without a sideways
-scroll (release 0.8.3), and with a success message that stays while pointed at and then fades
-(release 0.8.2).
+scroll (release 0.8.3), with a success message that stays while pointed at and then fades
+(release 0.8.2), and with Manual Prediction filled from a pasted CSV row (release 0.11).
 """
 
 import json
@@ -61,6 +61,10 @@ def test_every_page_and_source_at_desktop_and_phone_widths(
                         "username": f"{cloud['prefix']}_ui_new",
                         "password": "Walk!Aa1" + uuid.uuid4().hex},
     }
+    sample = Path(config.__file__).resolve().parent / "datasets" / "algoguard_biggest.csv"
+    with sample.open(encoding="utf-8") as rows:
+        header, row = rows.readline().strip(), rows.readline().strip()
+    settings["csv_paste"] = f"{header}\n{row}"
     settings_file = tmp_path / "walk.json"
     settings_file.write_text(json.dumps(settings), encoding="utf-8")
     try:
@@ -80,7 +84,8 @@ def test_every_page_and_source_at_desktop_and_phone_widths(
         "pages_visited": len(result["pages"]),
         "distinct_pages": sorted({(item["role"], item["page"]) for item in result["pages"]}),
         "problems": result["problems"], "overflowing": overflowing,
-        "sessions": result["sessions"], "fades": result["fades"], "pages": result["pages"],
+        "sessions": result["sessions"], "fades": result["fades"], "pastes": result["pastes"],
+        "pages": result["pages"],
     }
     output.mkdir(parents=True, exist_ok=True)
     (output / "ui_walk.json").write_text(json.dumps(summary, indent=2, default=list) + "\n",
@@ -108,6 +113,13 @@ def test_every_page_and_source_at_desktop_and_phone_widths(
     assert len(result["fades"]) == 2 and all(
         item and item["held_while_pointed"] and item["gone_after_leaving"]
         for item in result["fades"]), result["fades"]
+    # Release 0.11: at both widths the pasted row filled every field with its own value.
+    pasted = dict(zip(header.split(","), row.split(",")))
+    assert len(result["pastes"]) == 2, result["pastes"]
+    for item in result["pastes"]:
+        assert item["note"].startswith("Filled ") and "labels this row Attack" in item["note"]
+        assert item["fields"] and all(pasted.get(name) == value
+                                      for name, value in item["fields"]), item
     for item in result["sessions"]:
         assert "error" not in item["state"].lower() and item["state"] != "not started", item
         if item["source"] != "live":

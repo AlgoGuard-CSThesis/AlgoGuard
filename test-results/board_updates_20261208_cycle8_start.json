@@ -1,0 +1,38 @@
+{
+  "applied": "2026-12-08 14:41",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-DOC-01",
+      "action": "created: test plan for cycle 8 (release 0.11); Review"
+    },
+    {
+      "card": "C8-UNT-01",
+      "action": "created: TC8-01, TC8-02, TC8-03 Pass; Done"
+    },
+    {
+      "card": "C8-INT-01",
+      "action": "created: TC8-04 Pass, TC8-06 Pass, integration lane on dd079db Pass; Done"
+    },
+    {
+      "card": "C8-SYS-01",
+      "action": "created: TC8-05 Pass (window, browser walk, real-window update); Done"
+    },
+    {
+      "card": "C8-SYS-02",
+      "action": "created: TC8-08 waits for the next release; To Do"
+    },
+    {
+      "card": "C8-REG-01",
+      "action": "created: TC8-07 Pass on dd079db; Done"
+    },
+    {
+      "card": "C8-LOG-01",
+      "action": "created: Test Log rows 1-9, no defects; In Progress"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "created: completion report; To Do"
+    }
+  ]
+}

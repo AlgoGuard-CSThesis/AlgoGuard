@@ -1,0 +1,39 @@
+{
+ "main": {
+  "release": "0.10.0",
+  "commit": "e12421a89ad2fbb9d733e24d38c7f8ccf27a58bb",
+  "zip_comment": "e12421a89ad2fbb9d733e24d38c7f8ccf27a58bb"
+ },
+ "1_main_zip_plans_no_change": [],
+ "1_files_in_list": 327,
+ "2_planned_after_two_edits": [
+  "ALGOGUARD.cmd",
+  "README.md"
+ ],
+ "2_downloads_equal_the_zip": {
+  "README.md": true,
+  "ALGOGUARD.cmd": true
+ },
+ "2_folder_left_as_edited_until_restored": {
+  "README.md": true,
+  "ALGOGUARD.cmd": true
+ },
+ "3_older": {
+  "zip_comment": "e04c530ed11326fd2b398e9cde74f2e28c94a9b8",
+  "release_before": "0.9.0",
+  "updates_row": "0.10.0 available (you have 0.9.0): press Update"
+ },
+ "3_plan": {
+  "changed": 27,
+  "download_bytes": 604312,
+  "removed": [],
+  "packages": false,
+  "question": "AlgoGuard stops, 27 program files (590 KB) are updated, and your settings, data and Python environment are kept.\n\nUpdate to 0.10.0 now?"
+ },
+ "3_release_after": "0.10.0",
+ "3_program_files_differing_from_main_zip": [],
+ "3_left_over_from_the_older_release_(no_manifest_yet)": [],
+ "3_own_files_kept": true,
+ "3_state_after": "Up to date (0.10.0)",
+ "3_plan_after": []
+}
