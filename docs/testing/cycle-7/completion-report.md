@@ -1,7 +1,7 @@
 # AlgoGuard test cycle 7: Test Completion Report (release 0.10, home-network chatter)
 
-Version 1.0 · 2026-12-08 · Status: **awaiting the Lead Architect's acceptance** · Plan:
-`test-plan.md` (v1.0, awaiting acceptance) · Log: `test-log.md` · Board: Testing Kanban, cards C7-*
+Version 1.0 · 2026-12-08 · Status: **accepted by the Lead Architect** (2026-12-08) · Plan:
+`test-plan.md` (v1.0, accepted 2026-12-08) · Log: `test-log.md` · Board: Testing Kanban, cards C7-*
 
 ## 1. Verdict
 
@@ -35,14 +35,14 @@ No defect was raised in this cycle. One lane run failed on work that was not yet
 
 | Card | Test cases | Result |
 |---|---|---|
-| C7-DOC-01 Test plan | plan v1.0 | Written. Awaiting the Lead Architect's acceptance |
+| C7-DOC-01 Test plan | plan v1.0 | Done; accepted by the Lead Architect on 2026-12-08 |
 | C7-UNT-01 Unit tests of the home-network chatter rule | TC7-01 | Pass (row 1): 36 tests of the rule (group addresses over IPv4 and IPv6, broadcasts, DNS to the router; 13 kinds of traffic that are not chatter; the marking keeps the verdict, confidence, score and type, never applies to a Normal verdict or over a port scan), 2 of this PC's networks |
 | C7-INT-01 Integration: chatter in the cloud | TC7-03 | Pass (rows 5, 11): the migration on the local stack (7 tests with the 0.8 and 0.9 integration tests); the hosted pilot's migration at the Lead Architect's word, with stored predictions and alerts unchanged and a 0.9 client's incidents the same before and after |
 | C7-SYS-01 Home-network chatter on replays and pages | TC7-02, TC7-04 | Pass (rows 2, 6): packet-file replays in cloud and local mode (chatter Low with the description, DNS to the internet and web sessions unchanged, a port scan stays a port scan, a sample replay never asks the rule); the folded row on the grouped Alerts page with its own reviews, 0.9's page without the cloud's update, local mode, the feed line; the browser walk, 83 pages, 0 problems |
 | C7-SYS-02 Home-network chatter on the pilot's alerts and a live session | TC7-06, TC7-07 | Pass (rows 3, 12): the measurement on the stored alerts; the live session on PC A |
 | C7-REG-01 Regression and compatibility | TC7-05 | Pass: every lane on 2a0537e (row 7) after one failed run on uncommitted work (row 4); on main 95513d8 the offline lanes (row 8), GitHub's ZIP (row 9) and CI (row 10) |
 | C7-LOG-01 Test Log and Defect Reports | - | Rows 1 to 12; no defect raised |
-| C7-DOC-02 This report | TC7-08 | This report |
+| C7-DOC-02 This report | TC7-08 | This report, accepted by the Lead Architect on 2026-12-08 |
 
 ## 3. Chatter in numbers
 
@@ -105,7 +105,7 @@ not counted as defects. The next defect number, DEF-56, was used in cycle 8.
 
 ## 8. Acceptance
 
-Awaiting the Lead Architect's acceptance. On acceptance, cycle 7's records close as version 1.0,
-tagged `test-cycle-7-v1.0`: the plan (v1.0), the Test Log (rows 1 to 12) and this report; no
-defect was raised. Release 0.10 is on main (95513d8) and switched on (the hosted pilot migrated,
+Accepted by the Lead Architect on 2026-12-08. Cycle 7's records close as version 1.0, tagged
+`test-cycle-7-v1.0`: the plan (v1.0, accepted the same day), the Test Log (rows 1 to 12) and this
+report; no defect was raised. Release 0.10 is on main (95513d8) and switched on (the hosted pilot migrated,
 row 11).

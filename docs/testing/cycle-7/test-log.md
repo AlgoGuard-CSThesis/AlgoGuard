@@ -1,6 +1,7 @@
 # AlgoGuard test cycle 7: Test Log (release 0.10, home-network chatter)
 
-Version 1.0 (draft), rows 1 to 12 · Plan: `test-plan.md`
+Version 1.0, rows 1 to 12, accepted with the completion report on 2026-12-08 and tagged
+`test-cycle-7-v1.0` · Plan: `test-plan.md`
 
 Times are Asia/Manila. "Build" is the commit on branch `feature/0.10` (work folder
 `C:\Users\sanmi\AlgoGuard-0.10`) unless a row says main. PC A's running copy stays on main until
@@ -10,7 +11,7 @@ the Lead Architect's word.
 
 | Version | Date | Rows | Change |
 |---|---|---|---|
-| 1.0 (draft) | 2026-12-07 to 2026-12-08 | 1-12 | The rule, the replays, the measurement on the hosted pilot's stored alerts, the migration on the local stack, the pages and every lane on the branch; on main after the merge: the offline lanes, GitHub's Download ZIP, CI and the hosted pilot's migration; the live session on PC A (TC7-07) |
+| 1.0 | 2026-12-07 to 2026-12-08 | 1-12 | The rule, the replays, the measurement on the hosted pilot's stored alerts, the migration on the local stack, the pages and every lane on the branch; on main after the merge: the offline lanes, GitHub's Download ZIP, CI and the hosted pilot's migration; the live session on PC A (TC7-07) |
 
 ## Rows
 
