@@ -1,0 +1,32 @@
+GitHub Download ZIP of main, downloaded 2026-12-08 13:09 (Asia/Manila) right after the push of 95513d8, checked 13:10 with verify_github_zip.py against the commit.
+
+{
+  "zip": "AlgoGuard-main.zip",
+  "bytes": 59107382,
+  "sha256": "9EB94E068CAD152C66A0ECBCC6F7FB758EE518689480466E51D68366D472262E",
+  "folder": "AlgoGuard-main",
+  "zip_comment_commit": "95513d87d4be88721b6b53b54dc5c58f4fb664f4",
+  "commit": "95513d87d4be88721b6b53b54dc5c58f4fb664f4",
+  "zip_is_commit": true,
+  "files": 1571,
+  "tracked_files": 1571,
+  "missing": [],
+  "extra": [],
+  "content_differs": [],
+  "cmd_files": [
+    "ALGOGUARD.cmd",
+    "SETUP_ALGOGUARD.cmd",
+    "START_ALGOGUARD.cmd",
+    "find_python.cmd",
+    "scripts/RUN_TESTS.cmd",
+    "scripts/START_APP.cmd"
+  ],
+  "cmd_without_crlf": [],
+  "release_line": "RELEASE = \"0.10.0\"",
+  "models_or_databases": [],
+  "env_files": [
+    ".env.example",
+    ".env.maintainer.example"
+  ]
+}
+OK

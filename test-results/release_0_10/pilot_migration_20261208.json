@@ -1,0 +1,44 @@
+{
+  "what": "Release 0.10's migration 20261207010000_home_network_chatter.sql applied to the hosted pilot with cloud_migrate.py, at the Lead Architect's word (2026-12-08). Read-only checks before and after through the project's SQL access; times UTC.",
+  "migration_tool": {
+    "status_before": "22 applied, 1 pending: 20261207010000_home_network_chatter.sql",
+    "dry_run": "1 pending migration, sha256=446115df54fb..., nothing applied",
+    "apply": "applied 20261207010000_home_network_chatter.sql; Done. (exit 0, 05:19:35 to 05:19:38)",
+    "status_after": "23 applied, 0 pending"
+  },
+  "before": {
+    "checked_at": "2026-12-08 05:19:18+00",
+    "alert_incidents_0_9_signature": true,
+    "set_incident_status_0_9_signature": true,
+    "home_chatter_supported_exists": false,
+    "predictions": 17507,
+    "alerts": 10256,
+    "low_alerts": 1476,
+    "chatter_described_alerts": 0,
+    "first_100_incidents_md5": "62fba34cc03c1022097b5847fee1a94f"
+  },
+  "after": {
+    "checked_at": "2026-12-08 05:19:47+00",
+    "functions": {
+      "alert_incidents(uuid,text,text,text,text,text,integer,integer,boolean)": {
+        "security_definer": false, "config": "search_path=\"\"",
+        "authenticated_can_execute": true, "anon_can_execute": false},
+      "set_incident_status(uuid,text,text,text,text,text,boolean)": {
+        "security_definer": false, "config": "search_path=\"\"",
+        "authenticated_can_execute": true, "anon_can_execute": false},
+      "home_chatter_supported()": {
+        "security_definer": false, "config": "search_path=\"\"",
+        "authenticated_can_execute": true, "anon_can_execute": false}
+    },
+    "only_these_signatures_exist": true,
+    "home_chatter_supported_answer": true,
+    "predictions": 17507,
+    "alerts": 10256,
+    "low_alerts": 1476,
+    "chatter_described_alerts": 0,
+    "first_100_incidents_md5_0_9_call": "62fba34cc03c1022097b5847fee1a94f",
+    "first_100_incidents_md5_without_chatter": "62fba34cc03c1022097b5847fee1a94f",
+    "chatter_incidents": 0
+  },
+  "security_advisor_after": "5 findings, none about the new functions (an INFO on deployment_activation_lock, 4 WARN on older SECURITY DEFINER functions, leaked-password protection off); the same 5 as after release 0.9's migration"
+}

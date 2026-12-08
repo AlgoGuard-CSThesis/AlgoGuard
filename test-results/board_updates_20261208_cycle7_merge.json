@@ -1,0 +1,22 @@
+{
+  "applied": "2026-12-08 13:21",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C7-REG-01",
+      "action": "merged into main (95513d8): offline lanes on main Pass, pushed, GitHub ZIP check Pass, CI 47992007339 green; stays Done"
+    },
+    {
+      "card": "C7-INT-01",
+      "action": "the hosted pilot's migration applied and checked read-only (row 11); stays Done"
+    },
+    {
+      "card": "C7-SYS-02",
+      "action": "merge, push and pilot migration done (rows 8-11); TC7-07 waits for PC A's restart; In Progress"
+    },
+    {
+      "card": "C7-LOG-01",
+      "action": "Test Log rows 8-11 (main lanes, GitHub ZIP, CI, pilot migration); In Progress"
+    }
+  ]
+}
