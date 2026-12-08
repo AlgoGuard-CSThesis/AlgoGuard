@@ -1,0 +1,55 @@
+{
+  "test_case": "TC7-07 A live session on PC A after switch-on",
+  "read_only": true,
+  "queried": "2026-12-08 21:45 to 21:55 Asia/Manila",
+  "installation": "PC A's main AlgoGuard, node d535e2fd (cloud mode)",
+  "build": "main be3d293 (release 0.11.2 code, with release 0.10's chatter rule)",
+  "session": {
+    "source": "Live interface capture, default interface",
+    "stored_flows": 300,
+    "stored_between": "21:18:50 to 21:20:31",
+    "note": "A live session stores its first 300 flows (MAX_PERSISTED_PER_SESSION); later flows were shown on the Live Monitor only.",
+    "attack_verdicts": 4,
+    "alerts": 4
+  },
+  "alerts": [
+    {
+      "alert_id": 10257, "created": "21:18:57", "severity": "Low", "status": "Open",
+      "description": "Home network chatter: 192.168.1.201 to 239.255.255.250:1900, a group address (AlgoGuard's chatter rule).",
+      "verdict": "Attack", "confidence": 78.25, "attack_score_band": "High", "attack_type": "Fuzzers",
+      "deployment_id": 5, "chatter": true
+    },
+    {
+      "alert_id": 10258, "created": "21:19:40", "severity": "Low", "status": "Open",
+      "description": "Home network chatter: 192.168.1.206 to 224.0.0.251:5353, a group address (AlgoGuard's chatter rule).",
+      "verdict": "Attack", "confidence": 89.48, "attack_score_band": "High", "attack_type": "Fuzzers",
+      "deployment_id": 5, "chatter": true
+    },
+    {
+      "alert_id": 10259, "created": "21:19:55", "severity": "Low", "status": "Open",
+      "description": "Attack detected by Stacking Ensemble during live monitoring.",
+      "verdict": "Attack", "confidence": 68.85, "attack_score_band": "Medium", "attack_type": "Exploits",
+      "deployment_id": 5, "chatter": false, "address": "52.98.40.34, Outgoing, internet"
+    },
+    {
+      "alert_id": 10260, "created": "21:20:12", "severity": "High", "status": "Open",
+      "description": "Attack detected by Stacking Ensemble during live monitoring.",
+      "verdict": "Attack", "confidence": 98.19, "attack_score_band": "Very high", "attack_type": "Generic",
+      "deployment_id": 5, "chatter": false, "address": "192.168.1.201, Outgoing, your network"
+    }
+  ],
+  "pilot_totals": {
+    "chatter_alerts_in_pilot": 2,
+    "chatter_alerts_not_low": 0,
+    "alerts_total": 10260,
+    "predictions_total": 17807,
+    "alerts_total_at_migration_row_11": 10256,
+    "predictions_total_at_migration_row_11": 17507
+  },
+  "node_health_last": "0.11.2+be3d293, deployment 5, capture running, 21:50:32",
+  "alerts_page": {
+    "view": "All, Grouped by address, From (UTC) 2026-12-08, This computer",
+    "folded": "tc7_07_alerts_grouped_folded.png: 2 groups (192.168.1.201 Generic, 52.98.40.34 Exploits), then 'Home network chatter: 2 alerts from 2 addresses' with 'Severity Low. ...'",
+    "opened": "tc7_07_alerts_grouped_opened.png: 192.168.1.206 (Incoming, your network, port 5353, Fuzzers) and 192.168.1.201 (Incoming, your network, port 1900, Fuzzers), each with Acknowledge all, Resolve all, Show alerts and Block"
+  }
+}
