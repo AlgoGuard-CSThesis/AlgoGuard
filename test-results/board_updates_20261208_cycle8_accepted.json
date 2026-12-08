@@ -1,0 +1,14 @@
+{
+  "applied": "2026-12-08 21:03",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-DOC-01",
+      "action": "updated: plan v1.1 accepted; Done"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "updated: report v1.0 accepted, tag test-cycle-8-v1.0; Done"
+    }
+  ]
+}

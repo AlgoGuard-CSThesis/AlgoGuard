@@ -1,7 +1,7 @@
 # AlgoGuard test cycle 8: Test Completion Report (releases 0.11 to 0.11.2: updates, CSV paste, logo shortcut)
 
-Version 1.0 · 2026-12-08 · Status: **awaiting the Lead Architect's acceptance** · Plan:
-`test-plan.md` (v1.1, awaiting acceptance) · Log: `test-log.md` · Defects: `defects.md` · Board:
+Version 1.0 · 2026-12-08 · Status: **accepted by the Lead Architect** (2026-12-08) · Plan:
+`test-plan.md` (v1.1, accepted 2026-12-08) · Log: `test-log.md` · Defects: `defects.md` · Board:
 Testing Kanban, cards C8-*, DEF-56 and DEF-57
 
 ## 1. Verdict
@@ -20,9 +20,8 @@ The results:
   installation updated itself twice on PC A: from 0.11.0 to 0.11.1 (2 files, TC8-08) and from
   0.11.1 to 0.11.2 (12 files, TC8-10). Each time the window stopped AlgoGuard, swapped the files
   and reopened (in TC8-08 it also started AlgoGuard again by itself). The settings, the
-  installation's identity, the deployed
-  model and the Python environment stayed byte for byte the same, and the hosted pilot kept the
-  same approval and saw the new version.
+  installation's identity, the deployed model and the Python environment stayed byte for byte
+  the same, and the hosted pilot kept the same approval and saw the new version.
 - **An update downloads a fraction of the ZIP.** From 0.10.0 to 0.11.0 an update is 21 files,
   341 KB, against GitHub's 66 MB ZIP (TC8-06).
 - **A pasted CSV row fills every field** of Manual Prediction, in cloud and local mode and in a
@@ -41,7 +40,7 @@ DEF-57 in AlgoGuard. Both are closed. No defect is open.
 
 | Card | Test cases | Result |
 |---|---|---|
-| C8-DOC-01 Test plan | plan v1.0, v1.1 | Written; v1.1 adds 0.11.1, 0.11.2 and TC8-10. Awaiting the Lead Architect's acceptance |
+| C8-DOC-01 Test plan | plan v1.0, v1.1 | Done; v1.1 adds 0.11.1, 0.11.2 and TC8-10. Accepted by the Lead Architect on 2026-12-08 |
 | C8-UNT-01 Unit tests of the CSV paste and the update check | TC8-01, TC8-02, TC8-03 | Pass (rows 1 to 3): the paste box (10 tests on the page's own code with the real sample files), the release check (15 tests), which files change and the path rules (30 tests) |
 | C8-INT-01 Updates on a real repository and the real GitHub | TC8-04, TC8-06 | Pass (rows 4, 6, 12): download, swap, undo, recovery after a stop, the lock; GitHub's ZIP of main planned no change, two edits planned exactly two files, and 0.9.0 and 0.10.0 folders updated to equal the newer ZIP byte for byte |
 | C8-SYS-01 The window's Update and the paste box in use | TC8-05 | Pass (rows 5, 8, 9): the Updates line and Update button, a whole update through the real window against the real GitHub, and the paste box in Microsoft Edge at 1366 px and 390 px |
@@ -49,7 +48,7 @@ DEF-57 in AlgoGuard. Both are closed. No defect is open.
 | C8-SYS-02 The first real update through the window | TC8-08 | Pass (row 15) |
 | C8-SYS-03 The AlgoGuard logo shortcut | TC8-10 | Pass (rows 18, 20, 22, 24), with DEF-56 and DEF-57 found and fixed on the way |
 | C8-LOG-01 Test Log and Defect Reports | - | Rows 1 to 26; DEF-56, DEF-57 |
-| C8-DOC-02 This report | TC8-09 | This report |
+| C8-DOC-02 This report | TC8-09 | This report, accepted by the Lead Architect on 2026-12-08 |
 
 ## 3. The updates in numbers
 
@@ -94,8 +93,8 @@ PC A's Python; it became DEF-56 when it skipped a new test at random.
   Architect on 2026-12-08** and the conversion stopped. The code stays on branch
   `feature/cic-data` on PC A (not on GitHub); its work folder was removed.
 - **The test installation was deleted** on 2026-12-08 at the Lead Architect's word, with its
-  Desktop shortcut. Its entry on the hosted pilot was left approved, as he chose; it no longer
-  reports.
+  Desktop shortcut. Its entry on the hosted pilot was left approved, as the Lead Architect
+  chose; it no longer reports.
 
 ## 6. Limits
 
@@ -123,7 +122,7 @@ PC A's Python; it became DEF-56 when it skipped a new test at random.
 
 ## 8. Acceptance
 
-Awaiting the Lead Architect's acceptance. On acceptance, cycle 8's records close as version 1.0,
-tagged `test-cycle-8-v1.0`: the plan (v1.1), the Test Log (rows 1 to 26), this report and the
-Defect Reports DEF-56 and DEF-57, both closed. Releases 0.11.0, 0.11.1 and 0.11.2 are on main
-(dcbadf4, 388e299, 642d2f4) and on GitHub.
+Accepted by the Lead Architect on 2026-12-08. Cycle 8's records close as version 1.0, tagged
+`test-cycle-8-v1.0`: the plan (v1.1, accepted the same day), the Test Log (rows 1 to 26), this
+report and the Defect Reports DEF-56 and DEF-57, both closed. Releases 0.11.0, 0.11.1 and 0.11.2
+are on main (dcbadf4, 388e299, 642d2f4) and on GitHub.
