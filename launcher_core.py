@@ -59,8 +59,9 @@ SHORTCUT_NAME = "AlgoGuard.lnk"
 SHORTCUTS_MARKER = ".algoguard-shortcuts"
 # Windows' own shortcut maker (WScript.Shell), run by PowerShell. The paths come in through the
 # environment, never pasted into this text, so no folder name can change what it runs. A Desktop
-# "AlgoGuard" shortcut that opens another AlgoGuard folder is left as it is. One line per place:
-# made|<shortcut>, taken|<shortcut> or failed|<place>|<reason>.
+# "AlgoGuard" shortcut that opens another AlgoGuard folder is left as it is, unless that folder's
+# ALGOGUARD.cmd is gone (a deleted installation). One line per place: made|<shortcut>,
+# taken|<shortcut> or failed|<place>|<reason>.
 SHORTCUT_SCRIPT = r"""
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -72,7 +73,8 @@ foreach ($place in @($env:AG_FOLDER, $desktop)) {
         $path = Join-Path $place 'AlgoGuard.lnk'
         if (($place -ne $env:AG_FOLDER) -and (Test-Path -LiteralPath $path)) {
             $existing = $shell.CreateShortcut($path).TargetPath
-            if ($existing -and ($existing -ne $env:AG_TARGET)) { "taken|$path"; continue }
+            if ($existing -and ($existing -ne $env:AG_TARGET) -and
+                (Test-Path -LiteralPath $existing)) { "taken|$path"; continue }
         }
         $link = $shell.CreateShortcut($path)
         $link.TargetPath = $env:AG_TARGET

@@ -254,7 +254,8 @@ folder and onto the Desktop through Windows' own `WScript.Shell`, run by PowerSh
 paths passed in environment variables. The window does it the first time it opens and after
 each Set up; `.algoguard-shortcuts` in the folder records the first time, so a Desktop shortcut
 that someone deleted is not made again. A Desktop `AlgoGuard.lnk` that opens another folder is
-left alone. Both files are git-ignored, and the window never makes them in a test
+left alone while that folder's `ALGOGUARD.cmd` exists, and replaced once it is gone (a deleted
+installation). Both files are git-ignored, and the window never makes them in a test
 (`LauncherWindow(shortcuts=False)`, the default).
 
 **Installers the package fetches.** The zip carries no installers; it downloads two, each

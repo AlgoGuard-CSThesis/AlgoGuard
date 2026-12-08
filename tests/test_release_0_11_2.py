@@ -121,6 +121,21 @@ def test_real_shortcuts_open_algoguard_with_the_logo(tmp_path):
     assert Path(_read_link(other / core.SHORTCUT_NAME)[0]) == other / "ALGOGUARD.cmd"
 
 
+@pytest.mark.skipif(sys.platform != "win32" or not shutil.which("powershell.exe"),
+                    reason="Windows shortcuts")
+def test_a_desktop_shortcut_to_a_deleted_folder_is_replaced(tmp_path):
+    old = _installation(tmp_path / "Old AlgoGuard")
+    desktop = tmp_path / "Desktop"
+    desktop.mkdir()
+    core.make_shortcuts(old, desktop=desktop)
+    shutil.rmtree(old)  # the old installation deleted, its Desktop shortcut left behind
+
+    new = _installation(tmp_path / "New AlgoGuard")
+    text = core.make_shortcuts(new, desktop=desktop)
+    assert "in this folder and on the Desktop" in text
+    assert Path(_read_link(desktop / core.SHORTCUT_NAME)[0]) == new / "ALGOGUARD.cmd"
+
+
 # -- the window ---------------------------------------------------------------------------------
 class Immediately:
     """threading.Thread that runs its target at once, so a test sees the result."""
