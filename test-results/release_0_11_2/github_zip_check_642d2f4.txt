@@ -1,0 +1,31 @@
+﻿{
+  "zip": "main.zip",
+  "bytes": 66476839,
+  "sha256": "D9AE4EDE53BEFD3EB23C0BB2450CF45927753BFD1FBF4287E4197DC38FB15AC6",
+  "folder": "AlgoGuard-main",
+  "zip_comment_commit": "642d2f49adb00d070471186333cb06cd0a20a1b5",
+  "commit": "642d2f49adb00d070471186333cb06cd0a20a1b5",
+  "zip_is_commit": true,
+  "files": 1733,
+  "tracked_files": 1733,
+  "missing": [],
+  "extra": [],
+  "content_differs": [],
+  "cmd_files": [
+    "ALGOGUARD.cmd",
+    "SETUP_ALGOGUARD.cmd",
+    "START_ALGOGUARD.cmd",
+    "find_python.cmd",
+    "scripts/RUN_TESTS.cmd",
+    "scripts/START_APP.cmd"
+  ],
+  "cmd_without_crlf": [],
+  "release_line": "RELEASE = \"0.11.2\"",
+  "updater_in_zip": true,
+  "models_or_databases": [],
+  "env_files": [
+    ".env.example",
+    ".env.maintainer.example"
+  ]
+}
+OK

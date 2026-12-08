@@ -1,0 +1,30 @@
+{
+  "applied": "2026-12-08 20:34",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-SYS-03",
+      "action": "updated: TC8-10 on PC A Pass (row 24); Done"
+    },
+    {
+      "card": "DEF-56",
+      "action": "closed: CI on main 642d2f4 passed (row 26); Done"
+    },
+    {
+      "card": "DEF-57",
+      "action": "closed: CI on main 642d2f4 passed (row 26); Done"
+    },
+    {
+      "card": "C8-REG-01",
+      "action": "updated: 0.11.2 ZIP and CI on main Pass (rows 25, 26); Done"
+    },
+    {
+      "card": "C8-LOG-01",
+      "action": "updated: rows 24-26, DEF-56 and DEF-57 closed; stays In Progress"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "updated: TC8-10 done, ready for the report; stays To Do"
+    }
+  ]
+}

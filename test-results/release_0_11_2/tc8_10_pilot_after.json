@@ -1,0 +1,15 @@
+{
+ "what": "TC8-10: the test installation on the hosted pilot after the update from 0.11.1 to 0.11.2 through its window (read-only queries, 2026-12-08 20:27 to 20:29 Asia/Manila)",
+ "installation_id": "2803c478-2111-40c5-b3e1-059ac69884b6",
+ "node": {"status": "approved", "approved_at": "2026-12-08 10:58:48 UTC (unchanged)",
+          "last_seen_at": "2026-12-08 12:28:33 UTC"},
+ "memberships": [{"status": "approved", "requested_at": "2026-12-08 10:58:25 UTC",
+                  "decided_at": "2026-12-08 10:58:48 UTC"}],
+ "new_approval_requests": 0,
+ "health_reports": [
+  {"app_version": "0.11.2", "deployment_id": null, "received_at": "2026-12-08 12:27:32 UTC",
+   "note": "the first report after AlgoGuard started, before it had loaded its model; the deployment is filled from the model in memory (cloud_app.node_health_report, unchanged since release 0.10)"},
+  {"app_version": "0.11.2", "deployment_id": 5, "capture_status": "idle",
+   "received_at": "2026-12-08 12:28:33 UTC"}
+ ]
+}
