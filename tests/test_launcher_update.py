@@ -181,7 +181,8 @@ def test_files_an_earlier_update_installed_and_the_release_dropped_are_removed(t
     "../x.py", "/etc/x", "C:/x.py", "a\\b.py", "a//b.py", "./a.py", "venv/Lib/x.py",
     "database/algoguard.db", ".env", ".env.local", "backups/x", ".git/config", "con.txt",
     "docs/nul", "name. ", "trail.", "saved_models/m.joblib", "reports/r.pdf", "captures/c.pcap",
-    "uploads/u.csv", "tab\there.py", "database/sub/.gitkeep", "reports/.gitkeep.py"])
+    "uploads/u.csv", "tab\there.py", "database/sub/.gitkeep", "reports/.gitkeep.py",
+    ".algoguard/outbox.db", ".ALGOGUARD/x"])
 def test_paths_algoguard_will_not_write_stop_the_whole_update(tmp_path, path):
     installed(tmp_path, RELEASE_A)
     github = FakeGitHub(B).add(B, {**RELEASE_B, path: b"x"})

@@ -34,8 +34,8 @@ USER_AGENT = "AlgoGuard-updater"
 SKIPPED = ("test-results/", "research/")
 # The respondent's own things. Git ignores them, so the file list never holds them; this makes
 # sure a mistake on main could not write there either.
-PROTECTED = (".git/", "venv/", "database/", "captures/", "uploads/", "saved_models/", "reports/",
-             "backups/")
+PROTECTED = (".git/", "venv/", ".algoguard/", "database/", "captures/", "uploads/",
+             "saved_models/", "reports/", "backups/")
 # Main keeps those folders with an empty marker (database/.gitkeep, reports/.gitignore...). The
 # ZIP gave them; an update leaves them as they are and never writes there.
 MARKERS = (".gitkeep", ".gitignore")
@@ -172,8 +172,8 @@ def update_state(folder, get=None) -> UpdateState:
     if (folder / ".git").exists():
         return UpdateState("git", "This copy is a git clone: update it with git")
     if (folder / "BUILD").is_file():
-        return UpdateState("package", "This is an older AlgoGuard package: download AlgoGuard "
-                                      "from GitHub once")
+        return UpdateState("package", "This copy is an AlgoGuard package: download AlgoGuard "
+                                      "from GitHub once to get updates")
     installed = installed_release(folder)
     if not installed:
         return UpdateState("unchecked", "Not checked: this folder has no release number")

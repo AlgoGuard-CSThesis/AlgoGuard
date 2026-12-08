@@ -62,8 +62,8 @@ def test_the_package_holds_the_analyst_application_only(built):
                      "static/Algoguard_Logo.ico", "static/Algoguard_Logo_32.png",
                      "datasets/algoguard_big.csv", ".env.example",
                      "SETUP_ALGOGUARD.cmd", "START_ALGOGUARD.cmd", "ALGOGUARD.cmd",
-                     "find_python.cmd", "launcher_core.py", "algoguard_launcher.pyw",
-                     "requirements.txt",
+                     "find_python.cmd", "launcher_core.py", "launcher_update.py",
+                     "algoguard_launcher.pyw", "requirements.txt",
                      "requirements-model.lock", "docs/ANALYST_GUIDE.md",
                      "docs/MODEL_TRAINING.md", "ALGOGUARD_USER_MANUAL.txt", "BUILD"):
         assert required in names, required
@@ -92,8 +92,9 @@ def test_the_package_holds_every_file_a_start_file_checks_for(built, starter):
 
 def test_the_launcher_needs_nothing_but_the_standard_library(built):
     folder, names = built
-    project = {name for name in names if name.endswith(".py")} - {"launcher_core.py"}
-    for name in ("launcher_core.py", "algoguard_launcher.pyw"):
+    launcher = {"launcher_core.py", "launcher_update.py"}
+    project = {name for name in names if name.endswith(".py")} - launcher
+    for name in (*sorted(launcher), "algoguard_launcher.pyw"):
         source = (folder / name).read_text(encoding="utf-8")
         imported = package._imports(source, name)
         assert not [m for m in imported if package._module_path(m, project)], name

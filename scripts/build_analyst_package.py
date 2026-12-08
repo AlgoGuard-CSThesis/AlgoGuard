@@ -44,6 +44,7 @@ SUPPORT_FILES = (
     "ALGOGUARD.cmd",
     "find_python.cmd",
     "launcher_core.py",
+    "launcher_update.py",
     "algoguard_launcher.pyw",
     "requirements.txt",
     "requirements-model.lock",
