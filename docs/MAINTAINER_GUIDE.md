@@ -225,6 +225,10 @@ and offers **Update** only when `main`'s number is higher. So:
 
 - raise `RELEASE` in the commit that should reach analysts; a records-only push to `main`
   (Test Log rows, evidence) keeps the number and offers nothing;
+- a fix or a change to the guides reaches analysts as a patch release: raise the last number
+  (0.11.0 to 0.11.1) and push. Release 0.11.1 changes only this guide and the number, so an
+  installation of 0.11.0 downloads two files; it was made to test the first update through a
+  real window (test cycle 8, TC8-08);
 - apply any cloud migration a release needs (`cloud_migrate.py`) before pushing it to `main`:
   the window offers it within minutes of the push;
 - a release whose `launcher_core.PYTHON_MINIMUM` is raised cannot be installed by the window
