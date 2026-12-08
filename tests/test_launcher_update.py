@@ -3,6 +3,7 @@ GitHub that answers the update's few kinds of request."""
 import json
 import subprocess
 import urllib.parse
+from pathlib import Path
 
 import pytest
 
@@ -127,3 +128,117 @@ def test_fetch_asks_only_algoguards_repository():
     with pytest.raises(update.UpdateError):
         update.fetch(f"http://api.github.com/repos/{update.REPOSITORY}/git/ref/heads/main",
                      timeout=1, limit=10)
+
+
+RELEASE_B = {
+    "app_version.py": version_file("0.11.1"),
+    "app.py": b"print('new')\n",
+    "ALGOGUARD.cmd": b"@echo off\necho new\n",
+    "requirements.txt": b"flask==3.1.2\n",
+    "templates/new.html": b"<p>new</p>\n",
+    "test-results/evidence.txt": b"evidence\n",
+    "research/data.csv": b"a,b\n",
+    ".env.example": b"NEXT_PUBLIC_SUPABASE_URL=\n",
+}
+RELEASE_A = {**RELEASE_B, "app_version.py": version_file("0.11.0"), "app.py": b"print('old')\n",
+             "ALGOGUARD.cmd": b"@echo off\necho old\n", "docs/gone.md": b"old doc\n"}
+del RELEASE_A["templates/new.html"]
+
+
+def test_only_files_that_differ_are_planned_and_cmd_endings_count_as_git_does(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    assert [item.path for item in plan.changed] == [
+        "app_version.py", "app.py", "ALGOGUARD.cmd", "templates/new.html"]
+    assert plan.installed == "0.11.0" and plan.packages is False
+    assert plan.removed == ()  # a ZIP install has no list of what an update installed
+    assert not {"test-results/evidence.txt", "research/data.csv"} & set(plan.tracked)
+    assert plan.download_bytes == sum(len(RELEASE_B[item.path]) for item in plan.changed)
+    # The .cmd that did not change is not planned, although the folder has it with CRLF.
+    same = FakeGitHub(B).add(B, {**RELEASE_B, "ALGOGUARD.cmd": RELEASE_A["ALGOGUARD.cmd"]})
+    assert "ALGOGUARD.cmd" not in [item.path for item in update.plan_update(
+        tmp_path, update.Release("0.11.1", B), same).changed]
+
+
+def test_a_changed_package_list_reinstalls_packages(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, {**RELEASE_B, "requirements.txt": b"flask==3.2.0\n"})
+    assert update.plan_update(tmp_path, update.Release("0.11.1", B), github).packages is True
+
+
+def test_files_an_earlier_update_installed_and_the_release_dropped_are_removed(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    (tmp_path / "backups").mkdir()
+    (tmp_path / "backups" / update.MANIFEST).write_text(json.dumps(
+        {"files": ["docs/gone.md", "app.py", "venv/x.py", "../outside.txt", "research/data.csv"]}))
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    assert plan.removed == ("docs/gone.md",)
+
+
+@pytest.mark.parametrize("path", [
+    "../x.py", "/etc/x", "C:/x.py", "a\\b.py", "a//b.py", "./a.py", "venv/Lib/x.py",
+    "database/algoguard.db", ".env", ".env.local", "backups/x", ".git/config", "con.txt",
+    "docs/nul", "name. ", "trail.", "saved_models/m.joblib", "reports/r.pdf", "captures/c.pcap",
+    "uploads/u.csv", "tab\there.py", "database/sub/.gitkeep", "reports/.gitkeep.py"])
+def test_paths_algoguard_will_not_write_stop_the_whole_update(tmp_path, path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, {**RELEASE_B, path: b"x"})
+    with pytest.raises(update.UpdateError, match="will not write"):
+        update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    assert (tmp_path / "app.py").read_bytes() == RELEASE_A["app.py"]
+
+
+def test_the_empty_folder_markers_main_keeps_in_the_respondents_folders_are_left_alone(tmp_path):
+    installed(tmp_path, {**RELEASE_A, "database/.gitignore": b"*\n"})
+    markers = {"database/.gitkeep": b"", "database/.gitignore": b"*\n!.gitkeep\n",
+               "captures/.gitkeep": b"", "reports/.gitignore": b"*\n"}
+    github = FakeGitHub(B).add(B, {**RELEASE_B, **markers})
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    assert not set(markers) & ({item.path for item in plan.changed} | set(plan.tracked))
+    assert (tmp_path / "database" / ".gitignore").read_bytes() == b"*\n"
+
+
+def test_every_file_this_commit_holds_passes_the_rules():
+    """A path the rules refuse would stop every respondent's update, so main must hold none."""
+    root = Path(update.__file__).resolve().parent
+    try:
+        listing = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "-l", "-z", "HEAD"],
+                                 capture_output=True, check=True).stdout.decode()
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("not a git checkout")
+    entries = []
+    for line in filter(None, listing.split("\0")):
+        meta, path = line.split("\t", 1)
+        mode, kind, blob, size = meta.split()
+        entries.append({"path": path, "mode": mode, "type": kind, "sha": blob,
+                        "size": int(size) if size.isdigit() else size})
+    paths = {item.path for item in update.files_of(entries)}
+    assert {"app_version.py", "launcher_update.py", "ALGOGUARD.cmd"} <= paths
+    assert not any(path.startswith(update.SKIPPED) for path in paths)
+
+
+def test_links_submodules_case_twins_and_oversized_lists_are_refused(tmp_path, monkeypatch):
+    installed(tmp_path, RELEASE_A)
+    release = update.Release("0.11.1", B)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    github.trees[B].append(("link", "d" * 40, 4, "120000"))
+    with pytest.raises(update.UpdateError, match="other than a plain file"):
+        update.plan_update(tmp_path, release, github)
+    github = FakeGitHub(B).add(B, {**RELEASE_B, "App.py": b"twin\n"})
+    with pytest.raises(update.UpdateError, match="capitals"):
+        update.plan_update(tmp_path, release, github)
+    monkeypatch.setattr(update, "MAX_TOTAL_BYTES", 10)
+    with pytest.raises(update.UpdateError, match="larger than expected"):
+        update.plan_update(tmp_path, release, FakeGitHub(B).add(B, RELEASE_B))
+
+
+def test_the_question_names_files_size_and_packages(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, {**RELEASE_B, "requirements.txt": b"flask==3.2.0\n"})
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    assert update.update_question(plan) == (
+        "AlgoGuard stops, 5 program files (1 KB) are updated, and your settings, data and "
+        "Python environment are kept. Its Python packages are updated too (a few minutes)."
+        "\n\nUpdate to 0.11.1 now?")
