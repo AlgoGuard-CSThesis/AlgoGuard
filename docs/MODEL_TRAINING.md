@@ -116,6 +116,32 @@ accuracy claim, because the model has seen those rows.
    get most-frequent imputation and one-hot encoding (unknown values are ignored at prediction
    time). The fitted preprocessing is saved with the classifier in one artifact.
 
+**Input file rules.** These apply to every file passed to `train.py` and to any CSV the Live
+Monitor replays (replay also accepts fewer rows or a single recognized class, since it trains
+nothing):
+
+- One `.csv` file per run, with a header row.
+- All input features first; the target label in the final column.
+- Exactly two target classes, Normal and Attack. Prefer `Normal` / `Attack` or `0` / `1`.
+  Exactly one class must be a recognized Normal label (`normal`, `benign`, `legitimate`,
+  `clean`, `0` or `0.0`, ignoring case and surrounding whitespace); the other class is Attack.
+  Ambiguous labels are rejected: rename them rather than relying on alphabetical order.
+- At least three rows per class; realistic evaluation needs substantially more.
+- Numeric and text features are accepted. Missing feature values are imputed; target values
+  cannot be missing.
+
+```csv
+dur,proto,service,state,spkts,dpkts,sbytes,dbytes,rate,sload,dload,sinpkt,dinpkt,ct_dst_src_ltm,ct_dst_ltm,ct_srv_dst,label
+0.017994,tcp,-,FIN,46,46,2870,24004,5057.241402,1248416.125,10440369.0,0.389267,0.396864,2,2,5,Normal
+0.842104,tcp,http,FIN,10,6,508,268,17.812526,4351.006348,2128.003174,87.584222,154.941,2,2,2,Normal
+1.1e-05,udp,-,INT,2,0,320,0,90909.0902,116363632.0,0.0,0.011,0.0,1,1,1,Attack
+8e-06,pipe,-,INT,2,0,200,0,125000.0003,100000000.0,0.0,0.008,0.0,5,2,5,Attack
+```
+
+Each row is one flow, each feature column one measured property, and the final `label` the known
+class used for supervised training. A row labelled `Attack` does not force future inputs with
+those exact values to be attacks; it gives the models one more labelled example to learn from.
+
 ## 4. The six candidates
 
 Every training run trains the same six candidates from fresh, unfitted instances
@@ -278,7 +304,10 @@ The limits were stated before the test [protocol, "Limits stated in advance"]:
   - The selection recordings also chose the line. So only the fresh recordings and the live
     check after publication (TC-24, in the cycle 2 Test Completion Report) are independent of
     it.
-  - Real attacks on live traffic have not been tested.
+  - One real attack has been tested on live traffic: a port scan from a phone on PC A's
+    network (test cycles 5 and 6). The model alone flagged 5 of its 235 probes. The port-scan
+    check added in release 0.9 flags every probe from the 20th port on. Other attack types have
+    not been tested on live traffic.
 
 AlgoGuard therefore remains a research pilot: it meets the dataset targets on unseen rows of the
 file it learned from, within the limits above.
@@ -472,7 +501,10 @@ protocol's choices are summarised below; the evidence is in `test-results/`.
   browsing were mostly typed Exploits (41 of 48), which is response level 2.
 - **Same-file test.** The test rows come from the file the type model also trained on (other
   rows).
-- **Live traffic.** Types on real attacks in live traffic are untested.
+- **Live traffic.** The only real attack tested on live traffic, a port scan from a phone
+  (test cycles 5 and 6), was never typed Reconnaissance by this model. From release 0.9 the
+  port-scan check reports it as Reconnaissance (port scan). Types on other real attacks in live
+  traffic are untested.
 
 Reproduce (about 3 minutes; `final_test.py` refuses a second run while `final.json` exists):
 

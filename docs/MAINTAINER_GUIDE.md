@@ -132,11 +132,12 @@ venv\Scripts\python.exe scripts\evaluate_model.py --model saved_models\run_<id>\
 `train.py` trains and ranks the six candidates and, with `--deploy`, makes the Stacking
 Ensemble the local active model if it passes the quality gate. `--decision-line X` stores, inside
 the model, the line at which the Stacking Ensemble calls a flow an attack; training run 13 uses
-0.30. The README's "Retrain and Deploy" section describes the datasets, the quality gate and how
-the current model (training run 13, from release 0.6.1) was built; `test-results/model_run13/`
-records its protocol and evaluation. `docs/MODEL_TRAINING.md`
-explains the whole method in one place (data, features, candidates, gate, measurement and the
-training-run history), for reports and the thesis. Training records live in the
+0.30. A run that was evaluated before deployment is deployed as it is, without training again,
+with `train.py --deploy-run <run id>`. `docs/MODEL_TRAINING.md` describes the datasets and the
+input file rules (sections 2 and 3), the quality gate (section 5) and how the current model
+(training run 13, from release 0.6.1) was built (section 9), and explains the whole method in one
+place for reports and the thesis; `test-results/model_run13/` records run 13's protocol and
+evaluation. Training records live in the
 local SQLite file `database/algoguard.sqlite3`; keep a backup of it (section 7).
 
 **Publish** a trained model to the cloud. Pick a new publication ID once and write it down:
