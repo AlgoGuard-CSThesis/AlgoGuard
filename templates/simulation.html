@@ -42,6 +42,18 @@
             <span class="status-pill active">{{ schema.fields|length }} fields</span>
         </div>
 
+        <div class="csv-paste">
+            <label class="form-label" for="csvPaste">Paste a CSV row <small class="text-muted-soft">(optional: with its header line, or a row of algoguard_*.csv or UNSW-NB15)</small></label>
+            <textarea class="form-control csv-paste-box" id="csvPaste" rows="2" spellcheck="false" autocomplete="off" aria-describedby="csvPasteNote" placeholder="{{ schema.fields|map(attribute='name')|join(',') }}"></textarea>
+            <div class="csv-paste-actions">
+                <button class="btn btn-outline-light btn-sm" id="csvPasteFill" type="button">
+                    <i class="bi bi-clipboard-check"></i>
+                    Fill the fields
+                </button>
+                <small class="form-hint csv-paste-note" id="csvPasteNote" aria-live="polite"></small>
+            </div>
+        </div>
+
         <div class="form-grid">
             {% for field in schema.fields %}
             <div>
@@ -124,5 +136,138 @@
         {% endif %}
     </aside>
 </section>
+<script nonce="{{ csp_nonce() }}">
+// Release 0.11: fill Manual Prediction's fields from one pasted CSV row. Browser only: the
+// server checks the values as it always has.
+function splitCsvLine(line, separator) {
+    const values = [];
+    let value = "";
+    let quoted = false;
+    for (let at = 0; at < line.length; at += 1) {
+        const char = line[at];
+        if (quoted) {
+            if (char === '"' && line[at + 1] === '"') {
+                value += '"';
+                at += 1;
+            } else if (char === '"') {
+                quoted = false;
+            } else {
+                value += char;
+            }
+        } else if (char === '"' && value.trim() === "") {
+            quoted = true;
+            value = "";
+        } else if (char === separator) {
+            values.push(value.trim());
+            value = "";
+        } else {
+            value += char;
+        }
+    }
+    values.push(value.trim());
+    return values;
+}
+
+function csvLabel(row, header) {
+    const at = header.indexOf("label");
+    if (at < 0 || !row[at]) {
+        return "";
+    }
+    let text = row[at];
+    if (text === "1" || /^attack$/i.test(text)) {
+        text = "Attack";
+    } else if (text === "0" || /^normal$/i.test(text)) {
+        text = "Normal";
+    }
+    const category = header.indexOf("attack_cat");
+    if (text === "Attack" && category >= 0 && row[category] && !/^normal$/i.test(row[category])) {
+        text += ` (${row[category]})`;
+    }
+    return text;
+}
+
+function csvPasteFill(text, fieldNames) {
+    // UNSW-NB15's training and testing files, in their own column order.
+    const unswColumns = ["id", "dur", "proto", "service", "state", "spkts", "dpkts", "sbytes",
+        "dbytes", "rate", "sttl", "dttl", "sload", "dload", "sloss", "dloss", "sinpkt", "dinpkt",
+        "sjit", "djit", "swin", "stcpb", "dtcpb", "dwin", "tcprtt", "synack", "ackdat", "smean",
+        "dmean", "trans_depth", "response_body_len", "ct_srv_src", "ct_state_ttl", "ct_dst_ltm",
+        "ct_src_dport_ltm", "ct_dst_sport_ltm", "ct_dst_src_ltm", "is_ftp_login", "ct_ftp_cmd",
+        "ct_flw_http_mthd", "ct_src_ltm", "ct_srv_dst", "is_sm_ips_ports", "attack_cat", "label"];
+    const lines = String(text || "").split(/\r?\n/).map((line) => line.trim())
+        .filter((line) => line !== "");
+    if (!lines.length) {
+        return {ok: false, message: "Paste a CSV row first."};
+    }
+    const separator = lines[0].includes("\t") ? "\t" : ",";
+    const rows = lines.map((line) => splitCsvLine(line, separator));
+    const wanted = fieldNames.map((name) => name.toLowerCase());
+    const first = rows[0].map((value) => value.toLowerCase());
+    let header;
+    let data = rows;
+    if (wanted.some((name) => first.includes(name))) {
+        header = first;
+        data = rows.slice(1);
+        if (!data.length) {
+            return {ok: false, message: "Paste a data row under the header line."};
+        }
+    } else if (rows[0].length === fieldNames.length) {
+        header = wanted;
+    } else if (rows[0].length === fieldNames.length + 1) {
+        header = wanted.concat(["label"]);
+    } else if (rows[0].length === unswColumns.length) {
+        header = unswColumns;
+    } else {
+        return {ok: false, message: `This row has ${rows[0].length} values and the form has `
+            + `${fieldNames.length} fields. Paste the header line with it.`};
+    }
+    const row = data[0];
+    const values = {};
+    const missing = [];
+    fieldNames.forEach((name) => {
+        const at = header.indexOf(name.toLowerCase());
+        if (at < 0 || row[at] === undefined) {
+            missing.push(name);
+        } else {
+            values[name] = row[at];
+        }
+    });
+    if (missing.length) {
+        return {ok: false, message: "Nothing was filled: the pasted header has no column for "
+            + `${missing.join(", ")}.`};
+    }
+    const parts = [`Filled ${fieldNames.length} fields.`];
+    const label = csvLabel(row, header);
+    if (label) {
+        parts.push(`The file labels this row ${label}.`);
+    }
+    if (data.length > 1) {
+        parts.push("Only the first row was used.");
+    }
+    parts.push("Press Run Prediction.");
+    return {ok: true, values, message: parts.join(" ")};
+}
+// End of the CSV paste.
+
+(function () {
+    const box = document.getElementById("csvPaste");
+    const button = document.getElementById("csvPasteFill");
+    const note = document.getElementById("csvPasteNote");
+    if (!box || !button || !note) {
+        return;
+    }
+    const inputs = Array.from(document.querySelectorAll(".simulation-form .form-grid input"));
+    button.addEventListener("click", () => {
+        const result = csvPasteFill(box.value, inputs.map((input) => input.name));
+        if (result.ok) {
+            inputs.forEach((input) => {
+                input.value = result.values[input.name];
+            });
+        }
+        note.textContent = result.message;
+        note.classList.toggle("problem", !result.ok);
+    });
+})();
+</script>
 {% endif %}
 {% endblock %}
