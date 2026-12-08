@@ -1,0 +1,22 @@
+{
+  "applied": "2026-12-08 19:14",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-SYS-02",
+      "action": "updated: TC8-08 Pass (row 15); Done"
+    },
+    {
+      "card": "C8-REG-01",
+      "action": "updated: release 0.11.1 lanes, ZIP and CI Pass (rows 14, 16, 17); stays Done"
+    },
+    {
+      "card": "C8-LOG-01",
+      "action": "updated: Test Log rows 14-17 (0.11.1, TC8-08), no defects; stays In Progress"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "updated: TC8-08 done; waits for 0.11.2; stays To Do"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "release": [
+  "0.11.0",
+  "0.11.1"
+ ],
+ "program_files_changed": [
+  "app_version.py",
+  "docs/MAINTAINER_GUIDE.md"
+ ],
+ "program_files_added": [],
+ "program_files_removed": [],
+ "settings_kept": true,
+ "identity_files": {
+  ".algoguard/models/5-6cd4a0700ce5b1c305687fb058f26af389da5f9fe5a8af638dde3b900f35c088.joblib": "same",
+  ".algoguard/node-id": "same",
+  ".algoguard/outbox/outbox.sqlite3": "changed"
+ },
+ "identity_files_gone": [],
+ "venv_untouched": true,
+ "github_main": {
+  "release": "0.11.1",
+  "commit": "388e2993911d34f5531f20809d9daa21649bf851"
+ },
+ "files_still_differing_from_github": [],
+ "files_github_would_remove": [],
+ "updates_line_now": "Up to date (0.11.1)"
+}

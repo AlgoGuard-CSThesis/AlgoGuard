@@ -1,0 +1,10 @@
+{
+ "what": "TC8-08: the test installation on the hosted pilot before the update (read-only query, 2026-12-08 18:59 Asia/Manila, just before 0.11.1 was pushed)",
+ "installation_id": "2803c478-2111-40c5-b3e1-059ac69884b6",
+ "node": {"status": "approved", "first_seen_at": "2026-12-08 10:58:25 UTC",
+          "approved_at": "2026-12-08 10:58:48 UTC", "last_seen_at": "2026-12-08 10:58:58 UTC"},
+ "memberships": [{"status": "approved", "requested_at": "2026-12-08 10:58:25 UTC",
+                  "decided_at": "2026-12-08 10:58:48 UTC"}],
+ "latest_health": [{"app_version": "0.11.0", "deployment_id": 5,
+                    "received_at": "2026-12-08 10:58:58 UTC"}]
+}
