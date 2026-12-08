@@ -3,8 +3,9 @@
 Opened by ALGOGUARD.cmd, with --set-up right after it installed Python. On a first run the window
 guides: it offers Set up, then opens Settings, then starts AlgoGuard. When it opens it also asks
 GitHub for a newer release and offers Update (launcher_update.py); with --start (after an update)
-it starts AlgoGuard once ready. Standard library only; all logic is in launcher_core.py and
-launcher_update.py.
+it starts AlgoGuard once ready. The first time it opens, and after each Set up, it makes the
+"AlgoGuard" shortcut with the logo in the folder and on the Desktop (release 0.11.2). Standard
+library only; all logic is in launcher_core.py and launcher_update.py.
 """
 import os
 import queue
@@ -38,8 +39,9 @@ def _spawn(command, folder):
 
 class LauncherWindow:
     def __init__(self, root, folder, *, guide=False, set_up_now=False, check_updates=False,
-                 start_now=False):
+                 start_now=False, shortcuts=False):
         self.root, self.folder = root, Path(folder)
+        self.shortcuts = shortcuts  # only the real window touches the Desktop, never a test
         self.process = None
         self.url = None
         self.busy = False
@@ -100,6 +102,8 @@ class LauncherWindow:
         self.log.grid(row=10, column=0, columnspan=3, pady=(8, 0))
         self.refresh()
         root.after(200, self.pump)
+        if shortcuts and not core.shortcuts_made(self.folder):
+            threading.Thread(target=self._make_shortcuts, daemon=True).start()
         if check_updates:
             self.check_for_updates()
         if start_now:
@@ -252,10 +256,16 @@ class LauncherWindow:
             finished = True
             self.messages.put(("log", "Setup finished." if self.guided else
                                "Setup finished. Enter the settings, then press Start."))
+            if self.shortcuts:
+                self._make_shortcuts()
         except OSError as error:
             self.messages.put(("log", f"Setup could not run: {error}"))
         finally:
             self.messages.put(("set_up_done", finished))
+
+    def _make_shortcuts(self):
+        """On a worker thread: the logo shortcut in the folder and on the Desktop."""
+        self.messages.put(("log", core.make_shortcuts(self.folder)))
 
     def settings(self):
         url, has_key = core.read_settings(self.folder)
@@ -545,7 +555,7 @@ def main():
     root = tk.Tk()
     LauncherWindow(root, Path(__file__).resolve().parent, guide=True,
                    set_up_now="--set-up" in sys.argv[1:], check_updates=True,
-                   start_now="--start" in sys.argv[1:])
+                   start_now="--start" in sys.argv[1:], shortcuts=True)
     root.mainloop()
 
 

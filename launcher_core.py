@@ -52,6 +52,41 @@ LOGO_PICTURE = Path("static") / "Algoguard_Logo_32.png"
 # The name the window's taskbar button is grouped under, instead of pythonw.exe.
 APP_ID = "AlgoGuard.Launcher"
 
+# Windows gives every .cmd file the same icon, so the logo goes on a shortcut to ALGOGUARD.cmd:
+# one in the AlgoGuard folder and one on the Desktop (release 0.11.2). The marker records that the
+# window made them, so a shortcut someone deleted is not made again; Set up makes them again.
+SHORTCUT_NAME = "AlgoGuard.lnk"
+SHORTCUTS_MARKER = ".algoguard-shortcuts"
+# Windows' own shortcut maker (WScript.Shell), run by PowerShell. The paths come in through the
+# environment, never pasted into this text, so no folder name can change what it runs. A Desktop
+# "AlgoGuard" shortcut that opens another AlgoGuard folder is left as it is. One line per place:
+# made|<shortcut>, taken|<shortcut> or failed|<place>|<reason>.
+SHORTCUT_SCRIPT = r"""
+$ErrorActionPreference = 'Stop'
+[Console]::OutputEncoding = [Text.Encoding]::UTF8
+$shell = New-Object -ComObject WScript.Shell
+$desktop = if ($env:AG_DESKTOP) { $env:AG_DESKTOP } else { [Environment]::GetFolderPath('Desktop') }
+foreach ($place in @($env:AG_FOLDER, $desktop)) {
+    if (-not $place) { continue }
+    try {
+        $path = Join-Path $place 'AlgoGuard.lnk'
+        if (($place -ne $env:AG_FOLDER) -and (Test-Path -LiteralPath $path)) {
+            $existing = $shell.CreateShortcut($path).TargetPath
+            if ($existing -and ($existing -ne $env:AG_TARGET)) { "taken|$path"; continue }
+        }
+        $link = $shell.CreateShortcut($path)
+        $link.TargetPath = $env:AG_TARGET
+        $link.WorkingDirectory = $env:AG_FOLDER
+        $link.IconLocation = "$($env:AG_ICON),0"
+        $link.Description = 'Open the AlgoGuard window'
+        $link.Save()
+        "made|$path"
+    } catch {
+        "failed|$place|$($_.Exception.Message)"
+    }
+}
+""".strip()
+
 
 class SettingsError(ValueError):
     """A value the settings file must not hold; the message is for the person typing it."""
@@ -327,6 +362,58 @@ def own_taskbar_button() -> bool:
         return ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_ID) == 0
     except (AttributeError, OSError):
         return False
+
+
+def shortcuts_made(folder) -> bool:
+    return (Path(folder) / SHORTCUTS_MARKER).is_file()
+
+
+def make_shortcuts(folder, *, desktop=None, run=None) -> str:
+    """Make the "AlgoGuard" shortcut with the logo in ``folder`` and on the Desktop (``desktop``
+    only in tests). Returns the line for the window's log and never raises: AlgoGuard works
+    without the shortcuts. The marker is written once a shortcut exists, so the window does not
+    try again each time it opens."""
+    folder = Path(folder).resolve()
+    icon = folder / LOGO_ICON
+    failed = ("The AlgoGuard shortcuts could not be made ({}). Open ALGOGUARD.cmd in the "
+              "AlgoGuard folder as before.")
+    if not icon.is_file():
+        return failed.format(f"{LOGO_ICON} is missing")
+    env = {**os.environ, "AG_FOLDER": str(folder), "AG_TARGET": str(folder / "ALGOGUARD.cmd"),
+           "AG_ICON": str(icon)}
+    if desktop is not None:
+        env["AG_DESKTOP"] = str(desktop)
+    powershell = Path(os.environ.get("SystemRoot", r"C:\Windows"), "System32",
+                      "WindowsPowerShell", "v1.0", "powershell.exe")
+    command = [str(powershell), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+               "-Command", SHORTCUT_SCRIPT]
+    try:
+        result = (run or subprocess.run)(command, capture_output=True, text=True,
+                                         encoding="utf-8", errors="replace", timeout=60, env=env,
+                                         creationflags=NO_WINDOW)
+    except (OSError, subprocess.SubprocessError) as error:
+        return failed.format(error)
+    outcome: dict[str, list[str]] = {"made": [], "taken": [], "failed": []}
+    for line in (result.stdout or "").splitlines():
+        kind, _, rest = line.strip().partition("|")
+        if kind in outcome:
+            outcome[kind].append(rest)
+    made, taken, problems = outcome["made"], outcome["taken"], outcome["failed"]
+    if not made and not taken:
+        reason = problems[0].partition("|")[2] if problems else "Windows gave no answer"
+        return failed.format(reason)
+    (folder / SHORTCUTS_MARKER).write_text(
+        "The AlgoGuard window made its shortcuts here; delete this file to have them made "
+        "again.\n", encoding="utf-8")
+    if len(made) == 2:
+        return "Added AlgoGuard shortcuts with the logo: in this folder and on the Desktop."
+    text = "Added an AlgoGuard shortcut with the logo in this folder."
+    if taken:
+        text += (" The Desktop already has an AlgoGuard shortcut that opens another AlgoGuard "
+                 "folder, so it was left as it is.")
+    elif problems:
+        text += f" The Desktop shortcut could not be made ({problems[-1].partition('|')[2]})."
+    return text
 
 
 def run_as_administrator(program, parameters: str = "", folder=None) -> bool:
