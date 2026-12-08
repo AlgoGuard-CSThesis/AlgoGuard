@@ -9,10 +9,15 @@ Settings, data and the Python environment are never touched: no update may write
 """
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import http.client
 import json
+import os
+import platform
 import re
+import shutil
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -326,3 +331,209 @@ def update_question(plan: Plan) -> str:
                 else "")
     return (f"AlgoGuard stops, {files}{removed}, and your settings, data and Python environment "
             f"are kept.{packages}\n\nUpdate to {plan.release.version} now?")
+
+
+def python_ok(minimum: str, version: str | None = None) -> bool:
+    """Whether ``version`` (this Python by default) is ``minimum`` or a later release of the same
+    series, the rule launcher_core.python_usable applies."""
+    try:
+        want, have = version_key(minimum), version_key(version or platform.python_version())
+    except ValueError:
+        return False
+    return have[:2] == want[:2] and have >= want
+
+
+def required_python(folder, staging: Path) -> str:
+    """The Python the new release asks for: its launcher_core.py's PYTHON_MINIMUM."""
+    for source in (staging / "launcher_core.py", Path(folder) / "launcher_core.py"):
+        try:
+            match = _PYTHON_MINIMUM.search(source.read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        if match:
+            return match.group(1)
+    return ""
+
+
+def _update_folder(folder, version: str) -> Path:
+    return Path(folder) / BACKUPS / f"update-{version}"
+
+
+def download(folder, plan: Plan, get=None) -> Path:
+    """Every changed file into backups/update-<release>/new, each checked against its
+    fingerprint. On any failure the staging folder is deleted: nothing was replaced."""
+    get = get or fetch
+    staging = _update_folder(folder, plan.release.version) / "new"
+    shutil.rmtree(staging, ignore_errors=True)
+    staging.mkdir(parents=True)
+    try:
+        for item in plan.changed:
+            url = f"{RAW}/{plan.release.commit}/{urllib.parse.quote(item.path)}"
+            data = get(url, timeout=DOWNLOAD_TIMEOUT, limit=MAX_FILE_BYTES)
+            if git_blob_hash(data) != item.blob:
+                raise UpdateError(f"{item.path} did not match GitHub's fingerprint, so the "
+                                  "update was stopped and nothing was replaced.")
+            if crlf(item.path):
+                data = data.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+            target = staging / item.path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    except BaseException:
+        shutil.rmtree(staging, ignore_errors=True)
+        raise
+    return staging
+
+
+def _write_json(path: Path, value) -> None:
+    """Whole or not at all: a half-written journal could not be trusted."""
+    partial = path.with_name(path.name + ".part")
+    partial.write_text(json.dumps(value, indent=1), encoding="utf-8")
+    os.replace(partial, path)
+
+
+def _read_json(path: Path) -> dict:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"{path} is not a JSON object")
+    return value
+
+
+def apply_update(folder, plan: Plan, staging: Path) -> Path:
+    """Back up every file to be replaced or removed, then move the new ones in. The journal is
+    written first, so a stop at any point can be undone; returns the journal."""
+    folder = Path(folder)
+    for item in plan.changed:
+        if (folder / item.path).exists() and not (folder / item.path).is_file():
+            raise UpdateError(f"{item.path} is a folder on this computer, so the update was "
+                              "stopped and nothing was replaced.")
+    base, old = staging.parent, staging.parent / "old"
+    shutil.rmtree(old, ignore_errors=True)
+    replaced = [item.path for item in plan.changed if (folder / item.path).is_file()]
+    added = [item.path for item in plan.changed if not (folder / item.path).exists()]
+    removed = [path for path in plan.removed if (folder / path).is_file()]
+    journal = base / "journal.json"
+    _write_json(journal, {"from": plan.installed, "to": plan.release.version,
+                          "commit": plan.release.commit, "replaced": replaced, "added": added,
+                          "removed": removed, "packages": False, "state": "swapping"})
+    try:
+        for path in replaced + removed:
+            saved = old / path
+            saved.parent.mkdir(parents=True, exist_ok=True)
+            partial = saved.with_name(saved.name + ".part")
+            shutil.copy2(folder / path, partial)
+            os.replace(partial, saved)  # a backup is whole or absent
+        for path in replaced + added:
+            destination = folder / path
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            os.replace(staging / path, destination)
+        for path in removed:
+            (folder / path).unlink()
+    except OSError as error:
+        roll_back(folder, journal)
+        raise UpdateError(f"The files could not be replaced ({error}), so the previous version "
+                          "was put back.") from error
+    return journal
+
+
+def mark_packages(journal: Path) -> None:
+    """Record that pip has started, so an undo knows the packages may have moved too."""
+    record = _read_json(journal)
+    record["packages"] = True
+    _write_json(journal, record)
+
+
+def roll_back(folder, journal: Path) -> dict:
+    """Put back every backed-up file and delete the added ones; safe to run twice."""
+    folder = Path(folder)
+    record = _read_json(journal)
+    old = journal.parent / "old"
+    for path in record.get("added", []):
+        check_path(path)
+        (folder / path).unlink(missing_ok=True)
+    for path in record.get("replaced", []) + record.get("removed", []):
+        check_path(path)
+        saved = old / path
+        if saved.is_file():  # no backup: that file was never touched
+            (folder / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(saved, folder / path)
+    record["state"] = "restored"
+    _write_json(journal, record)
+    return record
+
+
+def finish_update(folder, plan: Plan, journal: Path) -> None:
+    """Remember what this release installed, close the journal, keep one update's backup."""
+    folder = Path(folder)
+    _write_json(folder / BACKUPS / MANIFEST, {"release": plan.release.version,
+                                              "commit": plan.release.commit,
+                                              "files": list(plan.tracked)})
+    record = _read_json(journal)
+    record["state"] = "done"
+    _write_json(journal, record)
+    shutil.rmtree(journal.parent / "new", ignore_errors=True)
+    for other in (folder / BACKUPS).glob("update-*"):
+        if other.is_dir() and other != journal.parent:
+            shutil.rmtree(other, ignore_errors=True)
+
+
+def recover(folder) -> str | None:
+    """When the window opens: undo an update the computer stopped in the middle."""
+    for journal in sorted((Path(folder) / BACKUPS).glob("update-*/journal.json")):
+        try:
+            if _read_json(journal).get("state") != "swapping":
+                continue
+        except (OSError, ValueError):
+            continue
+        record = roll_back(folder, journal)
+        text = ("The last update did not finish, so AlgoGuard was put back to "
+                f"{record.get('from') or 'the previous version'}.")
+        if record.get("packages"):
+            text += " Press Set up to put its Python packages back as well."
+        return text
+    return None
+
+
+def _process_alive(pid: int) -> bool:
+    """Whether a process still runs; never os.kill, which ends a process on Windows."""
+    if os.name != "nt":
+        return True  # the lock's age decides there
+    kernel32 = ctypes.windll.kernel32
+    handle = kernel32.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return False
+    try:
+        code = ctypes.c_ulong()
+        return bool(kernel32.GetExitCodeProcess(handle, ctypes.byref(code))) and code.value == 259
+    finally:
+        kernel32.CloseHandle(handle)
+
+
+def _stale(lock: Path) -> bool:
+    try:
+        record = _read_json(lock)
+        pid, started = int(record["pid"]), float(record["time"])
+    except (OSError, ValueError, KeyError, TypeError):
+        return True
+    return time.time() - started > LOCK_STALE_SECONDS or not _process_alive(pid)
+
+
+def take_lock(folder) -> Path:
+    """One window updates a folder at a time; a lock left by a crash expires."""
+    lock = Path(folder) / BACKUPS / LOCK
+    lock.parent.mkdir(exist_ok=True)
+    for _ in range(2):
+        try:
+            handle = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            if not _stale(lock):
+                break
+            lock.unlink(missing_ok=True)
+            continue
+        with os.fdopen(handle, "w", encoding="utf-8") as output:
+            json.dump({"pid": os.getpid(), "time": time.time()}, output)
+        return lock
+    raise UpdateError("Another AlgoGuard window is updating this folder.")
+
+
+def release_lock(folder) -> None:
+    (Path(folder) / BACKUPS / LOCK).unlink(missing_ok=True)

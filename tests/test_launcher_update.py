@@ -242,3 +242,183 @@ def test_the_question_names_files_size_and_packages(tmp_path):
         "AlgoGuard stops, 5 program files (1 KB) are updated, and your settings, data and "
         "Python environment are kept. Its Python packages are updated too (a few minutes)."
         "\n\nUpdate to 0.11.1 now?")
+
+
+def update_to(folder, github, release):
+    plan = update.plan_update(folder, release, github)
+    staging = update.download(folder, plan, github)
+    journal = update.apply_update(folder, plan, staging)
+    update.finish_update(folder, plan, journal)
+    return plan, journal
+
+
+def test_an_update_replaces_only_program_files_and_keeps_a_backup(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    own = {".env": b"KEY=secret\n", "database/algoguard.db": b"db", "venv/marker": b"v",
+           "captures/x.pcap": b"p", "test-results/evidence.txt": b"local evidence\n"}
+    installed(tmp_path, own)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    _, journal = update_to(tmp_path, github, update.Release("0.11.1", B))
+    for path in ("app_version.py", "app.py", "templates/new.html"):
+        assert (tmp_path / path).read_bytes() == RELEASE_B[path]
+    assert (tmp_path / "ALGOGUARD.cmd").read_bytes() == b"@echo off\r\necho new\r\n"
+    for path, data in own.items():
+        assert (tmp_path / path).read_bytes() == data
+    assert (journal.parent / "old" / "app.py").read_bytes() == RELEASE_A["app.py"]
+    assert json.loads(journal.read_text())["state"] == "done"
+    assert not (journal.parent / "new").exists()
+    manifest = json.loads((tmp_path / "backups" / update.MANIFEST).read_text())
+    assert manifest["release"] == "0.11.1" and "templates/new.html" in manifest["files"]
+
+
+def test_a_file_that_does_not_match_its_fingerprint_stops_everything(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    github.blobs[update.git_blob_hash(RELEASE_B["app.py"])] = b"print('tampered')\n"
+    with pytest.raises(update.UpdateError, match="did not match GitHub's fingerprint"):
+        update.download(tmp_path, plan, github)
+    assert not (tmp_path / "backups" / "update-0.11.1" / "new").exists()
+    assert (tmp_path / "app.py").read_bytes() == RELEASE_A["app.py"]
+
+
+def test_a_folder_where_a_new_file_goes_stops_the_update_before_anything_changes(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    (tmp_path / "templates" / "new.html").mkdir(parents=True)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    staging = update.download(tmp_path, plan, github)
+    with pytest.raises(update.UpdateError, match="is a folder on this computer"):
+        update.apply_update(tmp_path, plan, staging)
+    assert (tmp_path / "app.py").read_bytes() == RELEASE_A["app.py"]
+    assert not (staging.parent / "journal.json").exists()
+
+
+def test_a_failed_swap_puts_every_file_back(tmp_path, monkeypatch):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    staging = update.download(tmp_path, plan, github)
+    real_replace, moved = update.os.replace, []
+
+    def replace(source, destination):
+        if str(source).startswith(str(staging)) and len(moved) == 2:
+            raise PermissionError("in use")
+        if str(source).startswith(str(staging)):
+            moved.append(destination)
+        real_replace(source, destination)
+
+    monkeypatch.setattr(update.os, "replace", replace)
+    with pytest.raises(update.UpdateError, match="previous version was put back"):
+        update.apply_update(tmp_path, plan, staging)
+    for path, data in RELEASE_A.items():
+        expected = data.replace(b"\n", b"\r\n") if path.endswith(".cmd") else data
+        assert (tmp_path / path).read_bytes() == expected
+    assert not (tmp_path / "templates" / "new.html").exists()
+
+
+def test_the_next_window_undoes_an_update_the_computer_stopped_in_the_middle(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    github = FakeGitHub(B).add(B, RELEASE_B)
+    plan = update.plan_update(tmp_path, update.Release("0.11.1", B), github)
+    journal = update.apply_update(tmp_path, plan, update.download(tmp_path, plan, github))
+    update.mark_packages(journal)  # the power went off while pip ran
+    assert (tmp_path / "app.py").read_bytes() == RELEASE_B["app.py"]
+    assert update.recover(tmp_path) == (
+        "The last update did not finish, so AlgoGuard was put back to 0.11.0. Press Set up to "
+        "put its Python packages back as well.")
+    assert (tmp_path / "app.py").read_bytes() == RELEASE_A["app.py"]
+    assert not (tmp_path / "templates" / "new.html").exists()
+    assert update.recover(tmp_path) is None  # once only
+
+
+def test_a_second_update_removes_what_the_new_release_dropped(tmp_path):
+    installed(tmp_path, RELEASE_A)
+    update_to(tmp_path, FakeGitHub(B).add(B, RELEASE_B), update.Release("0.11.1", B))
+    assert (tmp_path / "docs" / "gone.md").exists()  # the first update had no list to go by
+    later = {key: value for key, value in RELEASE_B.items() if key != "templates/new.html"}
+    later["app_version.py"] = version_file("0.11.2")
+    plan, journal = update_to(tmp_path, FakeGitHub(C).add(C, later), update.Release("0.11.2", C))
+    assert plan.removed == ("templates/new.html",)
+    assert not (tmp_path / "templates" / "new.html").exists()
+    assert (journal.parent / "old" / "templates" / "new.html").exists()
+    assert not (tmp_path / "backups" / "update-0.11.1").exists()  # one update's backup is kept
+
+
+def test_only_one_window_updates_at_a_time_and_a_crashed_lock_expires(tmp_path, monkeypatch):
+    update.take_lock(tmp_path)
+    with pytest.raises(update.UpdateError, match="Another AlgoGuard window"):
+        update.take_lock(tmp_path)
+    monkeypatch.setattr(update, "_process_alive", lambda pid: False)
+    update.take_lock(tmp_path)  # its window is gone
+    monkeypatch.setattr(update, "_process_alive", lambda pid: True)
+    lock = tmp_path / "backups" / update.LOCK
+    lock.write_text(json.dumps({"pid": 1, "time": 0}))
+    update.take_lock(tmp_path)  # older than 30 minutes
+    update.release_lock(tmp_path)
+    assert not lock.exists()
+
+
+def test_a_release_needing_a_newer_python_is_found_before_anything_changes(tmp_path):
+    staging = tmp_path / "new"
+    staging.mkdir()
+    (staging / "launcher_core.py").write_text('PYTHON_MINIMUM = "3.14.9"\n')
+    assert update.required_python(tmp_path, staging) == "3.14.9"
+    assert update.python_ok("3.14.9", "3.14.6") is False
+    assert update.python_ok("3.14.6", "3.14.10") is True
+    assert update.python_ok("3.15.0", "3.14.10") is False
+
+
+def git(repo, *args, data=None):
+    return subprocess.run(["git", "-C", str(repo), *args], input=data, capture_output=True,
+                          check=True).stdout
+
+
+def github_from_git(repo, main, commits):
+    """A fake GitHub that answers from a real repository's own objects and fingerprints."""
+    github = FakeGitHub(main)
+    for commit in commits:
+        entries = []
+        for line in git(repo, "ls-tree", "-r", "-l", commit).decode().splitlines():
+            meta, path = line.split("\t", 1)
+            mode, _, blob, size = meta.split()
+            entries.append((path, blob, int(size), mode))
+            github.blobs[blob] = git(repo, "cat-file", "blob", blob)
+        github.trees[commit] = entries
+    return github
+
+
+def test_end_to_end_against_a_real_repository(tmp_path):
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    git(repo, "init", "-q")
+    git(repo, "config", "user.email", "test@example.invalid")
+    git(repo, "config", "user.name", "test")
+    git(repo, "config", "core.autocrlf", "false")
+    attributes = {".gitattributes": b"*.cmd text eol=crlf\n"}
+    for path, data in {**RELEASE_A, **attributes}.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_bytes(data)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "a")
+    first = git(repo, "rev-parse", "HEAD").decode().strip()
+    (repo / "docs" / "gone.md").unlink()
+    for path, data in RELEASE_B.items():
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_bytes(data)
+    git(repo, "add", "-A")
+    git(repo, "commit", "-q", "-m", "b")
+    second = git(repo, "rev-parse", "HEAD").decode().strip()
+    folder = installed(tmp_path / "AlgoGuard", {**RELEASE_A, **attributes})
+    (folder / ".env").write_text("KEY=kept\n")
+    github = github_from_git(repo, second, [first, second])
+    state = update.update_state(folder, github)
+    assert state.kind == "available" and state.release is not None
+    update_to(folder, github, state.release)
+    for path, data in RELEASE_B.items():
+        if not path.startswith(update.SKIPPED):
+            expected = data.replace(b"\n", b"\r\n") if path.endswith(".cmd") else data
+            assert (folder / path).read_bytes() == expected, path
+    assert (folder / ".env").read_text() == "KEY=kept\n"
+    assert update.update_state(folder, github).text == "Up to date (0.11.1)"
+    assert update.plan_update(folder, state.release, github).changed == ()
