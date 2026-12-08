@@ -247,6 +247,17 @@ it, with the empty margin trimmed: `Algoguard_Logo.ico` (title bar and taskbar, 
 `Algoguard_Logo_32.png` (beside the window's heading). To change the logo, replace all three
 together. The window still opens if they are missing.
 
+**The AlgoGuard shortcut (release 0.11.2).** Windows shows the same icon on every `.cmd` file, so
+the logo reaches File Explorer and the Desktop on a shortcut: `launcher_core.make_shortcuts`
+writes `AlgoGuard.lnk` (target `ALGOGUARD.cmd`, icon `Algoguard_Logo.ico`) into the installation
+folder and onto the Desktop through Windows' own `WScript.Shell`, run by PowerShell with the
+paths passed in environment variables. The window does it the first time it opens and after
+each Set up; `.algoguard-shortcuts` in the folder records the first time, so a Desktop shortcut
+that someone deleted is not made again. A Desktop `AlgoGuard.lnk` that opens another folder is
+left alone while that folder's `ALGOGUARD.cmd` exists, and replaced once it is gone (a deleted
+installation). Both files are git-ignored, and the window never makes them in a test
+(`LauncherWindow(shortcuts=False)`, the default).
+
 **Installers the package fetches.** The zip carries no installers; it downloads two, each
 pinned to one file:
 

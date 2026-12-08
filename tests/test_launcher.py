@@ -250,10 +250,18 @@ def _window_module():
 @pytest.fixture()
 def tk_root():
     tkinter = pytest.importorskip("tkinter")
-    try:
-        root = tkinter.Tk()
-    except tkinter.TclError as error:
-        pytest.skip(f"no display for Tkinter ({error})")
+    # On PC A a new Tk() in a long test run now and then fails to read one of Tk's own files
+    # ("Can't find a usable tk.tcl"), and a second try works. A machine with no display fails
+    # every try, and only then is the test skipped.
+    failure = None
+    for _ in range(3):
+        try:
+            root = tkinter.Tk()
+            break
+        except tkinter.TclError as error:
+            failure = error
+    else:
+        pytest.skip(f"no display for Tkinter ({failure})")
     root.withdraw()
     yield root
     root.destroy()

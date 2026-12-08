@@ -67,6 +67,14 @@ The window's five lines show what is ready: Python, Packages, Settings, Npcap an
 buttons do each step again whenever you need to: **Set up**, **Settings...**, **Start**,
 **Stop**, **Open AlgoGuard**.
 
+**The AlgoGuard shortcut (from release 0.11.2).** The first time the window opens, it puts an
+**AlgoGuard** shortcut with the AlgoGuard logo on your Desktop and in the AlgoGuard folder.
+From then on, double-click that shortcut instead of `ALGOGUARD.cmd` (Windows shows the same
+icon on every `.cmd` file, so the file itself cannot carry the logo). If you delete the Desktop
+shortcut, it is not put back; press **Set up** to have it made again. If the Desktop already has
+an AlgoGuard shortcut for another AlgoGuard folder, that one is left as it is; if that folder has
+been deleted, the shortcut is replaced with one for this folder.
+
 **Doing it by hand instead:** double-click **`SETUP_ALGOGUARD.cmd`**. It installs the packages,
 creates the settings file `.env` and opens it in Notepad, where the same two values go:
 
@@ -469,8 +477,9 @@ and your administrator approves it again.
 **Remove:** first make sure the Dashboard shows nothing pending, or use **Export pending
 records**, and unblock anything on the **Blocked** page you no longer want blocked: blocks are
 Windows Firewall rules and stay after AlgoGuard is deleted (they can also be removed in Windows
-Defender Firewall, group "AlgoGuard"). Then close AlgoGuard and delete its folder. Ask your
-administrator to revoke the installation on the Nodes page.
+Defender Firewall, group "AlgoGuard"). Then close AlgoGuard, delete its folder and the
+**AlgoGuard** shortcut on your Desktop. Ask your administrator to revoke the installation on the
+Nodes page.
 
 ## About the sample data
 

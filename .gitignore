@@ -83,5 +83,9 @@ node_modules/
 dist/
 /BUILD
 
+# Release 0.11.2: the logo shortcut the AlgoGuard window makes, and its marker.
+/AlgoGuard.lnk
+/.algoguard-shortcuts
+
 # Planning notes, kept on the maintainer's computer only
 docs/superpowers/

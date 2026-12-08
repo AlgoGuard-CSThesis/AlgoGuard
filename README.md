@@ -116,7 +116,7 @@ AlgoGuard/
 
 ## Installation
 
-Analysts follow [the analyst guide](docs/ANALYST_GUIDE.md): `ALGOGUARD.cmd` (it installs Python 3.14.10 when no usable Python 3.14 is found), the two cloud settings, then **Start** (or by hand: `SETUP_ALGOGUARD.cmd`, the settings, `START_ALGOGUARD.cmd`). Maintainers clone the repository and install the development and maintainer requirements as in [the maintainer guide](docs/MAINTAINER_GUIDE.md):
+Analysts follow [the analyst guide](docs/ANALYST_GUIDE.md): `ALGOGUARD.cmd` (it installs Python 3.14.10 when no usable Python 3.14 is found), the two cloud settings, then **Start** (or by hand: `SETUP_ALGOGUARD.cmd`, the settings, `START_ALGOGUARD.cmd`). From release 0.11.2 the window also puts an **AlgoGuard** shortcut with the logo on the Desktop and in the folder, the first time it opens (Windows cannot show a logo on a `.cmd` file itself). Maintainers clone the repository and install the development and maintainer requirements as in [the maintainer guide](docs/MAINTAINER_GUIDE.md):
 
 ```bat
 git clone https://github.com/AlgoGuard-CSThesis/AlgoGuard.git
