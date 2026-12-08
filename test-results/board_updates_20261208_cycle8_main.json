@@ -1,0 +1,26 @@
+{
+  "applied": "2026-12-08 15:18",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {
+      "card": "C8-INT-01",
+      "action": "updated: TC8-06 repeated on main dcbadf4, 0.10.0 to 0.11.0 with 21 files, Pass (row 12); stays Done"
+    },
+    {
+      "card": "C8-SYS-02",
+      "action": "updated: 0.11.0 on main (dcbadf4); TC8-08 waits for the next release; stays To Do"
+    },
+    {
+      "card": "C8-REG-01",
+      "action": "updated: main lanes, GitHub ZIP and CI on dcbadf4 Pass (rows 10, 11, 13); stays Done"
+    },
+    {
+      "card": "C8-LOG-01",
+      "action": "updated: Test Log rows 10-13 on main, no defects; stays In Progress"
+    },
+    {
+      "card": "C8-DOC-02",
+      "action": "updated: merge done; waits for TC8-08; stays To Do"
+    }
+  ]
+}
