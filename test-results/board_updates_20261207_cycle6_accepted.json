@@ -1,0 +1,9 @@
+{
+  "applied": "2026-12-07 13:05",
+  "board": "users/bry22191919-hash/projects/4",
+  "actions": [
+    {"card": "C6-DOC-01", "action": "12:50: accepted by the Lead Architect ticked; plan v1.0 (43cac60, merged in 548bb2e); Done"},
+    {"card": "C6-DOC-02", "action": "12:50: In Progress, report being written; 13:05: TC6-07 written and accepted by the Lead Architect ticked; records tagged test-cycle-6-v1.0 (e04c530); Part 2 option B chosen; Done"},
+    {"card": "C6-LOG-01", "action": "rows 20 and 21 committed in ebd39f9; every run has its row and every defect its report and card ticked; Test Log v1.0 accepted, tagged test-cycle-6-v1.0; Done"}
+  ]
+}
